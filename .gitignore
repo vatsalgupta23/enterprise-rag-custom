@@ -1,0 +1,25 @@
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+
+# Real documents never belong in this repository
+private-data/
+
+# Local storage and build output
+api/storage/
+node_modules/
+.next/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+build/
+dist/
+test-results/
+playwright-report/
+.claude/
+.superpowers/
