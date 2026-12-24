@@ -9,15 +9,26 @@ dependencies = [
   "fastapi>=0.168",
   "google-genai>=3.12.0",
   "httpx2>=2.18.2",
+  "openpyxl>=3.1.5",
+  "pdfplumber>=0.11.11",
   "pillow>=13",
   "psycopg[binary,pool]>=3.3",
   "pydantic-settings>=2.16",
+  "pypdfium2>=5.16.0",
+  "python-docx>=1.2.0",
   "python-multipart>=0.0.37",
   "uvicorn>=0.38",
 ]
 
 [dependency-groups]
-dev = ["mypy>=1.18", "pip-audit>=2.9", "pytest>=8.4", "ruff>=0.14"]
+dev = [
+    "mypy>=1.18",
+    "pip-audit>=2.9",
+    "pytest>=8.4",
+    "pyyaml>=6.0.5",
+    "reportlab>=5.2.0",
+    "ruff>=0.14",
+]
 
 [tool.uv]
 package = false

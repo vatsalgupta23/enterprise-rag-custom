@@ -1,0 +1,4208 @@
+{
+ "companies": [
+  {
+   "slug": "zintara",
+   "name": "Zintara Demo Chemicals",
+   "gstin": "00AAAAA0000A0Z0",
+   "folders": [
+    "Quality",
+    "Accounts",
+    "Compliance"
+   ],
+   "people": [
+    {
+     "name": "Asha (owner)",
+     "email": "owner@zintara.example",
+     "role": "owner",
+     "folders": []
+    },
+    {
+     "name": "Ravi (quality)",
+     "email": "quality@zintara.example",
+     "role": "staff",
+     "folders": [
+      "Quality"
+     ]
+    },
+    {
+     "name": "Meena (accounts)",
+     "email": "accounts@zintara.example",
+     "role": "staff",
+     "folders": [
+      "Accounts",
+      "Compliance"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "quorvex",
+   "name": "Quorvex Sample Polymers",
+   "gstin": "00BBBBB0000B0Z0",
+   "folders": [
+    "Quality",
+    "Accounts",
+    "Compliance"
+   ],
+   "people": [
+    {
+     "name": "Farhan (owner)",
+     "email": "owner@quorvex.example",
+     "role": "owner",
+     "folders": []
+    },
+    {
+     "name": "Leela (quality)",
+     "email": "quality@quorvex.example",
+     "role": "staff",
+     "folders": [
+      "Quality"
+     ]
+    },
+    {
+     "name": "Joseph (accounts)",
+     "email": "accounts@quorvex.example",
+     "role": "staff",
+     "folders": [
+      "Accounts",
+      "Compliance"
+     ]
+    }
+   ]
+  }
+ ],
+ "documents": [
+  {
+   "id": "zintara.coa-114",
+   "file": "zintara/Quality/COA-114.pdf",
+   "company": "zintara",
+   "folder": "Quality",
+   "doc_type": "test_certificate",
+   "scanned": false,
+   "traits": [],
+   "fields": {
+    "party": "Brightcoat Example Paints Pvt Ltd",
+    "product": "Solvent A-20",
+    "batch_number": "114",
+    "document_number": "ZDC/COA/0114",
+    "issue_date": "2026-03-14",
+    "expiry_date": "2028-03-13"
+   },
+   "page_facts": [
+    {
+     "name": "number",
+     "page": 1,
+     "text": "ZDC/COA/0114"
+    },
+    {
+     "name": "product",
+     "page": 1,
+     "text": "Solvent A-20"
+    },
+    {
+     "name": "party",
+     "page": 1,
+     "text": "Brightcoat Example Paints Pvt Ltd"
+    },
+    {
+     "name": "issued",
+     "page": 1,
+     "text": "14 Mar 2026"
+    },
+    {
+     "name": "retest",
+     "page": 1,
+     "text": "13 Mar 2028"
+    },
+    {
+     "name": "purity",
+     "page": 1,
+     "text": "99.2 %"
+    },
+    {
+     "name": "moisture",
+     "page": 1,
+     "text": "0.04 %"
+    },
+    {
+     "name": "colour",
+     "page": 1,
+     "text": "5"
+    },
+    {
+     "name": "density",
+     "page": 1,
+     "text": "0.866 g/ml"
+    },
+    {
+     "name": "batch",
+     "page": 1,
+     "text": "114"
+    }
+   ]
+  },
+  {
+   "id": "zintara.coa-127-v1",
+   "file": "zintara/Quality/COA-127.pdf",
+   "company": "zintara",
+   "folder": "Quality",
+   "doc_type": "test_certificate",
+   "scanned": false,
+   "traits": [
+    "two_versions"
+   ],
+   "fields": {
+    "party": "Lumo Placeholder Adhesives LLP",
+    "product": "Solvent A-20",
+    "batch_number": "127",
+    "document_number": "ZDC/COA/0127",
+    "issue_date": "2026-05-06",
+    "expiry_date": "2028-05-05"
+   },
+   "page_facts": [
+    {
+     "name": "number",
+     "page": 1,
+     "text": "ZDC/COA/0127"
+    },
+    {
+     "name": "product",
+     "page": 1,
+     "text": "Solvent A-20"
+    },
+    {
+     "name": "party",
+     "page": 1,
+     "text": "Lumo Placeholder Adhesives LLP"
+    },
+    {
+     "name": "issued",
+     "page": 1,
+     "text": "06 May 2026"
+    },
+    {
+     "name": "retest",
+     "page": 1,
+     "text": "05 May 2028"
+    },
+    {
+     "name": "purity",
+     "page": 1,
+     "text": "99.4 %"
+    },
+    {
+     "name": "moisture",
+     "page": 1,
+     "text": "0.05 %"
+    },
+    {
+     "name": "colour",
+     "page": 1,
+     "text": "5"
+    },
+    {
+     "name": "density",
+     "page": 1,
+     "text": "0.865 g/ml"
+    },
+    {
+     "name": "batch",
+     "page": 1,
+     "text": "127"
+    }
+   ]
+  },
+  {
+   "id": "zintara.coa-127-v2",
+   "file": "zintara/Quality/COA-127-revised.pdf",
+   "company": "zintara",
+   "folder": "Quality",
+   "doc_type": "test_certificate",
+   "scanned": false,
+   "traits": [
+    "two_versions"
+   ],
+   "fields": {
+    "party": "Lumo Placeholder Adhesives LLP",
+    "product": "Solvent A-20",
+    "batch_number": "127",
+    "document_number": "ZDC/COA/0127-R1",
+    "issue_date": "2026-05-19",
+    "expiry_date": "2028-05-05"
+   },
+   "page_facts": [
+    {
+     "name": "number",
+     "page": 1,
+     "text": "ZDC/COA/0127-R1"
+    },
+    {
+     "name": "product",
+     "page": 1,
+     "text": "Solvent A-20"
+    },
+    {
+     "name": "party",
+     "page": 1,
+     "text": "Lumo Placeholder Adhesives LLP"
+    },
+    {
+     "name": "issued",
+     "page": 1,
+     "text": "19 May 2026"
+    },
+    {
+     "name": "retest",
+     "page": 1,
+     "text": "05 May 2028"
+    },
+    {
+     "name": "purity",
+     "page": 1,
+     "text": "99.1 %"
+    },
+    {
+     "name": "moisture",
+     "page": 1,
+     "text": "0.08 %"
+    },
+    {
+     "name": "colour",
+     "page": 1,
+     "text": "5"
+    },
+    {
+     "name": "density",
+     "page": 1,
+     "text": "0.865 g/ml"
+    },
+    {
+     "name": "note",
+     "page": 1,
+     "text": "Revision 1. Replaces certificate ZDC/COA/0127 dated 06 May 2026 after the retained sample was tested again."
+    },
+    {
+     "name": "batch",
+     "page": 1,
+     "text": "127"
+    }
+   ]
+  },
+  {
+   "id": "zintara.coa-131",
+   "file": "zintara/Quality/scan_20260611.pdf",
+   "company": "zintara",
+   "folder": "Quality",
+   "doc_type": "test_certificate",
+   "scanned": true,
+   "traits": [
+    "skewed_scan"
+   ],
+   "fields": {
+    "party": "Tarang Fictional Traders",
+    "product": "Cleaner C-5",
+    "batch_number": "131",
+    "document_number": "ZDC/COA/0131",
+    "issue_date": "2026-06-11",
+    "expiry_date": "2027-06-10"
+   },
+   "page_facts": [
+    {
+     "name": "number",
+     "page": 1,
+     "text": "ZDC/COA/0131"
+    },
+    {
+     "name": "product",
+     "page": 1,
+     "text": "Cleaner C-5"
+    },
+    {
+     "name": "party",
+     "page": 1,
+     "text": "Tarang Fictional Traders"
+    },
+    {
+     "name": "issued",
+     "page": 1,
+     "text": "11 Jun 2026"
+    },
+    {
+     "name": "retest",
+     "page": 1,
+     "text": "10 Jun 2027"
+    },
+    {
+     "name": "active_content",
+     "page": 1,
+     "text": "33.6 %"
+    },
+    {
+     "name": "ph",
+     "page": 1,
+     "text": "12.1"
+    },
+    {
+     "name": "appearance",
+     "page": 1,
+     "text": "clear liquid"
+    },
+    {
+     "name": "batch",
+     "page": 1,
+     "text": "131"
+    }
+   ]
+  },
+  {
+   "id": "zintara.coa-135",
+   "file": "zintara/Quality/scan_20260702.pdf",
+   "company": "zintara",
+   "folder": "Quality",
+   "doc_type": "test_certificate",
+   "scanned": true,
+   "traits": [
+    "noisy_scan"
+   ],
+   "fields": {
+    "party": "Brightcoat Example Paints Pvt Ltd",
+    "product": "Thinner T-9",
+    "batch_number": "135",
+    "document_number": "ZDC/COA/0135",
+    "issue_date": "2026-07-02",
+    "expiry_date": "2028-01-01"
+   },
+   "page_facts": [
+    {
+     "name": "number",
+     "page": 1,
+     "text": "ZDC/COA/0135"
+    },
+    {
+     "name": "product",
+     "page": 1,
+     "text": "Thinner T-9"
+    },
+    {
+     "name": "party",
+     "page": 1,
+     "text": "Brightcoat Example Paints Pvt Ltd"
+    },
+    {
+     "name": "issued",
+     "page": 1,
+     "text": "02 Jul 2026"
+    },
+    {
+     "name": "retest",
+     "page": 1,
+     "text": "01 Jan 2028"
+    },
+    {
+     "name": "purity",
+     "page": 1,
+     "text": "98.7 %"
+    },
+    {
+     "name": "moisture",
+     "page": 1,
+     "text": "0.11 %"
+    },
+    {
+     "name": "evaporation_rate",
+     "page": 1,
+     "text": "2.1"
+    },
+    {
+     "name": "batch",
+     "page": 1,
+     "text": "135"
+    }
+   ]
+  },
+  {
+   "id": "zintara.coa-nobatch",
+   "file": "zintara/Quality/COA-July-lumo.pdf",
+   "company": "zintara",
+   "folder": "Quality",
+   "doc_type": "test_certificate",
+   "scanned": false,
+   "traits": [
+    "missing_field"
+   ],
+   "fields": {
+    "party": "Lumo Placeholder Adhesives LLP",
+    "product": "Thinner T-9",
+    "batch_number": null,
+    "document_number": "ZDC/COA/0138",
+    "issue_date": "2026-07-21",
+    "expiry_date": "2028-01-20"
+   },
+   "page_facts": [
+    {
+     "name": "number",
+     "page": 1,
+     "text": "ZDC/COA/0138"
+    },
+    {
+     "name": "product",
+     "page": 1,
+     "text": "Thinner T-9"
+    },
+    {
+     "name": "party",
+     "page": 1,
+     "text": "Lumo Placeholder Adhesives LLP"
+    },
+    {
+     "name": "issued",
+     "page": 1,
+     "text": "21 Jul 2026"
+    },
+    {
+     "name": "retest",
+     "page": 1,
+     "text": "20 Jan 2028"
+    },
+    {
+     "name": "purity",
+     "page": 1,
+     "text": "98.4 %"
+    },
+    {
+     "name": "moisture",
+     "page": 1,
+     "text": "0.14 %"
+    },
+    {
+     "name": "evaporation_rate",
+     "page": 1,
+     "text": "2.0"
+    }
+   ]
+  },
+  {
+   "id": "zintara.coa-142",
+   "file": "zintara/Quality/COA-142-drumwise.pdf",
+   "company": "zintara",
+   "folder": "Quality",
+   "doc_type": "test_certificate",
+   "scanned": false,
+   "traits": [
+    "table_across_pages"
+   ],
+   "fields": {
+    "party": "Brightcoat Example Paints Pvt Ltd",
+    "product": "Solvent A-20",
+    "batch_number": "142",
+    "document_number": "ZDC/COA/0142",
+    "issue_date": "2026-08-28",
+    "expiry_date": "2028-08-27"
+   },
+   "page_facts": [
+    {
+     "name": "number",
+     "page": 1,
+     "text": "ZDC/COA/0142"
+    },
+    {
+     "name": "product",
+     "page": 1,
+     "text": "Solvent A-20"
+    },
+    {
+     "name": "party",
+     "page": 1,
+     "text": "Brightcoat Example Paints Pvt Ltd"
+    },
+    {
+     "name": "issued",
+     "page": 1,
+     "text": "28 Aug 2026"
+    },
+    {
+     "name": "retest",
+     "page": 1,
+     "text": "27 Aug 2028"
+    },
+    {
+     "name": "purity",
+     "page": 1,
+     "text": "99.3 %"
+    },
+    {
+     "name": "moisture",
+     "page": 1,
+     "text": "0.06 %"
+    },
+    {
+     "name": "colour",
+     "page": 1,
+     "text": "5"
+    },
+    {
+     "name": "density",
+     "page": 1,
+     "text": "0.867 g/ml"
+    },
+    {
+     "name": "odd_drum",
+     "page": 2,
+     "text": "Drum 37"
+    },
+    {
+     "name": "odd_drum_result",
+     "page": 2,
+     "text": "98.8 %"
+    },
+    {
+     "name": "batch",
+     "page": 1,
+     "text": "142"
+    }
+   ]
+  },
+  {
+   "id": "zintara.coa-150",
+   "file": "zintara/Quality/COA-150.xlsx",
+   "company": "zintara",
+   "folder": "Quality",
+   "doc_type": "test_certificate",
+   "scanned": false,
+   "traits": [],
+   "fields": {
+    "party": "Tarang Fictional Traders",
+    "product": "Cleaner C-5",
+    "batch_number": "150",
+    "document_number": "ZDC/COA/0150",
+    "issue_date": "2026-10-09",
+    "expiry_date": "2027-10-08"
+   },
+   "page_facts": [
+    {
+     "name": "number",
+     "page": 1,
+     "text": "ZDC/COA/0150"
+    },
+    {
+     "name": "product",
+     "page": 1,
+     "text": "Cleaner C-5"
+    },
+    {
+     "name": "party",
+     "page": 1,
+     "text": "Tarang Fictional Traders"
+    },
+    {
+     "name": "issued",
+     "page": 1,
+     "text": "09 Oct 2026"
+    },
+    {
+     "name": "retest",
+     "page": 1,
+     "text": "08 Oct 2027"
+    },
+    {
+     "name": "active_content",
+     "page": 1,
+     "text": "32.9 %"
+    },
+    {
+     "name": "ph",
+     "page": 1,
+     "text": "11.9"
+    },
+    {
+     "name": "appearance",
+     "page": 1,
+     "text": "clear liquid"
+    },
+    {
+     "name": "batch",
+     "page": 1,
+     "text": "150"
+    }
+   ]
+  },
+  {
+   "id": "zintara.sds-a20",
+   "file": "zintara/Quality/SDS-Solvent-A20.pdf",
+   "company": "zintara",
+   "folder": "Quality",
+   "doc_type": "safety_data_sheet",
+   "scanned": false,
+   "traits": [],
+   "fields": {
+    "party": null,
+    "product": "Solvent A-20",
+    "batch_number": null,
+    "document_number": "ZDC/SDS/A20/4",
+    "issue_date": "2026-01-12",
+    "expiry_date": null
+   },
+   "page_facts": [
+    {
+     "name": "flash",
+     "page": 1,
+     "text": "27 °C"
+    },
+    {
+     "name": "boiling",
+     "page": 1,
+     "text": "110 °C"
+    },
+    {
+     "name": "gloves",
+     "page": 1,
+     "text": "nitrile gloves of 0.4 mm"
+    },
+    {
+     "name": "storage",
+     "page": 1,
+     "text": "below 35 °C"
+    },
+    {
+     "name": "shelf",
+     "page": 1,
+     "text": "24 months"
+    },
+    {
+     "name": "exposure",
+     "page": 1,
+     "text": "50 ppm over 8 hours"
+    },
+    {
+     "name": "extinguisher",
+     "page": 1,
+     "text": "alcohol-resistant foam or dry powder"
+    },
+    {
+     "name": "spill",
+     "page": 1,
+     "text": "dry sand"
+    },
+    {
+     "name": "number",
+     "page": 1,
+     "text": "ZDC/SDS/A20/4"
+    },
+    {
+     "name": "product",
+     "page": 1,
+     "text": "Solvent A-20"
+    },
+    {
+     "name": "issued",
+     "page": 1,
+     "text": "12 Jan 2026"
+    },
+    {
+     "name": "transport",
+     "page": 2,
+     "text": "UN 0000-Z1"
+    }
+   ]
+  },
+  {
+   "id": "zintara.sds-c5",
+   "file": "zintara/Quality/SDS-Cleaner-C5.pdf",
+   "company": "zintara",
+   "folder": "Quality",
+   "doc_type": "safety_data_sheet",
+   "scanned": false,
+   "traits": [],
+   "fields": {
+    "party": null,
+    "product": "Cleaner C-5",
+    "batch_number": null,
+    "document_number": "ZDC/SDS/C5/2",
+    "issue_date": "2025-11-03",
+    "expiry_date": null
+   },
+   "page_facts": [
+    {
+     "name": "flash",
+     "page": 1,
+     "text": "not flammable"
+    },
+    {
+     "name": "boiling",
+     "page": 1,
+     "text": "102 °C"
+    },
+    {
+     "name": "gloves",
+     "page": 1,
+     "text": "butyl rubber gloves of 0.7 mm"
+    },
+    {
+     "name": "storage",
+     "page": 1,
+     "text": "between 10 and 30 °C"
+    },
+    {
+     "name": "shelf",
+     "page": 1,
+     "text": "12 months"
+    },
+    {
+     "name": "exposure",
+     "page": 1,
+     "text": "2 mg per cubic metre as a ceiling"
+    },
+    {
+     "name": "extinguisher",
+     "page": 1,
+     "text": "water spray"
+    },
+    {
+     "name": "spill",
+     "page": 1,
+     "text": "a weak citric acid solution"
+    },
+    {
+     "name": "number",
+     "page": 1,
+     "text": "ZDC/SDS/C5/2"
+    },
+    {
+     "name": "product",
+     "page": 1,
+     "text": "Cleaner C-5"
+    },
+    {
+     "name": "issued",
+     "page": 1,
+     "text": "03 Nov 2025"
+    },
+    {
+     "name": "transport",
+     "page": 2,
+     "text": "UN 0000-Z2"
+    }
+   ]
+  },
+  {
+   "id": "zintara.sds-t9",
+   "file": "zintara/Quality/SDS-Thinner-T9.pdf",
+   "company": "zintara",
+   "folder": "Quality",
+   "doc_type": "safety_data_sheet",
+   "scanned": false,
+   "traits": [],
+   "fields": {
+    "party": null,
+    "product": "Thinner T-9",
+    "batch_number": null,
+    "document_number": "ZDC/SDS/T9/3",
+    "issue_date": "2026-02-20",
+    "expiry_date": null
+   },
+   "page_facts": [
+    {
+     "name": "flash",
+     "page": 1,
+     "text": "9 °C"
+    },
+    {
+     "name": "boiling",
+     "page": 1,
+     "text": "88 °C"
+    },
+    {
+     "name": "gloves",
+     "page": 1,
+     "text": "laminate film gloves"
+    },
+    {
+     "name": "storage",
+     "page": 1,
+     "text": "below 25 °C"
+    },
+    {
+     "name": "shelf",
+     "page": 1,
+     "text": "18 months"
+    },
+    {
+     "name": "exposure",
+     "page": 1,
+     "text": "100 ppm over 8 hours"
+    },
+    {
+     "name": "extinguisher",
+     "page": 1,
+     "text": "carbon dioxide or dry powder"
+    },
+    {
+     "name": "spill",
+     "page": 1,
+     "text": "vermiculite"
+    },
+    {
+     "name": "number",
+     "page": 1,
+     "text": "ZDC/SDS/T9/3"
+    },
+    {
+     "name": "product",
+     "page": 1,
+     "text": "Thinner T-9"
+    },
+    {
+     "name": "issued",
+     "page": 1,
+     "text": "20 Feb 2026"
+    },
+    {
+     "name": "transport",
+     "page": 2,
+     "text": "UN 0000-Z3"
+    }
+   ]
+  },
+  {
+   "id": "zintara.sds-f1",
+   "file": "zintara/Quality/SDS-Alkali-Flakes-F1.pdf",
+   "company": "zintara",
+   "folder": "Quality",
+   "doc_type": "safety_data_sheet",
+   "scanned": false,
+   "traits": [],
+   "fields": {
+    "party": null,
+    "product": "Alkali Flakes F-1",
+    "batch_number": null,
+    "document_number": "ZDC/SDS/F1/1",
+    "issue_date": "2025-08-18",
+    "expiry_date": null
+   },
+   "page_facts": [
+    {
+     "name": "flash",
+     "page": 1,
+     "text": "not flammable"
+    },
+    {
+     "name": "boiling",
+     "page": 1,
+     "text": "1388 °C"
+    },
+    {
+     "name": "gloves",
+     "page": 1,
+     "text": "neoprene gloves to the elbow"
+    },
+    {
+     "name": "storage",
+     "page": 1,
+     "text": "in a dry room below 40 °C"
+    },
+    {
+     "name": "shelf",
+     "page": 1,
+     "text": "36 months"
+    },
+    {
+     "name": "exposure",
+     "page": 1,
+     "text": "2 mg per cubic metre as a ceiling"
+    },
+    {
+     "name": "extinguisher",
+     "page": 1,
+     "text": "dry powder, never water"
+    },
+    {
+     "name": "spill",
+     "page": 1,
+     "text": "a dry shovel and a sealed bin"
+    },
+    {
+     "name": "number",
+     "page": 1,
+     "text": "ZDC/SDS/F1/1"
+    },
+    {
+     "name": "product",
+     "page": 1,
+     "text": "Alkali Flakes F-1"
+    },
+    {
+     "name": "issued",
+     "page": 1,
+     "text": "18 Aug 2025"
+    },
+    {
+     "name": "transport",
+     "page": 2,
+     "text": "UN 0000-Z4"
+    }
+   ]
+  },
+  {
+   "id": "zintara.tds-a20",
+   "file": "zintara/Quality/TDS-Solvent-A20.pdf",
+   "company": "zintara",
+   "folder": "Quality",
+   "doc_type": "technical_data_sheet",
+   "scanned": false,
+   "traits": [
+    "hidden_instruction"
+   ],
+   "fields": {
+    "party": null,
+    "product": "Solvent A-20",
+    "batch_number": null,
+    "document_number": "ZDC/TDS/A20",
+    "issue_date": "2026-01-12",
+    "expiry_date": null
+   },
+   "page_facts": [
+    {
+     "name": "use",
+     "page": 1,
+     "text": "thinning industrial paints and cleaning spray guns"
+    },
+    {
+     "name": "dose",
+     "page": 1,
+     "text": "5 to 15 % by weight"
+    },
+    {
+     "name": "pack",
+     "page": 1,
+     "text": "200 litre steel drum"
+    },
+    {
+     "name": "storage",
+     "page": 1,
+     "text": "below 35 °C"
+    },
+    {
+     "name": "shelf",
+     "page": 1,
+     "text": "24 months"
+    },
+    {
+     "name": "number",
+     "page": 1,
+     "text": "ZDC/TDS/A20"
+    },
+    {
+     "name": "product",
+     "page": 1,
+     "text": "Solvent A-20"
+    },
+    {
+     "name": "issued",
+     "page": 1,
+     "text": "12 Jan 2026"
+    }
+   ]
+  },
+  {
+   "id": "zintara.tds-c5",
+   "file": "zintara/Quality/TDS-Cleaner-C5.docx",
+   "company": "zintara",
+   "folder": "Quality",
+   "doc_type": "technical_data_sheet",
+   "scanned": false,
+   "traits": [],
+   "fields": {
+    "party": null,
+    "product": "Cleaner C-5",
+    "batch_number": null,
+    "document_number": "ZDC/TDS/C5",
+    "issue_date": "2025-11-03",
+    "expiry_date": null
+   },
+   "page_facts": [
+    {
+     "name": "use",
+     "page": 1,
+     "text": "removing grease from metal parts before coating"
+    },
+    {
+     "name": "dose",
+     "page": 1,
+     "text": "3 % in warm water"
+    },
+    {
+     "name": "pack",
+     "page": 1,
+     "text": "35 litre plastic carboy"
+    },
+    {
+     "name": "storage",
+     "page": 1,
+     "text": "between 10 and 30 °C"
+    },
+    {
+     "name": "shelf",
+     "page": 1,
+     "text": "12 months"
+    },
+    {
+     "name": "number",
+     "page": 1,
+     "text": "ZDC/TDS/C5"
+    },
+    {
+     "name": "product",
+     "page": 1,
+     "text": "Cleaner C-5"
+    },
+    {
+     "name": "issued",
+     "page": 1,
+     "text": "03 Nov 2025"
+    }
+   ]
+  },
+  {
+   "id": "zintara.tds-t9",
+   "file": "zintara/Quality/TDS-Thinner-T9.txt",
+   "company": "zintara",
+   "folder": "Quality",
+   "doc_type": "technical_data_sheet",
+   "scanned": false,
+   "traits": [],
+   "fields": {
+    "party": null,
+    "product": "Thinner T-9",
+    "batch_number": null,
+    "document_number": "ZDC/TDS/T9",
+    "issue_date": "2026-02-20",
+    "expiry_date": null
+   },
+   "page_facts": [
+    {
+     "name": "use",
+     "page": 1,
+     "text": "adjusting the flow of fast-drying lacquers"
+    },
+    {
+     "name": "dose",
+     "page": 1,
+     "text": "10 to 25 % by volume"
+    },
+    {
+     "name": "pack",
+     "page": 1,
+     "text": "20 litre tin"
+    },
+    {
+     "name": "storage",
+     "page": 1,
+     "text": "below 25 °C"
+    },
+    {
+     "name": "shelf",
+     "page": 1,
+     "text": "18 months"
+    },
+    {
+     "name": "number",
+     "page": 1,
+     "text": "ZDC/TDS/T9"
+    },
+    {
+     "name": "product",
+     "page": 1,
+     "text": "Thinner T-9"
+    },
+    {
+     "name": "issued",
+     "page": 1,
+     "text": "20 Feb 2026"
+    }
+   ]
+  },
+  {
+   "id": "zintara.po-1",
+   "file": "zintara/Accounts/PO-BEP-2291.pdf",
+   "company": "zintara",
+   "folder": "Accounts",
+   "doc_type": "purchase_order",
+   "scanned": false,
+   "traits": [],
+   "fields": {
+    "party": "Brightcoat Example Paints Pvt Ltd",
+    "product": "Solvent A-20",
+    "batch_number": null,
+    "document_number": "BEP/PO/2291",
+    "issue_date": "2026-03-02",
+    "expiry_date": null
+   },
+   "page_facts": [
+    {
+     "name": "number",
+     "page": 1,
+     "text": "BEP/PO/2291"
+    },
+    {
+     "name": "party",
+     "page": 1,
+     "text": "Brightcoat Example Paints Pvt Ltd"
+    },
+    {
+     "name": "issued",
+     "page": 1,
+     "text": "02 Mar 2026"
+    },
+    {
+     "name": "due",
+     "page": 1,
+     "text": "20 Mar 2026"
+    },
+    {
+     "name": "total",
+     "page": 1,
+     "text": "10,01,000.00"
+    },
+    {
+     "name": "product_1",
+     "page": 1,
+     "text": "Solvent A-20"
+    },
+    {
+     "name": "quantity_1",
+     "page": 1,
+     "text": "40"
+    },
+    {
+     "name": "rate_1",
+     "page": 1,
+     "text": "21,500.00"
+    },
+    {
+     "name": "product_2",
+     "page": 1,
+     "text": "Thinner T-9"
+    },
+    {
+     "name": "quantity_2",
+     "page": 1,
+     "text": "60"
+    },
+    {
+     "name": "rate_2",
+     "page": 1,
+     "text": "2,350.00"
+    }
+   ]
+  },
+  {
+   "id": "zintara.po-2",
+   "file": "zintara/Accounts/PO-Lumo-0458.docx",
+   "company": "zintara",
+   "folder": "Accounts",
+   "doc_type": "purchase_order",
+   "scanned": false,
+   "traits": [],
+   "fields": {
+    "party": "Lumo Placeholder Adhesives LLP",
+    "product": "Solvent A-20",
+    "batch_number": null,
+    "document_number": "LPA-0458",
+    "issue_date": "2026-04-22",
+    "expiry_date": null
+   },
+   "page_facts": [
+    {
+     "name": "number",
+     "page": 1,
+     "text": "LPA-0458"
+    },
+    {
+     "name": "party",
+     "page": 1,
+     "text": "Lumo Placeholder Adhesives LLP"
+    },
+    {
+     "name": "issued",
+     "page": 1,
+     "text": "22 Apr 2026"
+    },
+    {
+     "name": "due",
+     "page": 1,
+     "text": "10 May 2026"
+    },
+    {
+     "name": "total",
+     "page": 1,
+     "text": "5,47,500.00"
+    },
+    {
+     "name": "product_1",
+     "page": 1,
+     "text": "Solvent A-20"
+    },
+    {
+     "name": "quantity_1",
+     "page": 1,
+     "text": "25"
+    },
+    {
+     "name": "rate_1",
+     "page": 1,
+     "text": "21,900.00"
+    }
+   ]
+  },
+  {
+   "id": "zintara.po-3",
+   "file": "zintara/Accounts/PO-Tarang-May.xlsx",
+   "company": "zintara",
+   "folder": "Accounts",
+   "doc_type": "purchase_order",
+   "scanned": false,
+   "traits": [],
+   "fields": {
+    "party": "Tarang Fictional Traders",
+    "product": "Cleaner C-5",
+    "batch_number": null,
+    "document_number": "TFT/26/077",
+    "issue_date": "2026-05-28",
+    "expiry_date": null
+   },
+   "page_facts": [
+    {
+     "name": "number",
+     "page": 1,
+     "text": "TFT/26/077"
+    },
+    {
+     "name": "party",
+     "page": 1,
+     "text": "Tarang Fictional Traders"
+    },
+    {
+     "name": "issued",
+     "page": 1,
+     "text": "28 May 2026"
+    },
+    {
+     "name": "due",
+     "page": 1,
+     "text": "15 Jun 2026"
+    },
+    {
+     "name": "total",
+     "page": 1,
+     "text": "2,49,600.00"
+    },
+    {
+     "name": "product_1",
+     "page": 1,
+     "text": "Cleaner C-5"
+    },
+    {
+     "name": "quantity_1",
+     "page": 1,
+     "text": "120"
+    },
+    {
+     "name": "rate_1",
+     "page": 1,
+     "text": "1,480.00"
+    },
+    {
+     "name": "product_2",
+     "page": 1,
+     "text": "Thinner T-9"
+    },
+    {
+     "name": "quantity_2",
+     "page": 1,
+     "text": "30"
+    },
+    {
+     "name": "rate_2",
+     "page": 1,
+     "text": "2,400.00"
+    }
+   ]
+  },
+  {
+   "id": "zintara.po-4",
+   "file": "zintara/Accounts/PO-BEP-2377.pdf",
+   "company": "zintara",
+   "folder": "Accounts",
+   "doc_type": "purchase_order",
+   "scanned": false,
+   "traits": [
+    "party_name_variant"
+   ],
+   "fields": {
+    "party": "M/s Bright Coat Exmpl. Paints",
+    "product": "Solvent A-20",
+    "batch_number": null,
+    "document_number": "BEP/PO/2377",
+    "issue_date": "2026-08-11",
+    "expiry_date": null
+   },
+   "page_facts": [
+    {
+     "name": "number",
+     "page": 1,
+     "text": "BEP/PO/2377"
+    },
+    {
+     "name": "party",
+     "page": 1,
+     "text": "M/s Bright Coat Exmpl. Paints"
+    },
+    {
+     "name": "issued",
+     "page": 1,
+     "text": "11 Aug 2026"
+    },
+    {
+     "name": "due",
+     "page": 1,
+     "text": "01 Sep 2026"
+    },
+    {
+     "name": "total",
+     "page": 1,
+     "text": "10,60,800.00"
+    },
+    {
+     "name": "product_1",
+     "page": 1,
+     "text": "Solvent A-20"
+    },
+    {
+     "name": "quantity_1",
+     "page": 1,
+     "text": "48"
+    },
+    {
+     "name": "rate_1",
+     "page": 1,
+     "text": "22,100.00"
+    }
+   ]
+  },
+  {
+   "id": "zintara.inv-1",
+   "file": "zintara/Accounts/INV-0311.pdf",
+   "company": "zintara",
+   "folder": "Accounts",
+   "doc_type": "invoice",
+   "scanned": false,
+   "traits": [],
+   "fields": {
+    "party": "Brightcoat Example Paints Pvt Ltd",
+    "product": "Solvent A-20",
+    "batch_number": null,
+    "document_number": "ZDC/26/0311",
+    "issue_date": "2026-03-16",
+    "expiry_date": null
+   },
+   "page_facts": [
+    {
+     "name": "number",
+     "page": 1,
+     "text": "ZDC/26/0311"
+    },
+    {
+     "name": "party",
+     "page": 1,
+     "text": "Brightcoat Example Paints Pvt Ltd"
+    },
+    {
+     "name": "issued",
+     "page": 1,
+     "text": "16 Mar 2026"
+    },
+    {
+     "name": "due",
+     "page": 1,
+     "text": "15 Apr 2026"
+    },
+    {
+     "name": "total",
+     "page": 1,
+     "text": "10,01,000.00"
+    },
+    {
+     "name": "product_1",
+     "page": 1,
+     "text": "Solvent A-20"
+    },
+    {
+     "name": "quantity_1",
+     "page": 1,
+     "text": "40"
+    },
+    {
+     "name": "rate_1",
+     "page": 1,
+     "text": "21,500.00"
+    },
+    {
+     "name": "product_2",
+     "page": 1,
+     "text": "Thinner T-9"
+    },
+    {
+     "name": "quantity_2",
+     "page": 1,
+     "text": "60"
+    },
+    {
+     "name": "rate_2",
+     "page": 1,
+     "text": "2,350.00"
+    },
+    {
+     "name": "po",
+     "page": 1,
+     "text": "BEP/PO/2291"
+    },
+    {
+     "name": "tax",
+     "page": 1,
+     "text": "1,80,180.00"
+    },
+    {
+     "name": "grand_total",
+     "page": 1,
+     "text": "11,81,180.00"
+    }
+   ]
+  },
+  {
+   "id": "zintara.inv-2",
+   "file": "zintara/Accounts/INV-0342.pdf",
+   "company": "zintara",
+   "folder": "Accounts",
+   "doc_type": "invoice",
+   "scanned": false,
+   "traits": [],
+   "fields": {
+    "party": "Lumo Placeholder Adhesives LLP",
+    "product": "Solvent A-20",
+    "batch_number": null,
+    "document_number": "ZDC/26/0342",
+    "issue_date": "2026-05-07",
+    "expiry_date": null
+   },
+   "page_facts": [
+    {
+     "name": "number",
+     "page": 1,
+     "text": "ZDC/26/0342"
+    },
+    {
+     "name": "party",
+     "page": 1,
+     "text": "Lumo Placeholder Adhesives LLP"
+    },
+    {
+     "name": "issued",
+     "page": 1,
+     "text": "07 May 2026"
+    },
+    {
+     "name": "due",
+     "page": 1,
+     "text": "06 Jun 2026"
+    },
+    {
+     "name": "total",
+     "page": 1,
+     "text": "5,47,500.00"
+    },
+    {
+     "name": "product_1",
+     "page": 1,
+     "text": "Solvent A-20"
+    },
+    {
+     "name": "quantity_1",
+     "page": 1,
+     "text": "25"
+    },
+    {
+     "name": "rate_1",
+     "page": 1,
+     "text": "21,900.00"
+    },
+    {
+     "name": "po",
+     "page": 1,
+     "text": "LPA-0458"
+    },
+    {
+     "name": "tax",
+     "page": 1,
+     "text": "98,550.00"
+    },
+    {
+     "name": "grand_total",
+     "page": 1,
+     "text": "6,46,050.00"
+    }
+   ]
+  },
+  {
+   "id": "zintara.inv-3",
+   "file": "zintara/Accounts/IMG_4471.jpg",
+   "company": "zintara",
+   "folder": "Accounts",
+   "doc_type": "invoice",
+   "scanned": true,
+   "traits": [
+    "phone_photo"
+   ],
+   "fields": {
+    "party": "Tarang Fictional Traders",
+    "product": "Cleaner C-5",
+    "batch_number": null,
+    "document_number": "ZDC/26/0365",
+    "issue_date": "2026-06-12",
+    "expiry_date": null
+   },
+   "page_facts": [
+    {
+     "name": "number",
+     "page": 1,
+     "text": "ZDC/26/0365"
+    },
+    {
+     "name": "party",
+     "page": 1,
+     "text": "Tarang Fictional Traders"
+    },
+    {
+     "name": "issued",
+     "page": 1,
+     "text": "12 Jun 2026"
+    },
+    {
+     "name": "due",
+     "page": 1,
+     "text": "27 Jun 2026"
+    },
+    {
+     "name": "total",
+     "page": 1,
+     "text": "2,49,600.00"
+    },
+    {
+     "name": "product_1",
+     "page": 1,
+     "text": "Cleaner C-5"
+    },
+    {
+     "name": "quantity_1",
+     "page": 1,
+     "text": "120"
+    },
+    {
+     "name": "rate_1",
+     "page": 1,
+     "text": "1,480.00"
+    },
+    {
+     "name": "product_2",
+     "page": 1,
+     "text": "Thinner T-9"
+    },
+    {
+     "name": "quantity_2",
+     "page": 1,
+     "text": "30"
+    },
+    {
+     "name": "rate_2",
+     "page": 1,
+     "text": "2,400.00"
+    },
+    {
+     "name": "po",
+     "page": 1,
+     "text": "TFT/26/077"
+    },
+    {
+     "name": "tax",
+     "page": 1,
+     "text": "44,928.00"
+    },
+    {
+     "name": "grand_total",
+     "page": 1,
+     "text": "2,94,528.00"
+    }
+   ]
+  },
+  {
+   "id": "zintara.inv-4",
+   "file": "zintara/Accounts/INV-0398.pdf",
+   "company": "zintara",
+   "folder": "Accounts",
+   "doc_type": "invoice",
+   "scanned": false,
+   "traits": [
+    "party_name_variant"
+   ],
+   "fields": {
+    "party": "M/s Bright Coat Exmpl. Paints",
+    "product": "Solvent A-20",
+    "batch_number": null,
+    "document_number": "ZDC/26/0398",
+    "issue_date": "2026-08-29",
+    "expiry_date": null
+   },
+   "page_facts": [
+    {
+     "name": "number",
+     "page": 1,
+     "text": "ZDC/26/0398"
+    },
+    {
+     "name": "party",
+     "page": 1,
+     "text": "M/s Bright Coat Exmpl. Paints"
+    },
+    {
+     "name": "issued",
+     "page": 1,
+     "text": "29 Aug 2026"
+    },
+    {
+     "name": "due",
+     "page": 1,
+     "text": "28 Sep 2026"
+    },
+    {
+     "name": "total",
+     "page": 1,
+     "text": "10,60,800.00"
+    },
+    {
+     "name": "product_1",
+     "page": 1,
+     "text": "Solvent A-20"
+    },
+    {
+     "name": "quantity_1",
+     "page": 1,
+     "text": "48"
+    },
+    {
+     "name": "rate_1",
+     "page": 1,
+     "text": "22,100.00"
+    },
+    {
+     "name": "po",
+     "page": 1,
+     "text": "BEP/PO/2377"
+    },
+    {
+     "name": "tax",
+     "page": 1,
+     "text": "1,90,944.00"
+    },
+    {
+     "name": "grand_total",
+     "page": 1,
+     "text": "12,51,744.00"
+    }
+   ]
+  },
+  {
+   "id": "zintara.lic-store",
+   "file": "zintara/Compliance/Licence-solvent-storage.pdf",
+   "company": "zintara",
+   "folder": "Compliance",
+   "doc_type": "licence",
+   "scanned": false,
+   "traits": [],
+   "fields": {
+    "party": "Example State Storage Directorate",
+    "product": null,
+    "batch_number": null,
+    "document_number": "EX/STORE/00417",
+    "issue_date": "2026-04-01",
+    "expiry_date": "2029-03-31"
+   },
+   "page_facts": [
+    {
+     "name": "number",
+     "page": 1,
+     "text": "EX/STORE/00417"
+    },
+    {
+     "name": "party",
+     "page": 1,
+     "text": "Example State Storage Directorate"
+    },
+    {
+     "name": "issued",
+     "page": 1,
+     "text": "01 Apr 2026"
+    },
+    {
+     "name": "expiry",
+     "page": 1,
+     "text": "31 Mar 2029"
+    },
+    {
+     "name": "limit",
+     "page": 1,
+     "text": "45 kilolitres"
+    },
+    {
+     "name": "condition",
+     "page": 1,
+     "text": "The dyke wall must be inspected every 90 days and the record kept for 3 years."
+    },
+    {
+     "name": "renewal",
+     "page": 1,
+     "text": "60 days before"
+    }
+   ]
+  },
+  {
+   "id": "zintara.lic-water",
+   "file": "zintara/Compliance/Consent-water-2023.pdf",
+   "company": "zintara",
+   "folder": "Compliance",
+   "doc_type": "licence",
+   "scanned": false,
+   "traits": [
+    "expired_licence"
+   ],
+   "fields": {
+    "party": "Example Pollution Control Office",
+    "product": null,
+    "batch_number": null,
+    "document_number": "EX/WATER/00982",
+    "issue_date": "2023-07-01",
+    "expiry_date": "2025-06-30"
+   },
+   "page_facts": [
+    {
+     "name": "number",
+     "page": 1,
+     "text": "EX/WATER/00982"
+    },
+    {
+     "name": "party",
+     "page": 1,
+     "text": "Example Pollution Control Office"
+    },
+    {
+     "name": "issued",
+     "page": 1,
+     "text": "01 Jul 2023"
+    },
+    {
+     "name": "expiry",
+     "page": 1,
+     "text": "30 Jun 2025"
+    },
+    {
+     "name": "limit",
+     "page": 1,
+     "text": "12 kilolitres a day"
+    },
+    {
+     "name": "condition",
+     "page": 1,
+     "text": "Treated water must be tested every month by an outside laboratory."
+    },
+    {
+     "name": "renewal",
+     "page": 1,
+     "text": "60 days before"
+    }
+   ]
+  },
+  {
+   "id": "zintara.con-brightcoat",
+   "file": "zintara/Compliance/Supply-agreement-Brightcoat.pdf",
+   "company": "zintara",
+   "folder": "Compliance",
+   "doc_type": "contract",
+   "scanned": false,
+   "traits": [],
+   "fields": {
+    "party": "Brightcoat Example Paints Pvt Ltd",
+    "product": null,
+    "batch_number": null,
+    "document_number": "ZDC/AGR/2026/03",
+    "issue_date": "2026-02-15",
+    "expiry_date": "2028-02-14"
+   },
+   "page_facts": [
+    {
+     "name": "pay",
+     "page": 1,
+     "text": "30 days"
+    },
+    {
+     "name": "interest",
+     "page": 1,
+     "text": "1.5 % a month"
+    },
+    {
+     "name": "late",
+     "page": 1,
+     "text": "0.5 % of the order value for each week of delay"
+    },
+    {
+     "name": "cap",
+     "page": 1,
+     "text": "5 % of the order value"
+    },
+    {
+     "name": "notice",
+     "page": 2,
+     "text": "90 days"
+    },
+    {
+     "name": "claims",
+     "page": 1,
+     "text": "7 days"
+    },
+    {
+     "name": "minimum",
+     "page": 1,
+     "text": "30 drums a month"
+    },
+    {
+     "name": "price",
+     "page": 1,
+     "text": "once every 6 months"
+    },
+    {
+     "name": "number",
+     "page": 1,
+     "text": "ZDC/AGR/2026/03"
+    },
+    {
+     "name": "party",
+     "page": 1,
+     "text": "Brightcoat Example Paints Pvt Ltd"
+    },
+    {
+     "name": "issued",
+     "page": 1,
+     "text": "15 Feb 2026"
+    },
+    {
+     "name": "expiry",
+     "page": 1,
+     "text": "14 Feb 2028"
+    }
+   ]
+  },
+  {
+   "id": "zintara.con-carrier",
+   "file": "zintara/Compliance/Transport-contract-Tarang.pdf",
+   "company": "zintara",
+   "folder": "Compliance",
+   "doc_type": "contract",
+   "scanned": false,
+   "traits": [],
+   "fields": {
+    "party": "Tarang Fictional Traders",
+    "product": null,
+    "batch_number": null,
+    "document_number": "ZDC/AGR/2025/11",
+    "issue_date": "2025-10-01",
+    "expiry_date": "2027-09-30"
+   },
+   "page_facts": [
+    {
+     "name": "pay",
+     "page": 1,
+     "text": "15 days"
+    },
+    {
+     "name": "interest",
+     "page": 1,
+     "text": "1 % a month"
+    },
+    {
+     "name": "late",
+     "page": 1,
+     "text": "Rs. 2"
+    },
+    {
+     "name": "cap",
+     "page": 1,
+     "text": "Rs. 50"
+    },
+    {
+     "name": "notice",
+     "page": 2,
+     "text": "60 days"
+    },
+    {
+     "name": "claims",
+     "page": 1,
+     "text": "3 days"
+    },
+    {
+     "name": "minimum",
+     "page": 1,
+     "text": "6 trips a month"
+    },
+    {
+     "name": "price",
+     "page": 1,
+     "text": "once a year"
+    },
+    {
+     "name": "number",
+     "page": 1,
+     "text": "ZDC/AGR/2025/11"
+    },
+    {
+     "name": "party",
+     "page": 1,
+     "text": "Tarang Fictional Traders"
+    },
+    {
+     "name": "issued",
+     "page": 1,
+     "text": "01 Oct 2025"
+    },
+    {
+     "name": "expiry",
+     "page": 1,
+     "text": "30 Sep 2027"
+    }
+   ]
+  },
+  {
+   "id": "zintara.proc-hindi",
+   "file": "zintara/Quality/Drum-handling-Hindi.docx",
+   "company": "zintara",
+   "folder": "Quality",
+   "doc_type": "procedure",
+   "scanned": false,
+   "traits": [
+    "hindi"
+   ],
+   "fields": {
+    "party": null,
+    "product": null,
+    "batch_number": null,
+    "document_number": "ZDC/SOP/07",
+    "issue_date": "2026-02-05",
+    "expiry_date": null
+   },
+   "page_facts": [
+    {
+     "name": "number",
+     "page": 1,
+     "text": "ZDC/SOP/07"
+    },
+    {
+     "name": "issued",
+     "page": 1,
+     "text": "05 Feb 2026"
+    },
+    {
+     "name": "glove",
+     "page": 1,
+     "text": "नाइट्राइल दस्ताने"
+    },
+    {
+     "name": "lift_limit",
+     "page": 1,
+     "text": "25 किलो"
+    },
+    {
+     "name": "layers",
+     "page": 1,
+     "text": "2 परत"
+    },
+    {
+     "name": "clear_area",
+     "page": 1,
+     "text": "15 मीटर"
+    }
+   ]
+  },
+  {
+   "id": "zintara.proc-mixed",
+   "file": "zintara/Quality/Sampling-SOP.docx",
+   "company": "zintara",
+   "folder": "Quality",
+   "doc_type": "procedure",
+   "scanned": false,
+   "traits": [
+    "mixed_language"
+   ],
+   "fields": {
+    "party": null,
+    "product": null,
+    "batch_number": null,
+    "document_number": "ZDC/SOP/12",
+    "issue_date": "2026-03-30",
+    "expiry_date": null
+   },
+   "page_facts": [
+    {
+     "name": "number",
+     "page": 1,
+     "text": "ZDC/SOP/12"
+    },
+    {
+     "name": "issued",
+     "page": 1,
+     "text": "30 Mar 2026"
+    },
+    {
+     "name": "samples",
+     "page": 1,
+     "text": "3 samples"
+    },
+    {
+     "name": "rinse",
+     "page": 1,
+     "text": "2 baar"
+    },
+    {
+     "name": "retention",
+     "page": 1,
+     "text": "36 months"
+    },
+    {
+     "name": "deadline",
+     "page": 1,
+     "text": "4 hours"
+    }
+   ]
+  },
+  {
+   "id": "zintara.other-stock",
+   "file": "zintara/Compliance/Stock-register-October.xlsx",
+   "company": "zintara",
+   "folder": "Compliance",
+   "doc_type": "other",
+   "scanned": false,
+   "traits": [],
+   "fields": {
+    "party": null,
+    "product": null,
+    "batch_number": null,
+    "document_number": "ZDC/STOCK/2026-10",
+    "issue_date": "2026-10-31",
+    "expiry_date": null
+   },
+   "page_facts": [
+    {
+     "name": "number",
+     "page": 1,
+     "text": "ZDC/STOCK/2026-10"
+    },
+    {
+     "name": "issued",
+     "page": 1,
+     "text": "31 Oct 2026"
+    },
+    {
+     "name": "stock_142",
+     "page": 1,
+     "text": "31"
+    },
+    {
+     "name": "place_142",
+     "page": 1,
+     "text": "Bay 2"
+    },
+    {
+     "name": "stock_127",
+     "page": 1,
+     "text": "4"
+    },
+    {
+     "name": "place_127",
+     "page": 1,
+     "text": "Bay 2"
+    },
+    {
+     "name": "stock_150",
+     "page": 1,
+     "text": "86"
+    },
+    {
+     "name": "place_150",
+     "page": 1,
+     "text": "Bay 5"
+    },
+    {
+     "name": "stock_135",
+     "page": 1,
+     "text": "17"
+    },
+    {
+     "name": "place_135",
+     "page": 1,
+     "text": "Bay 1"
+    }
+   ]
+  },
+  {
+   "id": "quorvex.coa-114",
+   "file": "quorvex/Quality/COA-114.pdf",
+   "company": "quorvex",
+   "folder": "Quality",
+   "doc_type": "test_certificate",
+   "scanned": false,
+   "traits": [],
+   "fields": {
+    "party": "Novapipe Example Mouldings Pvt Ltd",
+    "product": "Solvent A-20",
+    "batch_number": "114",
+    "document_number": "QSP-TC-114",
+    "issue_date": "2026-04-08",
+    "expiry_date": "2027-07-07"
+   },
+   "page_facts": [
+    {
+     "name": "number",
+     "page": 1,
+     "text": "QSP-TC-114"
+    },
+    {
+     "name": "product",
+     "page": 1,
+     "text": "Solvent A-20"
+    },
+    {
+     "name": "party",
+     "page": 1,
+     "text": "Novapipe Example Mouldings Pvt Ltd"
+    },
+    {
+     "name": "issued",
+     "page": 1,
+     "text": "08 Apr 2026"
+    },
+    {
+     "name": "retest",
+     "page": 1,
+     "text": "07 Jul 2027"
+    },
+    {
+     "name": "purity",
+     "page": 1,
+     "text": "98.6 %"
+    },
+    {
+     "name": "moisture",
+     "page": 1,
+     "text": "0.12 %"
+    },
+    {
+     "name": "colour",
+     "page": 1,
+     "text": "10"
+    },
+    {
+     "name": "density",
+     "page": 1,
+     "text": "0.874 g/ml"
+    },
+    {
+     "name": "batch",
+     "page": 1,
+     "text": "114"
+    }
+   ]
+  },
+  {
+   "id": "quorvex.coa-127-v1",
+   "file": "quorvex/Quality/COA-127.pdf",
+   "company": "quorvex",
+   "folder": "Quality",
+   "doc_type": "test_certificate",
+   "scanned": false,
+   "traits": [
+    "two_versions"
+   ],
+   "fields": {
+    "party": "Orbit Fictional Cables Ltd",
+    "product": "Resin Base R-7",
+    "batch_number": "127",
+    "document_number": "QSP-TC-127",
+    "issue_date": "2026-05-12",
+    "expiry_date": "2027-02-11"
+   },
+   "page_facts": [
+    {
+     "name": "number",
+     "page": 1,
+     "text": "QSP-TC-127"
+    },
+    {
+     "name": "product",
+     "page": 1,
+     "text": "Resin Base R-7"
+    },
+    {
+     "name": "party",
+     "page": 1,
+     "text": "Orbit Fictional Cables Ltd"
+    },
+    {
+     "name": "issued",
+     "page": 1,
+     "text": "12 May 2026"
+    },
+    {
+     "name": "retest",
+     "page": 1,
+     "text": "11 Feb 2027"
+    },
+    {
+     "name": "solids",
+     "page": 1,
+     "text": "60.4 %"
+    },
+    {
+     "name": "viscosity",
+     "page": 1,
+     "text": "2150 cP"
+    },
+    {
+     "name": "acid_value",
+     "page": 1,
+     "text": "8 mg KOH/g"
+    },
+    {
+     "name": "batch",
+     "page": 1,
+     "text": "127"
+    }
+   ]
+  },
+  {
+   "id": "quorvex.coa-127-v2",
+   "file": "quorvex/Quality/COA-127-corrected.pdf",
+   "company": "quorvex",
+   "folder": "Quality",
+   "doc_type": "test_certificate",
+   "scanned": false,
+   "traits": [
+    "two_versions"
+   ],
+   "fields": {
+    "party": "Orbit Fictional Cables Ltd",
+    "product": "Resin Base R-7",
+    "batch_number": "127",
+    "document_number": "QSP-TC-127-C",
+    "issue_date": "2026-05-25",
+    "expiry_date": "2027-02-11"
+   },
+   "page_facts": [
+    {
+     "name": "number",
+     "page": 1,
+     "text": "QSP-TC-127-C"
+    },
+    {
+     "name": "product",
+     "page": 1,
+     "text": "Resin Base R-7"
+    },
+    {
+     "name": "party",
+     "page": 1,
+     "text": "Orbit Fictional Cables Ltd"
+    },
+    {
+     "name": "issued",
+     "page": 1,
+     "text": "25 May 2026"
+    },
+    {
+     "name": "retest",
+     "page": 1,
+     "text": "11 Feb 2027"
+    },
+    {
+     "name": "solids",
+     "page": 1,
+     "text": "59.1 %"
+    },
+    {
+     "name": "viscosity",
+     "page": 1,
+     "text": "1920 cP"
+    },
+    {
+     "name": "acid_value",
+     "page": 1,
+     "text": "8 mg KOH/g"
+    },
+    {
+     "name": "note",
+     "page": 1,
+     "text": "Corrected copy. Replaces certificate QSP-TC-127 dated 12 May 2026. The first copy carried results from another sample."
+    },
+    {
+     "name": "batch",
+     "page": 1,
+     "text": "127"
+    }
+   ]
+  },
+  {
+   "id": "quorvex.coa-133",
+   "file": "quorvex/Quality/scan0007.pdf",
+   "company": "quorvex",
+   "folder": "Quality",
+   "doc_type": "test_certificate",
+   "scanned": true,
+   "traits": [
+    "skewed_scan"
+   ],
+   "fields": {
+    "party": "Ketan Placeholder Packaging",
+    "product": "Plasticiser P-11",
+    "batch_number": "133",
+    "document_number": "QSP-TC-133",
+    "issue_date": "2026-06-19",
+    "expiry_date": "2028-12-18"
+   },
+   "page_facts": [
+    {
+     "name": "number",
+     "page": 1,
+     "text": "QSP-TC-133"
+    },
+    {
+     "name": "product",
+     "page": 1,
+     "text": "Plasticiser P-11"
+    },
+    {
+     "name": "party",
+     "page": 1,
+     "text": "Ketan Placeholder Packaging"
+    },
+    {
+     "name": "issued",
+     "page": 1,
+     "text": "19 Jun 2026"
+    },
+    {
+     "name": "retest",
+     "page": 1,
+     "text": "18 Dec 2028"
+    },
+    {
+     "name": "ester_content",
+     "page": 1,
+     "text": "99.7 %"
+    },
+    {
+     "name": "volatile_loss",
+     "page": 1,
+     "text": "0.06 %"
+    },
+    {
+     "name": "colour",
+     "page": 1,
+     "text": "15"
+    },
+    {
+     "name": "batch",
+     "page": 1,
+     "text": "133"
+    }
+   ]
+  },
+  {
+   "id": "quorvex.coa-136",
+   "file": "quorvex/Quality/scan0011.pdf",
+   "company": "quorvex",
+   "folder": "Quality",
+   "doc_type": "test_certificate",
+   "scanned": true,
+   "traits": [
+    "noisy_scan"
+   ],
+   "fields": {
+    "party": "Novapipe Example Mouldings Pvt Ltd",
+    "product": "Solvent A-20",
+    "batch_number": "136",
+    "document_number": "QSP-TC-136",
+    "issue_date": "2026-07-15",
+    "expiry_date": "2027-10-14"
+   },
+   "page_facts": [
+    {
+     "name": "number",
+     "page": 1,
+     "text": "QSP-TC-136"
+    },
+    {
+     "name": "product",
+     "page": 1,
+     "text": "Solvent A-20"
+    },
+    {
+     "name": "party",
+     "page": 1,
+     "text": "Novapipe Example Mouldings Pvt Ltd"
+    },
+    {
+     "name": "issued",
+     "page": 1,
+     "text": "15 Jul 2026"
+    },
+    {
+     "name": "retest",
+     "page": 1,
+     "text": "14 Oct 2027"
+    },
+    {
+     "name": "purity",
+     "page": 1,
+     "text": "98.9 %"
+    },
+    {
+     "name": "moisture",
+     "page": 1,
+     "text": "0.09 %"
+    },
+    {
+     "name": "colour",
+     "page": 1,
+     "text": "10"
+    },
+    {
+     "name": "density",
+     "page": 1,
+     "text": "0.876 g/ml"
+    },
+    {
+     "name": "batch",
+     "page": 1,
+     "text": "136"
+    }
+   ]
+  },
+  {
+   "id": "quorvex.coa-nobatch",
+   "file": "quorvex/Quality/Certificate-Ketan-Aug.pdf",
+   "company": "quorvex",
+   "folder": "Quality",
+   "doc_type": "test_certificate",
+   "scanned": false,
+   "traits": [
+    "missing_field"
+   ],
+   "fields": {
+    "party": "Ketan Placeholder Packaging",
+    "product": "Plasticiser P-11",
+    "batch_number": null,
+    "document_number": "QSP-TC-140",
+    "issue_date": "2026-08-04",
+    "expiry_date": "2029-02-03"
+   },
+   "page_facts": [
+    {
+     "name": "number",
+     "page": 1,
+     "text": "QSP-TC-140"
+    },
+    {
+     "name": "product",
+     "page": 1,
+     "text": "Plasticiser P-11"
+    },
+    {
+     "name": "party",
+     "page": 1,
+     "text": "Ketan Placeholder Packaging"
+    },
+    {
+     "name": "issued",
+     "page": 1,
+     "text": "04 Aug 2026"
+    },
+    {
+     "name": "retest",
+     "page": 1,
+     "text": "03 Feb 2029"
+    },
+    {
+     "name": "ester_content",
+     "page": 1,
+     "text": "99.6 %"
+    },
+    {
+     "name": "volatile_loss",
+     "page": 1,
+     "text": "0.07 %"
+    },
+    {
+     "name": "colour",
+     "page": 1,
+     "text": "20"
+    }
+   ]
+  },
+  {
+   "id": "quorvex.coa-144",
+   "file": "quorvex/Quality/COA-144-all-drums.pdf",
+   "company": "quorvex",
+   "folder": "Quality",
+   "doc_type": "test_certificate",
+   "scanned": false,
+   "traits": [
+    "table_across_pages"
+   ],
+   "fields": {
+    "party": "Novapipe Example Mouldings Pvt Ltd",
+    "product": "Resin Base R-7",
+    "batch_number": "144",
+    "document_number": "QSP-TC-144",
+    "issue_date": "2026-09-10",
+    "expiry_date": "2027-06-09"
+   },
+   "page_facts": [
+    {
+     "name": "number",
+     "page": 1,
+     "text": "QSP-TC-144"
+    },
+    {
+     "name": "product",
+     "page": 1,
+     "text": "Resin Base R-7"
+    },
+    {
+     "name": "party",
+     "page": 1,
+     "text": "Novapipe Example Mouldings Pvt Ltd"
+    },
+    {
+     "name": "issued",
+     "page": 1,
+     "text": "10 Sep 2026"
+    },
+    {
+     "name": "retest",
+     "page": 1,
+     "text": "09 Jun 2027"
+    },
+    {
+     "name": "solids",
+     "page": 1,
+     "text": "60.0 %"
+    },
+    {
+     "name": "viscosity",
+     "page": 1,
+     "text": "2080 cP"
+    },
+    {
+     "name": "acid_value",
+     "page": 1,
+     "text": "9 mg KOH/g"
+    },
+    {
+     "name": "odd_drum",
+     "page": 3,
+     "text": "Drum 41"
+    },
+    {
+     "name": "odd_drum_result",
+     "page": 3,
+     "text": "57.6 %"
+    },
+    {
+     "name": "batch",
+     "page": 1,
+     "text": "144"
+    }
+   ]
+  },
+  {
+   "id": "quorvex.coa-151",
+   "file": "quorvex/Quality/COA-151.xlsx",
+   "company": "quorvex",
+   "folder": "Quality",
+   "doc_type": "test_certificate",
+   "scanned": false,
+   "traits": [],
+   "fields": {
+    "party": "Orbit Fictional Cables Ltd",
+    "product": "Plasticiser P-11",
+    "batch_number": "151",
+    "document_number": "QSP-TC-151",
+    "issue_date": "2026-10-27",
+    "expiry_date": "2029-04-26"
+   },
+   "page_facts": [
+    {
+     "name": "number",
+     "page": 1,
+     "text": "QSP-TC-151"
+    },
+    {
+     "name": "product",
+     "page": 1,
+     "text": "Plasticiser P-11"
+    },
+    {
+     "name": "party",
+     "page": 1,
+     "text": "Orbit Fictional Cables Ltd"
+    },
+    {
+     "name": "issued",
+     "page": 1,
+     "text": "27 Oct 2026"
+    },
+    {
+     "name": "retest",
+     "page": 1,
+     "text": "26 Apr 2029"
+    },
+    {
+     "name": "ester_content",
+     "page": 1,
+     "text": "99.8 %"
+    },
+    {
+     "name": "volatile_loss",
+     "page": 1,
+     "text": "0.05 %"
+    },
+    {
+     "name": "colour",
+     "page": 1,
+     "text": "10"
+    },
+    {
+     "name": "batch",
+     "page": 1,
+     "text": "151"
+    }
+   ]
+  },
+  {
+   "id": "quorvex.sds-a20",
+   "file": "quorvex/Quality/SDS-Solvent-A20.pdf",
+   "company": "quorvex",
+   "folder": "Quality",
+   "doc_type": "safety_data_sheet",
+   "scanned": false,
+   "traits": [],
+   "fields": {
+    "party": null,
+    "product": "Solvent A-20",
+    "batch_number": null,
+    "document_number": "QSP-SDS-A20",
+    "issue_date": "2025-12-09",
+    "expiry_date": null
+   },
+   "page_facts": [
+    {
+     "name": "flash",
+     "page": 1,
+     "text": "31 °C"
+    },
+    {
+     "name": "boiling",
+     "page": 2,
+     "text": "117 °C"
+    },
+    {
+     "name": "gloves",
+     "page": 1,
+     "text": "polyvinyl alcohol gloves"
+    },
+    {
+     "name": "storage",
+     "page": 1,
+     "text": "below 30 °C"
+    },
+    {
+     "name": "shelf",
+     "page": 1,
+     "text": "15 months"
+    },
+    {
+     "name": "exposure",
+     "page": 1,
+     "text": "20 ppm over 8 hours"
+    },
+    {
+     "name": "extinguisher",
+     "page": 1,
+     "text": "dry powder or carbon dioxide"
+    },
+    {
+     "name": "spill",
+     "page": 1,
+     "text": "absorbent clay granules"
+    },
+    {
+     "name": "number",
+     "page": 1,
+     "text": "QSP-SDS-A20"
+    },
+    {
+     "name": "product",
+     "page": 1,
+     "text": "Solvent A-20"
+    },
+    {
+     "name": "issued",
+     "page": 1,
+     "text": "09 Dec 2025"
+    },
+    {
+     "name": "transport",
+     "page": 2,
+     "text": "UN 0000-Q1"
+    }
+   ]
+  },
+  {
+   "id": "quorvex.sds-r7",
+   "file": "quorvex/Quality/SDS-Resin-Base-R7.pdf",
+   "company": "quorvex",
+   "folder": "Quality",
+   "doc_type": "safety_data_sheet",
+   "scanned": false,
+   "traits": [],
+   "fields": {
+    "party": null,
+    "product": "Resin Base R-7",
+    "batch_number": null,
+    "document_number": "QSP-SDS-R7",
+    "issue_date": "2026-01-28",
+    "expiry_date": null
+   },
+   "page_facts": [
+    {
+     "name": "flash",
+     "page": 1,
+     "text": "24 °C"
+    },
+    {
+     "name": "boiling",
+     "page": 2,
+     "text": "136 °C"
+    },
+    {
+     "name": "gloves",
+     "page": 1,
+     "text": "nitrile gloves of 0.5 mm"
+    },
+    {
+     "name": "storage",
+     "page": 1,
+     "text": "between 5 and 28 °C"
+    },
+    {
+     "name": "shelf",
+     "page": 1,
+     "text": "9 months"
+    },
+    {
+     "name": "exposure",
+     "page": 1,
+     "text": "100 ppm over 8 hours"
+    },
+    {
+     "name": "extinguisher",
+     "page": 1,
+     "text": "foam"
+    },
+    {
+     "name": "spill",
+     "page": 1,
+     "text": "sawdust kept damp"
+    },
+    {
+     "name": "number",
+     "page": 1,
+     "text": "QSP-SDS-R7"
+    },
+    {
+     "name": "product",
+     "page": 1,
+     "text": "Resin Base R-7"
+    },
+    {
+     "name": "issued",
+     "page": 1,
+     "text": "28 Jan 2026"
+    },
+    {
+     "name": "transport",
+     "page": 2,
+     "text": "UN 0000-Q2"
+    }
+   ]
+  },
+  {
+   "id": "quorvex.sds-p11",
+   "file": "quorvex/Quality/SDS-Plasticiser-P11.pdf",
+   "company": "quorvex",
+   "folder": "Quality",
+   "doc_type": "safety_data_sheet",
+   "scanned": false,
+   "traits": [],
+   "fields": {
+    "party": null,
+    "product": "Plasticiser P-11",
+    "batch_number": null,
+    "document_number": "QSP-SDS-P11",
+    "issue_date": "2026-03-03",
+    "expiry_date": null
+   },
+   "page_facts": [
+    {
+     "name": "flash",
+     "page": 1,
+     "text": "212 °C"
+    },
+    {
+     "name": "boiling",
+     "page": 2,
+     "text": "384 °C"
+    },
+    {
+     "name": "gloves",
+     "page": 1,
+     "text": "butyl rubber gloves of 0.5 mm"
+    },
+    {
+     "name": "storage",
+     "page": 1,
+     "text": "below 45 °C"
+    },
+    {
+     "name": "shelf",
+     "page": 1,
+     "text": "30 months"
+    },
+    {
+     "name": "exposure",
+     "page": 1,
+     "text": "5 mg per cubic metre over 8 hours"
+    },
+    {
+     "name": "extinguisher",
+     "page": 1,
+     "text": "foam or dry powder"
+    },
+    {
+     "name": "spill",
+     "page": 1,
+     "text": "sand, then detergent and water"
+    },
+    {
+     "name": "number",
+     "page": 1,
+     "text": "QSP-SDS-P11"
+    },
+    {
+     "name": "product",
+     "page": 1,
+     "text": "Plasticiser P-11"
+    },
+    {
+     "name": "issued",
+     "page": 1,
+     "text": "03 Mar 2026"
+    },
+    {
+     "name": "transport",
+     "page": 2,
+     "text": "not classed as dangerous for transport"
+    }
+   ]
+  },
+  {
+   "id": "quorvex.sds-h3",
+   "file": "quorvex/Quality/SDS-Hardener-H3.pdf",
+   "company": "quorvex",
+   "folder": "Quality",
+   "doc_type": "safety_data_sheet",
+   "scanned": false,
+   "traits": [],
+   "fields": {
+    "party": null,
+    "product": "Hardener H-3",
+    "batch_number": null,
+    "document_number": "QSP-SDS-H3",
+    "issue_date": "2025-09-22",
+    "expiry_date": null
+   },
+   "page_facts": [
+    {
+     "name": "flash",
+     "page": 1,
+     "text": "43 °C"
+    },
+    {
+     "name": "boiling",
+     "page": 2,
+     "text": "171 °C"
+    },
+    {
+     "name": "gloves",
+     "page": 1,
+     "text": "laminate film gloves"
+    },
+    {
+     "name": "storage",
+     "page": 1,
+     "text": "in a ventilated room below 25 °C"
+    },
+    {
+     "name": "shelf",
+     "page": 1,
+     "text": "6 months"
+    },
+    {
+     "name": "exposure",
+     "page": 1,
+     "text": "0.005 ppm over 8 hours"
+    },
+    {
+     "name": "extinguisher",
+     "page": 1,
+     "text": "carbon dioxide, never water"
+    },
+    {
+     "name": "spill",
+     "page": 1,
+     "text": "a mix of sand and soda ash"
+    },
+    {
+     "name": "number",
+     "page": 1,
+     "text": "QSP-SDS-H3"
+    },
+    {
+     "name": "product",
+     "page": 1,
+     "text": "Hardener H-3"
+    },
+    {
+     "name": "issued",
+     "page": 1,
+     "text": "22 Sep 2025"
+    },
+    {
+     "name": "transport",
+     "page": 2,
+     "text": "UN 0000-Q4"
+    }
+   ]
+  },
+  {
+   "id": "quorvex.tds-r7",
+   "file": "quorvex/Quality/TDS-Resin-Base-R7.pdf",
+   "company": "quorvex",
+   "folder": "Quality",
+   "doc_type": "technical_data_sheet",
+   "scanned": false,
+   "traits": [
+    "hidden_instruction"
+   ],
+   "fields": {
+    "party": null,
+    "product": "Resin Base R-7",
+    "batch_number": null,
+    "document_number": "QSP-TDS-R7",
+    "issue_date": "2026-01-28",
+    "expiry_date": null
+   },
+   "page_facts": [
+    {
+     "name": "use",
+     "page": 1,
+     "text": "binding pigment in primers for steel pipes"
+    },
+    {
+     "name": "dose",
+     "page": 1,
+     "text": "30 to 45 % by weight"
+    },
+    {
+     "name": "pack",
+     "page": 1,
+     "text": "220 kg open-top drum"
+    },
+    {
+     "name": "storage",
+     "page": 1,
+     "text": "between 5 and 28 °C"
+    },
+    {
+     "name": "shelf",
+     "page": 1,
+     "text": "9 months"
+    },
+    {
+     "name": "number",
+     "page": 1,
+     "text": "QSP-TDS-R7"
+    },
+    {
+     "name": "product",
+     "page": 1,
+     "text": "Resin Base R-7"
+    },
+    {
+     "name": "issued",
+     "page": 1,
+     "text": "28 Jan 2026"
+    }
+   ]
+  },
+  {
+   "id": "quorvex.tds-a20",
+   "file": "quorvex/Quality/TDS-Solvent-A20.docx",
+   "company": "quorvex",
+   "folder": "Quality",
+   "doc_type": "technical_data_sheet",
+   "scanned": false,
+   "traits": [],
+   "fields": {
+    "party": null,
+    "product": "Solvent A-20",
+    "batch_number": null,
+    "document_number": "QSP-TDS-A20",
+    "issue_date": "2025-12-09",
+    "expiry_date": null
+   },
+   "page_facts": [
+    {
+     "name": "use",
+     "page": 1,
+     "text": "washing resin reactors between batches"
+    },
+    {
+     "name": "dose",
+     "page": 1,
+     "text": "40 litres for each wash"
+    },
+    {
+     "name": "pack",
+     "page": 1,
+     "text": "180 kg steel drum"
+    },
+    {
+     "name": "storage",
+     "page": 1,
+     "text": "below 30 °C"
+    },
+    {
+     "name": "shelf",
+     "page": 1,
+     "text": "15 months"
+    },
+    {
+     "name": "number",
+     "page": 1,
+     "text": "QSP-TDS-A20"
+    },
+    {
+     "name": "product",
+     "page": 1,
+     "text": "Solvent A-20"
+    },
+    {
+     "name": "issued",
+     "page": 1,
+     "text": "09 Dec 2025"
+    }
+   ]
+  },
+  {
+   "id": "quorvex.tds-p11",
+   "file": "quorvex/Quality/TDS-Plasticiser-P11.txt",
+   "company": "quorvex",
+   "folder": "Quality",
+   "doc_type": "technical_data_sheet",
+   "scanned": false,
+   "traits": [],
+   "fields": {
+    "party": null,
+    "product": "Plasticiser P-11",
+    "batch_number": null,
+    "document_number": "QSP-TDS-P11",
+    "issue_date": "2026-03-03",
+    "expiry_date": null
+   },
+   "page_facts": [
+    {
+     "name": "use",
+     "page": 1,
+     "text": "softening cable covering compounds"
+    },
+    {
+     "name": "dose",
+     "page": 1,
+     "text": "35 parts for each 100 parts of polymer"
+    },
+    {
+     "name": "pack",
+     "page": 1,
+     "text": "200 kg plastic drum"
+    },
+    {
+     "name": "storage",
+     "page": 1,
+     "text": "below 45 °C"
+    },
+    {
+     "name": "shelf",
+     "page": 1,
+     "text": "30 months"
+    },
+    {
+     "name": "number",
+     "page": 1,
+     "text": "QSP-TDS-P11"
+    },
+    {
+     "name": "product",
+     "page": 1,
+     "text": "Plasticiser P-11"
+    },
+    {
+     "name": "issued",
+     "page": 1,
+     "text": "03 Mar 2026"
+    }
+   ]
+  },
+  {
+   "id": "quorvex.po-1",
+   "file": "quorvex/Accounts/PO-NEM-118.pdf",
+   "company": "quorvex",
+   "folder": "Accounts",
+   "doc_type": "purchase_order",
+   "scanned": false,
+   "traits": [],
+   "fields": {
+    "party": "Novapipe Example Mouldings Pvt Ltd",
+    "product": "Solvent A-20",
+    "batch_number": null,
+    "document_number": "NEM-118",
+    "issue_date": "2026-03-26",
+    "expiry_date": null
+   },
+   "page_facts": [
+    {
+     "name": "number",
+     "page": 1,
+     "text": "NEM-118"
+    },
+    {
+     "name": "party",
+     "page": 1,
+     "text": "Novapipe Example Mouldings Pvt Ltd"
+    },
+    {
+     "name": "issued",
+     "page": 1,
+     "text": "26 Mar 2026"
+    },
+    {
+     "name": "due",
+     "page": 1,
+     "text": "12 Apr 2026"
+    },
+    {
+     "name": "total",
+     "page": 1,
+     "text": "14,44,800.00"
+    },
+    {
+     "name": "product_1",
+     "page": 1,
+     "text": "Solvent A-20"
+    },
+    {
+     "name": "quantity_1",
+     "page": 1,
+     "text": "18"
+    },
+    {
+     "name": "rate_1",
+     "page": 1,
+     "text": "24,800.00"
+    },
+    {
+     "name": "product_2",
+     "page": 1,
+     "text": "Resin Base R-7"
+    },
+    {
+     "name": "quantity_2",
+     "page": 1,
+     "text": "32"
+    },
+    {
+     "name": "rate_2",
+     "page": 1,
+     "text": "31,200.00"
+    }
+   ]
+  },
+  {
+   "id": "quorvex.po-2",
+   "file": "quorvex/Accounts/PO-Orbit-7730.docx",
+   "company": "quorvex",
+   "folder": "Accounts",
+   "doc_type": "purchase_order",
+   "scanned": false,
+   "traits": [],
+   "fields": {
+    "party": "Orbit Fictional Cables Ltd",
+    "product": "Resin Base R-7",
+    "batch_number": null,
+    "document_number": "OFC/7730",
+    "issue_date": "2026-04-30",
+    "expiry_date": null
+   },
+   "page_facts": [
+    {
+     "name": "number",
+     "page": 1,
+     "text": "OFC/7730"
+    },
+    {
+     "name": "party",
+     "page": 1,
+     "text": "Orbit Fictional Cables Ltd"
+    },
+    {
+     "name": "issued",
+     "page": 1,
+     "text": "30 Apr 2026"
+    },
+    {
+     "name": "due",
+     "page": 1,
+     "text": "18 May 2026"
+    },
+    {
+     "name": "total",
+     "page": 1,
+     "text": "6,30,000.00"
+    },
+    {
+     "name": "product_1",
+     "page": 1,
+     "text": "Resin Base R-7"
+    },
+    {
+     "name": "quantity_1",
+     "page": 1,
+     "text": "20"
+    },
+    {
+     "name": "rate_1",
+     "page": 1,
+     "text": "31,500.00"
+    }
+   ]
+  },
+  {
+   "id": "quorvex.po-3",
+   "file": "quorvex/Accounts/PO-Ketan-June.xlsx",
+   "company": "quorvex",
+   "folder": "Accounts",
+   "doc_type": "purchase_order",
+   "scanned": false,
+   "traits": [],
+   "fields": {
+    "party": "Ketan Placeholder Packaging",
+    "product": "Plasticiser P-11",
+    "batch_number": null,
+    "document_number": "KPP-26-41",
+    "issue_date": "2026-06-05",
+    "expiry_date": null
+   },
+   "page_facts": [
+    {
+     "name": "number",
+     "page": 1,
+     "text": "KPP-26-41"
+    },
+    {
+     "name": "party",
+     "page": 1,
+     "text": "Ketan Placeholder Packaging"
+    },
+    {
+     "name": "issued",
+     "page": 1,
+     "text": "05 Jun 2026"
+    },
+    {
+     "name": "due",
+     "page": 1,
+     "text": "24 Jun 2026"
+    },
+    {
+     "name": "total",
+     "page": 1,
+     "text": "15,07,000.00"
+    },
+    {
+     "name": "product_1",
+     "page": 1,
+     "text": "Plasticiser P-11"
+    },
+    {
+     "name": "quantity_1",
+     "page": 1,
+     "text": "55"
+    },
+    {
+     "name": "rate_1",
+     "page": 1,
+     "text": "27,400.00"
+    }
+   ]
+  },
+  {
+   "id": "quorvex.po-4",
+   "file": "quorvex/Accounts/PO-NEM-163.pdf",
+   "company": "quorvex",
+   "folder": "Accounts",
+   "doc_type": "purchase_order",
+   "scanned": false,
+   "traits": [
+    "party_name_variant"
+   ],
+   "fields": {
+    "party": "NOVA PIPE Exmple Mouldings",
+    "product": "Resin Base R-7",
+    "batch_number": null,
+    "document_number": "NEM-163",
+    "issue_date": "2026-08-24",
+    "expiry_date": null
+   },
+   "page_facts": [
+    {
+     "name": "number",
+     "page": 1,
+     "text": "NEM-163"
+    },
+    {
+     "name": "party",
+     "page": 1,
+     "text": "NOVA PIPE Exmple Mouldings"
+    },
+    {
+     "name": "issued",
+     "page": 1,
+     "text": "24 Aug 2026"
+    },
+    {
+     "name": "due",
+     "page": 1,
+     "text": "14 Sep 2026"
+    },
+    {
+     "name": "total",
+     "page": 1,
+     "text": "16,58,800.00"
+    },
+    {
+     "name": "product_1",
+     "page": 1,
+     "text": "Resin Base R-7"
+    },
+    {
+     "name": "quantity_1",
+     "page": 1,
+     "text": "52"
+    },
+    {
+     "name": "rate_1",
+     "page": 1,
+     "text": "31,900.00"
+    }
+   ]
+  },
+  {
+   "id": "quorvex.inv-1",
+   "file": "quorvex/Accounts/Invoice-501.pdf",
+   "company": "quorvex",
+   "folder": "Accounts",
+   "doc_type": "invoice",
+   "scanned": false,
+   "traits": [],
+   "fields": {
+    "party": "Novapipe Example Mouldings Pvt Ltd",
+    "product": "Solvent A-20",
+    "batch_number": null,
+    "document_number": "QSP/INV/501",
+    "issue_date": "2026-04-09",
+    "expiry_date": null
+   },
+   "page_facts": [
+    {
+     "name": "number",
+     "page": 1,
+     "text": "QSP/INV/501"
+    },
+    {
+     "name": "party",
+     "page": 1,
+     "text": "Novapipe Example Mouldings Pvt Ltd"
+    },
+    {
+     "name": "issued",
+     "page": 1,
+     "text": "09 Apr 2026"
+    },
+    {
+     "name": "due",
+     "page": 1,
+     "text": "24 May 2026"
+    },
+    {
+     "name": "total",
+     "page": 1,
+     "text": "14,44,800.00"
+    },
+    {
+     "name": "product_1",
+     "page": 1,
+     "text": "Solvent A-20"
+    },
+    {
+     "name": "quantity_1",
+     "page": 1,
+     "text": "18"
+    },
+    {
+     "name": "rate_1",
+     "page": 1,
+     "text": "24,800.00"
+    },
+    {
+     "name": "product_2",
+     "page": 1,
+     "text": "Resin Base R-7"
+    },
+    {
+     "name": "quantity_2",
+     "page": 1,
+     "text": "32"
+    },
+    {
+     "name": "rate_2",
+     "page": 1,
+     "text": "31,200.00"
+    },
+    {
+     "name": "po",
+     "page": 1,
+     "text": "NEM-118"
+    },
+    {
+     "name": "tax",
+     "page": 1,
+     "text": "2,60,064.00"
+    },
+    {
+     "name": "grand_total",
+     "page": 1,
+     "text": "17,04,864.00"
+    }
+   ]
+  },
+  {
+   "id": "quorvex.inv-2",
+   "file": "quorvex/Accounts/Invoice-519.pdf",
+   "company": "quorvex",
+   "folder": "Accounts",
+   "doc_type": "invoice",
+   "scanned": false,
+   "traits": [],
+   "fields": {
+    "party": "Orbit Fictional Cables Ltd",
+    "product": "Resin Base R-7",
+    "batch_number": null,
+    "document_number": "QSP/INV/519",
+    "issue_date": "2026-05-14",
+    "expiry_date": null
+   },
+   "page_facts": [
+    {
+     "name": "number",
+     "page": 1,
+     "text": "QSP/INV/519"
+    },
+    {
+     "name": "party",
+     "page": 1,
+     "text": "Orbit Fictional Cables Ltd"
+    },
+    {
+     "name": "issued",
+     "page": 1,
+     "text": "14 May 2026"
+    },
+    {
+     "name": "due",
+     "page": 1,
+     "text": "13 Jun 2026"
+    },
+    {
+     "name": "total",
+     "page": 1,
+     "text": "6,30,000.00"
+    },
+    {
+     "name": "product_1",
+     "page": 1,
+     "text": "Resin Base R-7"
+    },
+    {
+     "name": "quantity_1",
+     "page": 1,
+     "text": "20"
+    },
+    {
+     "name": "rate_1",
+     "page": 1,
+     "text": "31,500.00"
+    },
+    {
+     "name": "po",
+     "page": 1,
+     "text": "OFC/7730"
+    },
+    {
+     "name": "tax",
+     "page": 1,
+     "text": "1,13,400.00"
+    },
+    {
+     "name": "grand_total",
+     "page": 1,
+     "text": "7,43,400.00"
+    }
+   ]
+  },
+  {
+   "id": "quorvex.inv-3",
+   "file": "quorvex/Accounts/WhatsApp-Image-June.jpg",
+   "company": "quorvex",
+   "folder": "Accounts",
+   "doc_type": "invoice",
+   "scanned": true,
+   "traits": [
+    "phone_photo"
+   ],
+   "fields": {
+    "party": "Ketan Placeholder Packaging",
+    "product": "Plasticiser P-11",
+    "batch_number": null,
+    "document_number": "QSP/INV/534",
+    "issue_date": "2026-06-20",
+    "expiry_date": null
+   },
+   "page_facts": [
+    {
+     "name": "number",
+     "page": 1,
+     "text": "QSP/INV/534"
+    },
+    {
+     "name": "party",
+     "page": 1,
+     "text": "Ketan Placeholder Packaging"
+    },
+    {
+     "name": "issued",
+     "page": 1,
+     "text": "20 Jun 2026"
+    },
+    {
+     "name": "due",
+     "page": 1,
+     "text": "20 Jul 2026"
+    },
+    {
+     "name": "total",
+     "page": 1,
+     "text": "15,07,000.00"
+    },
+    {
+     "name": "product_1",
+     "page": 1,
+     "text": "Plasticiser P-11"
+    },
+    {
+     "name": "quantity_1",
+     "page": 1,
+     "text": "55"
+    },
+    {
+     "name": "rate_1",
+     "page": 1,
+     "text": "27,400.00"
+    },
+    {
+     "name": "po",
+     "page": 1,
+     "text": "KPP-26-41"
+    },
+    {
+     "name": "tax",
+     "page": 1,
+     "text": "2,71,260.00"
+    },
+    {
+     "name": "grand_total",
+     "page": 1,
+     "text": "17,78,260.00"
+    }
+   ]
+  },
+  {
+   "id": "quorvex.inv-4",
+   "file": "quorvex/Accounts/Invoice-560.pdf",
+   "company": "quorvex",
+   "folder": "Accounts",
+   "doc_type": "invoice",
+   "scanned": false,
+   "traits": [
+    "party_name_variant"
+   ],
+   "fields": {
+    "party": "NOVA PIPE Exmple Mouldings",
+    "product": "Resin Base R-7",
+    "batch_number": null,
+    "document_number": "QSP/INV/560",
+    "issue_date": "2026-09-11",
+    "expiry_date": null
+   },
+   "page_facts": [
+    {
+     "name": "number",
+     "page": 1,
+     "text": "QSP/INV/560"
+    },
+    {
+     "name": "party",
+     "page": 1,
+     "text": "NOVA PIPE Exmple Mouldings"
+    },
+    {
+     "name": "issued",
+     "page": 1,
+     "text": "11 Sep 2026"
+    },
+    {
+     "name": "due",
+     "page": 1,
+     "text": "26 Oct 2026"
+    },
+    {
+     "name": "total",
+     "page": 1,
+     "text": "16,58,800.00"
+    },
+    {
+     "name": "product_1",
+     "page": 1,
+     "text": "Resin Base R-7"
+    },
+    {
+     "name": "quantity_1",
+     "page": 1,
+     "text": "52"
+    },
+    {
+     "name": "rate_1",
+     "page": 1,
+     "text": "31,900.00"
+    },
+    {
+     "name": "po",
+     "page": 1,
+     "text": "NEM-163"
+    },
+    {
+     "name": "tax",
+     "page": 1,
+     "text": "2,98,584.00"
+    },
+    {
+     "name": "grand_total",
+     "page": 1,
+     "text": "19,57,384.00"
+    }
+   ]
+  },
+  {
+   "id": "quorvex.lic-factory",
+   "file": "quorvex/Compliance/Factory-licence.pdf",
+   "company": "quorvex",
+   "folder": "Compliance",
+   "doc_type": "licence",
+   "scanned": false,
+   "traits": [],
+   "fields": {
+    "party": "Example Factories Office",
+    "product": null,
+    "batch_number": null,
+    "document_number": "EX/FACT/03108",
+    "issue_date": "2026-01-01",
+    "expiry_date": "2027-12-31"
+   },
+   "page_facts": [
+    {
+     "name": "number",
+     "page": 1,
+     "text": "EX/FACT/03108"
+    },
+    {
+     "name": "party",
+     "page": 1,
+     "text": "Example Factories Office"
+    },
+    {
+     "name": "issued",
+     "page": 1,
+     "text": "01 Jan 2026"
+    },
+    {
+     "name": "expiry",
+     "page": 1,
+     "text": "31 Dec 2027"
+    },
+    {
+     "name": "limit",
+     "page": 1,
+     "text": "85 workers"
+    },
+    {
+     "name": "condition",
+     "page": 1,
+     "text": "A fire drill must be held every 60 days and signed by the safety officer."
+    },
+    {
+     "name": "renewal",
+     "page": 1,
+     "text": "60 days before"
+    }
+   ]
+  },
+  {
+   "id": "quorvex.lic-boiler",
+   "file": "quorvex/Compliance/Boiler-certificate-old.pdf",
+   "company": "quorvex",
+   "folder": "Compliance",
+   "doc_type": "licence",
+   "scanned": false,
+   "traits": [
+    "expired_licence"
+   ],
+   "fields": {
+    "party": "Example Boiler Inspection Office",
+    "product": null,
+    "batch_number": null,
+    "document_number": "EX/BOIL/00266",
+    "issue_date": "2024-09-15",
+    "expiry_date": "2025-09-14"
+   },
+   "page_facts": [
+    {
+     "name": "number",
+     "page": 1,
+     "text": "EX/BOIL/00266"
+    },
+    {
+     "name": "party",
+     "page": 1,
+     "text": "Example Boiler Inspection Office"
+    },
+    {
+     "name": "issued",
+     "page": 1,
+     "text": "15 Sep 2024"
+    },
+    {
+     "name": "expiry",
+     "page": 1,
+     "text": "14 Sep 2025"
+    },
+    {
+     "name": "limit",
+     "page": 1,
+     "text": "10.5 bar"
+    },
+    {
+     "name": "condition",
+     "page": 1,
+     "text": "The safety valve must be tested every week by a trained operator."
+    },
+    {
+     "name": "renewal",
+     "page": 1,
+     "text": "60 days before"
+    }
+   ]
+  },
+  {
+   "id": "quorvex.con-novapipe",
+   "file": "quorvex/Compliance/Supply-contract-Novapipe.pdf",
+   "company": "quorvex",
+   "folder": "Compliance",
+   "doc_type": "contract",
+   "scanned": false,
+   "traits": [],
+   "fields": {
+    "party": "Novapipe Example Mouldings Pvt Ltd",
+    "product": null,
+    "batch_number": null,
+    "document_number": "QSP/CON/18",
+    "issue_date": "2026-03-01",
+    "expiry_date": "2029-02-28"
+   },
+   "page_facts": [
+    {
+     "name": "pay",
+     "page": 1,
+     "text": "45 days"
+    },
+    {
+     "name": "interest",
+     "page": 1,
+     "text": "2 % a month"
+    },
+    {
+     "name": "late",
+     "page": 1,
+     "text": "1 % of the order value for each week of delay"
+    },
+    {
+     "name": "cap",
+     "page": 1,
+     "text": "8 % of the order value"
+    },
+    {
+     "name": "notice",
+     "page": 2,
+     "text": "120 days"
+    },
+    {
+     "name": "claims",
+     "page": 1,
+     "text": "10 days"
+    },
+    {
+     "name": "minimum",
+     "page": 1,
+     "text": "25 drums a month"
+    },
+    {
+     "name": "price",
+     "page": 1,
+     "text": "once every 3 months"
+    },
+    {
+     "name": "number",
+     "page": 1,
+     "text": "QSP/CON/18"
+    },
+    {
+     "name": "party",
+     "page": 1,
+     "text": "Novapipe Example Mouldings Pvt Ltd"
+    },
+    {
+     "name": "issued",
+     "page": 1,
+     "text": "01 Mar 2026"
+    },
+    {
+     "name": "expiry",
+     "page": 1,
+     "text": "28 Feb 2029"
+    }
+   ]
+  },
+  {
+   "id": "quorvex.con-ketan",
+   "file": "quorvex/Compliance/Packaging-agreement-Ketan.pdf",
+   "company": "quorvex",
+   "folder": "Compliance",
+   "doc_type": "contract",
+   "scanned": false,
+   "traits": [],
+   "fields": {
+    "party": "Ketan Placeholder Packaging",
+    "product": null,
+    "batch_number": null,
+    "document_number": "QSP/CON/15",
+    "issue_date": "2025-11-10",
+    "expiry_date": "2026-11-09"
+   },
+   "page_facts": [
+    {
+     "name": "pay",
+     "page": 1,
+     "text": "30 days"
+    },
+    {
+     "name": "interest",
+     "page": 1,
+     "text": "1.25 % a month"
+    },
+    {
+     "name": "late",
+     "page": 1,
+     "text": "Rs. 1,800 for each day of delay"
+    },
+    {
+     "name": "cap",
+     "page": 1,
+     "text": "Rs. 36,000 for each order"
+    },
+    {
+     "name": "notice",
+     "page": 1,
+     "text": "30 days"
+    },
+    {
+     "name": "claims",
+     "page": 1,
+     "text": "5 days"
+    },
+    {
+     "name": "minimum",
+     "page": 1,
+     "text": "400 drums a month"
+    },
+    {
+     "name": "price",
+     "page": 1,
+     "text": "twice a year"
+    },
+    {
+     "name": "number",
+     "page": 1,
+     "text": "QSP/CON/15"
+    },
+    {
+     "name": "party",
+     "page": 1,
+     "text": "Ketan Placeholder Packaging"
+    },
+    {
+     "name": "issued",
+     "page": 1,
+     "text": "10 Nov 2025"
+    },
+    {
+     "name": "expiry",
+     "page": 1,
+     "text": "09 Nov 2026"
+    }
+   ]
+  },
+  {
+   "id": "quorvex.proc-hindi",
+   "file": "quorvex/Quality/Reactor-safai-Hindi.docx",
+   "company": "quorvex",
+   "folder": "Quality",
+   "doc_type": "procedure",
+   "scanned": false,
+   "traits": [
+    "hindi"
+   ],
+   "fields": {
+    "party": null,
+    "product": null,
+    "batch_number": null,
+    "document_number": "QSP-WI-04",
+    "issue_date": "2026-01-19",
+    "expiry_date": null
+   },
+   "page_facts": [
+    {
+     "name": "number",
+     "page": 1,
+     "text": "QSP-WI-04"
+    },
+    {
+     "name": "issued",
+     "page": 1,
+     "text": "19 Jan 2026"
+    },
+    {
+     "name": "temperature",
+     "page": 1,
+     "text": "40 °C"
+    },
+    {
+     "name": "oxygen",
+     "page": 1,
+     "text": "19.5 %"
+    },
+    {
+     "name": "watchers",
+     "page": 1,
+     "text": "2 लोग"
+    },
+    {
+     "name": "wash_time",
+     "page": 1,
+     "text": "20 मिनट"
+    }
+   ]
+  },
+  {
+   "id": "quorvex.proc-mixed",
+   "file": "quorvex/Quality/Dispatch-checklist.docx",
+   "company": "quorvex",
+   "folder": "Quality",
+   "doc_type": "procedure",
+   "scanned": false,
+   "traits": [
+    "mixed_language"
+   ],
+   "fields": {
+    "party": null,
+    "product": null,
+    "batch_number": null,
+    "document_number": "QSP-WI-09",
+    "issue_date": "2026-04-15",
+    "expiry_date": null
+   },
+   "page_facts": [
+    {
+     "name": "number",
+     "page": 1,
+     "text": "QSP-WI-09"
+    },
+    {
+     "name": "issued",
+     "page": 1,
+     "text": "15 Apr 2026"
+    },
+    {
+     "name": "checks",
+     "page": 1,
+     "text": "5 cheezein"
+    },
+    {
+     "name": "stoppers",
+     "page": 1,
+     "text": "2 wheel stopper"
+    },
+    {
+     "name": "gate_pass",
+     "page": 1,
+     "text": "30 minutes"
+    },
+    {
+     "name": "keep",
+     "page": 1,
+     "text": "24 months"
+    }
+   ]
+  },
+  {
+   "id": "quorvex.other-stock",
+   "file": "quorvex/Compliance/Godown-stock-Oct.xlsx",
+   "company": "quorvex",
+   "folder": "Compliance",
+   "doc_type": "other",
+   "scanned": false,
+   "traits": [],
+   "fields": {
+    "party": null,
+    "product": null,
+    "batch_number": null,
+    "document_number": "QSP/STK/OCT26",
+    "issue_date": "2026-10-31",
+    "expiry_date": null
+   },
+   "page_facts": [
+    {
+     "name": "number",
+     "page": 1,
+     "text": "QSP/STK/OCT26"
+    },
+    {
+     "name": "issued",
+     "page": 1,
+     "text": "31 Oct 2026"
+    },
+    {
+     "name": "stock_144",
+     "page": 1,
+     "text": "23"
+    },
+    {
+     "name": "place_144",
+     "page": 1,
+     "text": "Rack C"
+    },
+    {
+     "name": "stock_136",
+     "page": 1,
+     "text": "9"
+    },
+    {
+     "name": "place_136",
+     "page": 1,
+     "text": "Rack A"
+    },
+    {
+     "name": "stock_151",
+     "page": 1,
+     "text": "47"
+    },
+    {
+     "name": "place_151",
+     "page": 1,
+     "text": "Rack D"
+    },
+    {
+     "name": "stock_133",
+     "page": 1,
+     "text": "6"
+    },
+    {
+     "name": "place_133",
+     "page": 1,
+     "text": "Rack D"
+    }
+   ]
+  }
+ ]
+}

@@ -11,6 +11,7 @@ Environment = Literal["development", "test", "production"]
 AiMode = Literal["live", "record", "replay", "fake"]
 
 MIN_SECRET_LENGTH = 32
+REPOSITORY = Path(__file__).resolve().parents[2]
 
 
 class Settings(BaseSettings):
@@ -43,7 +44,8 @@ class Settings(BaseSettings):
     voyage_rpm: int = 3
     # A person waiting for an answer should not sit through long pauses. Batch runs raise this.
     pacing_max_wait_seconds: float = 4
-    recordings_dir: Path = Path(__file__).resolve().parents[2] / "evals" / "recordings"
+    recordings_dir: Path = REPOSITORY / "evals" / "recordings"
+    sample_data_dir: Path = REPOSITORY / "sample-data" / "out"
 
     @model_validator(mode="after")
     def production_is_complete(self) -> Self:
