@@ -80,6 +80,10 @@ services:
 
   api:
     <<: *api
+    environment:
+      <<: *api-env
+      EVAL_RESULTS_DIR: /eval-results
+    volumes: ["storage:/data/storage", "./evals/results:/eval-results:ro"]
     ports: ["127.0.0.1:${API_PORT:-8000}:8000"]
     mem_limit: 768m
     healthcheck:

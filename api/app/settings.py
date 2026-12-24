@@ -50,6 +50,7 @@ class Settings(BaseSettings):
     # A person waiting for an answer should not sit through long pauses. Batch runs raise this.
     pacing_max_wait_seconds: float = 4
     recordings_dir: Path = REPOSITORY / "evals" / "recordings"
+    eval_results_dir: Path = REPOSITORY / "evals" / "results"
     sample_data_dir: Path = REPOSITORY / "sample-data" / "out"
 
     @model_validator(mode="after")

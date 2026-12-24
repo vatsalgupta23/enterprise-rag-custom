@@ -134,7 +134,9 @@ def _found(q: Question, mode: str, places: list[Place], manifest: Manifest) -> d
         "id": q.id,
         "kind": q.kind,
         "split": q.split,
+        "user": q.user,
         "question": q.question,
+        "known": q.answer,
         "recall": recall_at_k(q.sources, places, KEEP) if counts else None,
         "leaked": leaks(q.user, places, manifest),
     }
