@@ -16,7 +16,7 @@ x-api: &api
     VOYAGE_API_KEY: ${VOYAGE_API_KEY:-}
   volumes: ["storage:/data/storage"]
   depends_on:
-    db: { condition: service_healthy }
+    migrate: { condition: service_completed_successfully }
     redis: { condition: service_healthy }
 
 services:
@@ -51,6 +51,18 @@ services:
       interval: 3s
       timeout: 3s
       retries: 20
+
+  # Applies database changes, then exits. The only service given the owner's login.
+  migrate:
+    <<: *api
+    restart: "no"
+    command: ["python", "-m", "app.db"]
+    environment:
+      <<: *api-env
+      DATABASE_OWNER_URL: postgresql://rag_owner:${RAG_OWNER_PASSWORD:?copy .env.example to .env}@db:5432/rag
+    depends_on:
+      db: { condition: service_healthy }
+    mem_limit: 256m
 
   api:
     <<: *api

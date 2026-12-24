@@ -152,7 +152,8 @@ If documents disagree, the answer says so and cites each with its date.
 
 - **Meaning:** exact comparison within the company's own chunks, with no approximate index. At this size it should be fast enough, and it avoids losing results when filters apply after an approximate search.
 - **Keyword:** `pg_textsearch`, which provides BM25 under the PostgreSQL licence.
-- **First technical check:** prove that `pg_textsearch` returns complete, correctly restricted results with row-level security on. Nothing found so far documents this. If it fails, use Postgres's built-in text search behind the same interface, and call it keyword search rather than BM25.
+- **First technical check, passed 2026-12-24:** `pg_textsearch` 1.6.1 returns complete, correctly restricted results with row-level security on, including when a company with 5 matches shares the index with one that has 2,000 (`api/tests/test_bm25_rls.py`). BM25 stays.
+- **Known limit:** BM25 word statistics are computed over every company's text. A user could in theory infer how common a word they already know is elsewhere. No text is exposed. Keyword scores are therefore used only to order results and are never returned by the API.
 
 ## 8. Screens
 

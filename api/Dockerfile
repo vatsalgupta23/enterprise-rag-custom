@@ -4,6 +4,7 @@ RUN pip install --no-cache-dir uv==0.11.32
 WORKDIR /srv/api
 COPY pyproject.toml uv.lock ./
 RUN uv sync --locked --no-dev --no-cache
+COPY migrations ./migrations
 COPY app ./app
 RUN useradd --system --uid 10001 rag && mkdir -p /data/storage && chown rag /data/storage
 USER rag

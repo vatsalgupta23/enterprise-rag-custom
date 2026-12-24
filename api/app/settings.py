@@ -18,6 +18,8 @@ class Settings(BaseSettings):
 
     environment: Environment = "development"
     database_url: SecretStr = SecretStr("")
+    # Only for migrations and seeding. The running service never has it.
+    database_owner_url: SecretStr | None = None
     redis_url: SecretStr = SecretStr("")
     session_secret: SecretStr = SecretStr("")
     storage_dir: Path = Path("storage")
