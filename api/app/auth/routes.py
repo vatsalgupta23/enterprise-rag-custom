@@ -5,10 +5,11 @@ from typing import Annotated, Any
 from fastapi import APIRouter, Cookie, HTTPException, Request, Response
 from pydantic import BaseModel, StringConstraints
 
-from app.access import SESSION_COOKIE, CurrentAccess
+from app.access import SESSION_COOKIE, CurrentAccess, load_access
+from app.audit import Action, record
 from app.auth.passwords import MAX_LENGTH, verify_password
 from app.auth.rate_limit import give_back, limit
-from app.auth.sessions import LIFETIME, end_session, find_user, start_session
+from app.auth.sessions import LIFETIME, FoundUser, end_session, find_user, start_session
 from app.db import company_tx
 from app.settings import get_settings
 
@@ -33,6 +34,13 @@ def client_address(request: Request) -> str:
     return request.client.host if request.client else "unknown"
 
 
+def _record(user: FoundUser, action: Action) -> None:
+    access = load_access(user.company_id, user.user_id)
+    if access is not None:
+        with company_tx(user.company_id) as conn:
+            record(conn, access, action, "user", user.user_id)
+
+
 @router.post("/login")
 def login(body: Login, request: Request, response: Response) -> dict[str, str]:
     address, email = f"login-address:{client_address(request)}", f"login-email:{body.email}"
@@ -40,6 +48,8 @@ def login(body: Login, request: Request, response: Response) -> dict[str, str]:
     limit(email, 5, WINDOW_SECONDS)
     user = find_user(body.email)
     correct = verify_password(body.password, user.password_hash if user else None)
+    if user is not None:
+        _record(user, "login" if correct else "login_failed")
     if user is None or not correct:
         raise HTTPException(401, "That email and password don't match.")
     give_back(address)
@@ -61,6 +71,8 @@ def logout(
     access: CurrentAccess, response: Response, rag_session: Annotated[str, Cookie()]
 ) -> None:
     end_session(access.company_id, rag_session)
+    with company_tx(access.company_id) as conn:
+        record(conn, access, "logout", "user", access.user_id)
     response.delete_cookie(SESSION_COOKIE, path="/")
 
 
