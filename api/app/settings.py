@@ -1,0 +1,55 @@
+"""Typed settings, read from environment variables."""
+
+from functools import lru_cache
+from pathlib import Path
+from typing import Literal, Self
+
+from pydantic import SecretStr, model_validator
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+Environment = Literal["development", "test", "production"]
+AiMode = Literal["live", "record", "replay", "fake"]
+
+MIN_SECRET_LENGTH = 32
+
+
+class Settings(BaseSettings):
+    model_config = SettingsConfigDict(env_file=".env", extra="ignore", hide_input_in_errors=True)
+
+    environment: Environment = "development"
+    database_url: SecretStr = SecretStr("")
+    redis_url: SecretStr = SecretStr("")
+    session_secret: SecretStr = SecretStr("")
+    storage_dir: Path = Path("storage")
+
+    ai_mode: AiMode = "fake"
+    gemini_api_key: SecretStr | None = None
+    voyage_api_key: SecretStr | None = None
+    rerank_candidates: int = 15
+
+    @model_validator(mode="after")
+    def production_is_complete(self) -> Self:
+        """Refuse to start in production with anything missing or fake."""
+        if self.environment != "production":
+            return self
+        problems = []
+        if len(self.session_secret.get_secret_value()) < MIN_SECRET_LENGTH:
+            problems.append(f"SESSION_SECRET must be at least {MIN_SECRET_LENGTH} characters")
+        if not self.database_url.get_secret_value():
+            problems.append("DATABASE_URL is required")
+        if not self.redis_url.get_secret_value():
+            problems.append("REDIS_URL is required")
+        if self.ai_mode != "live":
+            problems.append("AI_MODE must be live")
+        if problems:
+            raise ValueError("; ".join(problems))
+        return self
+
+    @property
+    def is_production(self) -> bool:
+        return self.environment == "production"
+
+
+@lru_cache
+def get_settings() -> Settings:
+    return Settings()
