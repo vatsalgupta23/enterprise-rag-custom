@@ -33,7 +33,7 @@ target-version = "py312"
 select = ["E", "F", "I", "UP", "B", "S", "SIM", "RUF"]
 
 [tool.ruff.lint.per-file-ignores]
-"tests/*" = ["S101", "S105", "S106"]
+"tests/*" = ["S101", "S105", "S106", "S107"]
 
 [tool.mypy]
 strict = true

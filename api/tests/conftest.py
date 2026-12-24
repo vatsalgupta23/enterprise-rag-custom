@@ -1,12 +1,15 @@
 """Shared fixtures. Tests use a throwaway database made fresh for each run."""
 
+import contextlib
 import os
 from collections.abc import Callable, Iterator, Sequence
 from dataclasses import dataclass
+from functools import lru_cache
 from uuid import UUID, uuid4
 
 import psycopg
 import pytest
+import redis
 from fastapi.testclient import TestClient
 
 HOST = os.environ.get("TEST_DB_ADDRESS", "127.0.0.1:5433")
@@ -25,6 +28,10 @@ os.environ.update(
 )
 
 
+PASSWORD = "correct horse battery"
+WRITE_HEADERS = {"Origin": "http://localhost:3000", "X-Requested-With": "rag"}
+
+
 @dataclass(frozen=True)
 class Company:
     id: UUID
@@ -37,6 +44,13 @@ class User:
     company: Company
     email: str
     role: str
+
+
+@lru_cache
+def password_hash() -> str:
+    from app.auth.passwords import hash_password
+
+    return hash_password(PASSWORD)
 
 
 @dataclass(frozen=True)
@@ -122,7 +136,6 @@ def make_user(insert: Callable[..., None]) -> Callable[..., User]:
         role: str = "owner",
         folders: Sequence[Row] = (),
         email: str | None = None,
-        password_hash: str = "not-a-real-hash",
     ) -> User:
         user = User(uuid4(), company, email or f"{uuid4().hex[:10]}@example.test", role)
         insert(
@@ -132,7 +145,7 @@ def make_user(insert: Callable[..., None]) -> Callable[..., User]:
             company_id=company.id,
             email=user.email,
             name=role.title(),
-            password_hash=password_hash,
+            password_hash=password_hash(),
             role=role,
         )
         for folder in folders:
@@ -191,8 +204,28 @@ def make_chunk(insert: Callable[..., None]) -> Callable[..., Row]:
 
 
 @pytest.fixture
-def client() -> Iterator[TestClient]:
+def new_client(db: psycopg.Connection) -> Iterator[Callable[[], TestClient]]:
+    """Makes separate browsers, each with its own cookies."""
     from app.main import create_app
 
-    with TestClient(create_app()) as test_client:
-        yield test_client
+    redis.Redis.from_url(os.environ["REDIS_URL"]).flushdb()
+    with contextlib.ExitStack() as stack:
+        yield lambda: stack.enter_context(TestClient(create_app(), headers=WRITE_HEADERS))
+
+
+@pytest.fixture
+def client(new_client: Callable[[], TestClient]) -> TestClient:
+    return new_client()
+
+
+@pytest.fixture
+def sign_in(new_client: Callable[[], TestClient]) -> Callable[[User], TestClient]:
+    """A browser signed in as the given user."""
+
+    def run(user: User) -> TestClient:
+        browser = new_client()
+        reply = browser.post("/api/auth/login", json={"email": user.email, "password": PASSWORD})
+        assert reply.status_code == 200, reply.text
+        return browser
+
+    return run

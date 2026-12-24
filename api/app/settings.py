@@ -24,6 +24,11 @@ class Settings(BaseSettings):
     session_secret: SecretStr = SecretStr("")
     storage_dir: Path = Path("storage")
 
+    # Addresses the web app is opened at, separated by commas. Writes from others are refused.
+    web_origin: str = "http://localhost:3000,http://127.0.0.1:3000"
+    # How many of our own proxies add to X-Forwarded-For. 0 means ignore that header.
+    trusted_proxy_hops: int = 0
+
     ai_mode: AiMode = "fake"
     gemini_api_key: SecretStr | None = None
     voyage_api_key: SecretStr | None = None
@@ -41,11 +46,17 @@ class Settings(BaseSettings):
             problems.append("DATABASE_URL is required")
         if not self.redis_url.get_secret_value():
             problems.append("REDIS_URL is required")
+        if not all(origin.startswith("https://") for origin in self.allowed_origins):
+            problems.append("WEB_ORIGIN must be https")
         if self.ai_mode != "live":
             problems.append("AI_MODE must be live")
         if problems:
             raise ValueError("; ".join(problems))
         return self
+
+    @property
+    def allowed_origins(self) -> frozenset[str]:
+        return frozenset(origin.strip() for origin in self.web_origin.split(","))
 
     @property
     def is_production(self) -> bool:

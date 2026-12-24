@@ -10,6 +10,7 @@ x-api: &api
     DATABASE_URL: postgresql://rag_app:${RAG_APP_PASSWORD:?copy .env.example to .env}@db:5432/rag
     REDIS_URL: redis://redis:6379/0
     SESSION_SECRET: ${SESSION_SECRET:?copy .env.example to .env}
+    WEB_ORIGIN: http://localhost:${WEB_PORT:-3000},http://127.0.0.1:${WEB_PORT:-3000}
     STORAGE_DIR: /data/storage
     AI_MODE: ${AI_MODE:-fake}
     GEMINI_API_KEY: ${GEMINI_API_KEY:-}

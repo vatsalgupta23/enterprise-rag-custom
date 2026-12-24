@@ -10,6 +10,7 @@ PRODUCTION = {
     "database_url": "postgresql://rag_app:secret@db/rag",
     "redis_url": "redis://redis:6379/0",
     "ai_mode": "live",
+    "web_origin": "https://rag.example.test",
 }
 
 
@@ -43,3 +44,8 @@ def test_health(client: TestClient) -> None:
     response = client.get("/api/health")
     assert response.status_code == 200
     assert response.json() == {"status": "ok"}
+
+
+def test_production_requires_https_origin() -> None:
+    with pytest.raises(ValidationError, match="WEB_ORIGIN"):
+        Settings(_env_file=None, **{**PRODUCTION, "web_origin": "http://example.test"})
