@@ -1,13 +1,11 @@
-import json
-
 import pytest
 
-from app.ingest.classify import Extraction, classify, normalise_code, parse_date
+from app.ingest.classify import Extraction, classify, normalise_code, parse_date, short_code
 from app.ingest.read import ReadPage, open_pages, read_page
 from app.providers.base import Usage
 from app.providers.fakes import FakeEmbedder
 from app.providers.gateway import AiGateway, gateway_for
-from tests.conftest import SAMPLE
+from tests.conftest import PARTS, SAMPLE, sample_part
 
 TEXT = """Certificate no. ZDC/COA/0114
 Batch no. 114
@@ -54,6 +52,21 @@ def run(text=TEXT, **reply):
 )
 def test_normalise_code(written, code):
     assert normalise_code(written) == code
+
+
+@pytest.mark.parametrize(
+    ("written", "short"),
+    [
+        ("ZDC/26/0311", "311"),
+        ("BEP/PO/2291", "2291"),
+        ("ZDC/COA/0127-R1", "127"),
+        ("ZDC/AGR/2026/03", ""),
+        ("QSP-WI-04", ""),
+        ("Solvent A-20", ""),
+    ],
+)
+def test_short_code(written, short):
+    assert short_code(written) == short
 
 
 @pytest.mark.parametrize(
@@ -131,11 +144,11 @@ def test_only_known_types_are_accepted():
         Extraction(doc_type="recipe")
 
 
-def test_fake_model_sorts_the_sample_documents():
+@pytest.mark.parametrize("part", range(PARTS))
+def test_fake_model_sorts_the_sample_documents(part):
     """Browser tests and the free CI evals rely on this."""
     gateway = gateway_for("fictional")
-    manifest = json.loads((SAMPLE / "manifest.json").read_text(encoding="utf-8"))
-    for document in manifest["documents"]:
+    for document in sample_part(part):
         if document["scanned"] or document["doc_type"] == "other":
             continue
         kind = document["file"].rsplit(".", 1)[1]

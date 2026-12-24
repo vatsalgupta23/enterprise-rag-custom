@@ -1,11 +1,13 @@
 """Shared fixtures. Tests use a throwaway database made fresh for each run."""
 
 import contextlib
+import json
 import os
 from collections.abc import Callable, Iterator, Sequence
 from dataclasses import dataclass
 from functools import lru_cache
 from pathlib import Path
+from typing import Any
 from uuid import UUID, uuid4
 
 import psycopg
@@ -33,8 +35,15 @@ os.environ.update(
 
 
 SAMPLE = Path(__file__).resolve().parents[2] / "sample-data" / "out"
+PARTS = 4  # slow checks of every sample are split, so that they can run side by side
 PASSWORD = "correct horse battery"
 WRITE_HEADERS = {"Origin": "http://localhost:3000", "X-Requested-With": "rag"}
+
+
+def sample_part(part: int) -> list[dict[str, Any]]:
+    """Every PARTS-th sample document. All parts together cover each one once."""
+    documents = json.loads((SAMPLE / "manifest.json").read_text(encoding="utf-8"))["documents"]
+    return documents[part::PARTS]
 
 
 @dataclass(frozen=True)

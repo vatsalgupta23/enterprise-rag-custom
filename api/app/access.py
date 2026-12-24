@@ -18,6 +18,8 @@ class Access:
     user_id: UUID
     role: Literal["owner", "staff"]
     folder_ids: tuple[UUID, ...]
+    # Anything but "fictional" keeps this company's content from providers not cleared for it.
+    data_class: str
 
     @property
     def is_owner(self) -> bool:
@@ -26,7 +28,11 @@ class Access:
 
 def load_access(company_id: UUID, user_id: UUID) -> Access | None:
     with company_tx(company_id) as conn:
-        user = conn.execute("SELECT role FROM app_user WHERE id = %s", [user_id]).fetchone()
+        user = conn.execute(
+            "SELECT u.role, c.data_class FROM app_user u JOIN company c ON c.id = u.company_id "
+            "WHERE u.id = %s",
+            [user_id],
+        ).fetchone()
         if user is None:
             return None
         if user["role"] == "owner":
@@ -36,7 +42,8 @@ def load_access(company_id: UUID, user_id: UUID) -> Access | None:
                 "SELECT folder_id AS id FROM folder_access WHERE user_id = %s ORDER BY id",
                 [user_id],
             ).fetchall()
-    return Access(company_id, user_id, user["role"], tuple(row["id"] for row in folders))
+    folder_ids = tuple(row["id"] for row in folders)
+    return Access(company_id, user_id, user["role"], folder_ids, user["data_class"])
 
 
 def current_access(rag_session: Annotated[str | None, Cookie()] = None) -> Access:

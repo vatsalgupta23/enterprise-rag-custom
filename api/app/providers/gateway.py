@@ -122,3 +122,12 @@ def _providers() -> tuple[LanguageModel, Embedder, Reranker | None]:
 
 def gateway_for(data_class: str) -> AiGateway:
     return AiGateway(data_class, *_providers())
+
+
+def embedder_for(data_class: str, model: str) -> Embedder:
+    """An embedder for a model other than the one in use, to prepare for changing to it."""
+    settings = get_settings()
+    if settings.ai_mode == "fake":
+        return _GuardedEmbedder(data_class, FakeEmbedder())
+    changed = settings.model_copy(update={"embedding_model": model})
+    return _GuardedEmbedder(data_class, GeminiEmbedder(changed))

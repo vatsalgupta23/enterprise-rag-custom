@@ -68,7 +68,9 @@ class DocumentFields(BaseModel):
 
     def codes(self) -> list[str]:
         """Batch and document numbers in one spelling, for exact matching."""
-        found = [normalise_code(f.value or "") for f in (self.batch_number, self.document_number)]
+        number = self.document_number.value or ""
+        found = [normalise_code(self.batch_number.value or ""), normalise_code(number)]
+        found.append(short_code(number))
         return sorted({code for code in found if code})
 
 
@@ -144,6 +146,14 @@ def parse_date(printed: str) -> tuple[str, bool] | None:
 
 
 _LEADING = re.compile(r"^\s*(?:(?:BATCH|LOT|NUMBER|NO|बैच|नंबर|संख्या)(?!\w)[\s.:#-]*)+")
+
+
+def short_code(written: str) -> str:
+    """The part people quote from a long number: "ZDC/26/0311" is often just called 311."""
+    text = unicodedata.normalize("NFKC", written)
+    groups = [group for group in re.findall(r"\d+", text) if not re.fullmatch("(19|20).{2}", group)]
+    long = [normalise_code(group).lstrip("0") for group in groups if len(group) >= 3]
+    return next((group for group in reversed(long) if len(group) >= 3), "")
 
 
 def normalise_code(written: str) -> str:

@@ -12,7 +12,7 @@ from app.ingest.read import open_pages, read_page
 from app.ingest.sniff import UnreadableFile
 from app.providers.gateway import gateway_for
 from app.storage import LocalStorage
-from tests.conftest import SAMPLE
+from tests.conftest import PARTS, SAMPLE, sample_part
 
 QUALITY = SAMPLE / "zintara" / "Quality"
 
@@ -179,11 +179,9 @@ def test_hindi_text_file(gateway):
     assert page.markdown == "सुरक्षा चश्मा पहनें"
 
 
-def test_every_sample_opens_and_shows_its_facts(gateway):
-    import json
-
-    manifest = json.loads((SAMPLE / "manifest.json").read_text(encoding="utf-8"))
-    for document in manifest["documents"]:
+@pytest.mark.parametrize("part", range(PARTS))
+def test_every_sample_opens_and_shows_its_facts(gateway, part):
+    for document in sample_part(part):
         kind = document["file"].rsplit(".", 1)[1]
         pages = open_pages((SAMPLE / document["file"]).read_bytes(), kind)
         texts = {page.number: " ".join((page.text or "").split()) for page in pages}
