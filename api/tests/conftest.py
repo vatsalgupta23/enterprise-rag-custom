@@ -237,3 +237,24 @@ def sign_in(new_client: Callable[[], TestClient]) -> Callable[[User], TestClient
         return browser
 
     return run
+
+
+@pytest.fixture(autouse=True)
+def storage(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Iterator[Path]:
+    """File storage in a folder that is thrown away after each test."""
+    from app import storage as module
+
+    module.get_storage.cache_clear()
+    monkeypatch.setattr(module.get_settings(), "storage_dir", tmp_path / "storage")
+    yield tmp_path / "storage"
+    module.get_storage.cache_clear()
+
+
+@pytest.fixture(autouse=True)
+def jobs(monkeypatch: pytest.MonkeyPatch) -> list[tuple[UUID, UUID, int]]:
+    """Background jobs that were asked for, as (company, document, delay). None run by itself."""
+    from app.ingest import queue
+
+    asked: list[tuple[UUID, UUID, int]] = []
+    monkeypatch.setattr(queue, "_send", lambda c, d, delay: asked.append((c, d, delay)))
+    return asked

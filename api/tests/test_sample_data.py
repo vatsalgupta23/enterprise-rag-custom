@@ -146,3 +146,12 @@ def test_seeding_refuses_in_production(monkeypatch):
     monkeypatch.setattr(module, "get_settings", lambda: settings)
     with pytest.raises(SystemExit, match="production"):
         module.seed()
+
+
+def test_sample_documents_are_uploaded_once(db, jobs):
+    from app.seed import seed, upload_samples
+
+    seed()
+    assert upload_samples() == 60
+    assert len(jobs) == 60
+    assert upload_samples() == 0

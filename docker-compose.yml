@@ -65,6 +65,19 @@ services:
       db: { condition: service_healthy }
     mem_limit: 256m
 
+  # Adds the sample companies and documents. Run by hand: docker compose run --rm seed
+  seed:
+    <<: *api
+    profiles: ["tools"]
+    restart: "no"
+    command: ["python", "-m", "app.seed"]
+    environment:
+      <<: *api-env
+      DATABASE_OWNER_URL: postgresql://rag_owner:${RAG_OWNER_PASSWORD:?copy .env.example to .env}@db:5432/rag
+      SAMPLE_DATA_DIR: /sample-data
+    volumes: ["storage:/data/storage", "./sample-data/out:/sample-data:ro"]
+    mem_limit: 256m
+
   api:
     <<: *api
     ports: ["127.0.0.1:${API_PORT:-8000}:8000"]

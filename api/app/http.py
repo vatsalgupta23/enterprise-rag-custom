@@ -3,7 +3,7 @@
 import logging
 
 import redis
-from fastapi import FastAPI, Request
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from starlette.datastructures import Headers, MutableHeaders
@@ -12,6 +12,10 @@ from starlette.types import ASGIApp, Message, Receive, Scope, Send
 from app.settings import get_settings
 
 log = logging.getLogger("app")
+
+# Room for one 25 MB file and the form around it. Everything else we accept is small.
+UPLOAD_PATH, MAX_UPLOAD_BODY, MAX_BODY = "/api/documents", 25_100_000, 64_000
+TOO_LARGE = "This is too large to send."
 
 READ_METHODS = {"GET", "HEAD", "OPTIONS"}
 
@@ -41,7 +45,23 @@ class RequestGuard:
             reply = JSONResponse({"detail": "This request was blocked."}, 403)
             await reply(scope, receive, send_with_headers)
             return
-        await self.app(scope, receive, send_with_headers)
+
+        most = MAX_UPLOAD_BODY if scope["path"] == UPLOAD_PATH else MAX_BODY
+        declared = headers.get("content-length", "0")
+        if not declared.isdecimal() or int(declared) > most:
+            await JSONResponse({"detail": TOO_LARGE}, 413)(scope, receive, send_with_headers)
+            return
+        received = 0
+
+        async def receive_up_to_most() -> Message:
+            nonlocal received
+            message = await receive()
+            received += len(message.get("body", b""))
+            if received > most:
+                raise HTTPException(413, TOO_LARGE)
+            return message
+
+        await self.app(scope, receive_up_to_most, send_with_headers)
 
 
 def add_error_handlers(app: FastAPI) -> None:
