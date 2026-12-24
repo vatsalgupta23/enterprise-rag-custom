@@ -14,6 +14,7 @@ import psycopg
 import pytest
 import redis
 from fastapi.testclient import TestClient
+from psycopg.types.json import Jsonb
 
 HOST = os.environ.get("TEST_DB_ADDRESS", "127.0.0.1:5433")
 ADMIN_URL = f"postgresql://postgres:local-only-postgres@{HOST}/postgres"
@@ -218,6 +219,46 @@ def make_chunk(insert: Callable[..., None]) -> Callable[..., Row]:
         return chunk
 
     return make
+
+
+@pytest.fixture
+def add(make_document: Any, make_chunk: Any, insert: Any) -> Callable[..., Row]:
+    """Adds a ready document with its passages, as processing would leave it."""
+
+    def run(
+        folder: Row,
+        title: str,
+        *texts: str,
+        model: str = "fake-embedder",
+        certain: bool = True,
+        **known: Any,
+    ) -> Row:
+        from app.providers.fakes import FakeEmbedder
+
+        fields = {
+            "doc_type": {
+                "value": known.get("doc_type"),
+                "confidence": "high" if certain else "low",
+            },
+            "issue_date": {"value": known.get("issued"), "confidence": "high"},
+        }
+        document = make_document(
+            folder,
+            title,
+            doc_type=known.get("doc_type"),
+            codes=known.get("codes", []),
+            fields=Jsonb(fields),
+        )
+        for position, text in enumerate(texts):
+            chunk = make_chunk(folder, document, text, page=position + 1, position=position)
+            vector = FakeEmbedder().embed([text], "document")[0]
+            insert(
+                folder.company, "chunk_embedding", company_id=folder.company.id, chunk_id=chunk.id,
+                model=model, embedding=str(vector),
+            )  # fmt: skip
+        return document
+
+    return run
 
 
 @pytest.fixture

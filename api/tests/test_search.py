@@ -1,5 +1,4 @@
 import pytest
-from psycopg.types.json import Jsonb
 
 from app.access import load_access
 from app.providers.base import ProviderRateLimited, ProviderUnavailable
@@ -49,37 +48,6 @@ class Counting:
 @pytest.fixture
 def ai():
     return Counting()
-
-
-@pytest.fixture
-def add(make_document, make_chunk, insert):
-    """Adds a ready document with its passages, as processing would leave it."""
-
-    def run(folder, title, *texts, model="fake-embedder", certain=True, **known):
-        fields = {
-            "doc_type": {
-                "value": known.get("doc_type"),
-                "confidence": "high" if certain else "low",
-            },
-            "issue_date": {"value": known.get("issued"), "confidence": "high"},
-        }
-        document = make_document(
-            folder,
-            title,
-            doc_type=known.get("doc_type"),
-            codes=known.get("codes", []),
-            fields=Jsonb(fields),
-        )
-        for position, text in enumerate(texts):
-            chunk = make_chunk(folder, document, text, page=position + 1, position=position)
-            vector = FakeEmbedder().embed([text], "document")[0]
-            insert(
-                folder.company, "chunk_embedding", company_id=folder.company.id, chunk_id=chunk.id,
-                model=model, embedding=str(vector),
-            )  # fmt: skip
-        return document
-
-    return run
 
 
 @pytest.fixture

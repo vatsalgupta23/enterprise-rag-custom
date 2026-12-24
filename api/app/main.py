@@ -2,6 +2,7 @@
 
 from fastapi import APIRouter, FastAPI
 
+from app.answer.routes import router as answers
 from app.audit import router as audit
 from app.auth.routes import router as auth
 from app.documents.routes import router as documents
@@ -25,6 +26,6 @@ def create_app() -> FastAPI:
     app = FastAPI(title="Document assistant", docs_url=docs, redoc_url=None, openapi_url=schema)
     app.add_middleware(RequestGuard)
     add_error_handlers(app)
-    for router in (health, auth, folders, documents, search, audit):
+    for router in (health, auth, folders, documents, search, answers, audit):
         app.include_router(router, prefix="/api")
     return app

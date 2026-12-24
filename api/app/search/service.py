@@ -70,6 +70,15 @@ class _Scope:
     dated: set[UUID]
 
 
+def has_documents(access: Access) -> bool:
+    with company_tx(access.company_id) as conn:
+        found = conn.execute(
+            "SELECT 1 FROM document WHERE status = 'ready' AND folder_id = ANY(%s) LIMIT 1",
+            [list(access.folder_ids)],
+        ).fetchone()
+    return found is not None
+
+
 def search(access: Access, plan: QueryPlan, mode: SearchMode, gateway: AiGateway) -> SearchResult:
     result = SearchResult()
     with company_tx(access.company_id) as conn:

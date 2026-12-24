@@ -46,6 +46,27 @@ def words(text: str) -> list[str]:
     return [w for w in re.findall(r"[^\W_]+", text.lower()) if w not in COMMON]
 
 
+_PASSAGE = re.compile(r'<passage number="(\d+)"[^>]*>\n(.*?)\n</passage>', re.DOTALL)
+
+
+def _answer_from_passages(prompt: str) -> str | None:
+    """The line that shares the most words with the question, with its source, or NOT_FOUND."""
+    passages = _PASSAGE.findall(prompt)
+    if not passages:
+        return None
+    question = set(words(prompt.rpartition("Question: ")[2]))
+    best = (0.0, "")
+    for number, text in passages:
+        body = text.split("\n\n", 1)[-1]
+        shared = len(question & set(words(text)))
+        for line in filter(str.strip, body.splitlines()):
+            # The passage counts first, then the line within it. Earlier ones win a tie.
+            score = shared + len(question & set(words(line))) / 100
+            if score > best[0]:
+                best = (score, f"{line.strip()} [{number}]")
+    return best[1] if best[0] >= max(1, len(question) / 2) else "NOT_FOUND"
+
+
 class FakeLanguageModel:
     model_id = "fake-language"
     safe_for_private_data = True
@@ -74,7 +95,7 @@ class FakeLanguageModel:
         return schema.model_validate(found), self._usage(system + user, "")
 
     def stream_text(self, system: str, user: str) -> Iterator[str | Usage]:
-        reply = f"You wrote {len(words(user))} words."
+        reply = _answer_from_passages(user) or f"You wrote {len(words(user))} words."
         yield from re.findall(r"\S+\s*", reply)
         yield self._usage(system + user, reply)
 
