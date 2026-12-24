@@ -15,8 +15,11 @@ from fastapi.testclient import TestClient
 
 HOST = os.environ.get("TEST_DB_ADDRESS", "127.0.0.1:5433")
 ADMIN_URL = f"postgresql://postgres:local-only-postgres@{HOST}/postgres"
-OWNER_URL = f"postgresql://rag_owner:local-only-owner@{HOST}/rag_test"
-APP_URL = f"postgresql://rag_app:local-only-app@{HOST}/rag_test"
+# Tests run in several processes at once. Each has its own database and Redis number.
+WORKER = int(os.environ.get("PYTEST_XDIST_WORKER", "gw0").removeprefix("gw"))
+DATABASE = f"rag_test_{WORKER}"
+OWNER_URL = f"postgresql://rag_owner:local-only-owner@{HOST}/{DATABASE}"
+APP_URL = f"postgresql://rag_app:local-only-app@{HOST}/{DATABASE}"
 
 # Set outright, not as defaults, so tests can never touch a real database.
 os.environ.update(
@@ -24,7 +27,7 @@ os.environ.update(
     AI_MODE="fake",
     DATABASE_URL=APP_URL,
     DATABASE_OWNER_URL=OWNER_URL,
-    REDIS_URL=os.environ.get("TEST_REDIS_URL", "redis://127.0.0.1:6380/15"),
+    REDIS_URL=f"redis://{os.environ.get('TEST_REDIS_ADDRESS', '127.0.0.1:6380')}/{15 - WORKER}",
     SESSION_SECRET="test-session-secret-that-is-long-enough",
 )
 
@@ -68,8 +71,11 @@ def database() -> Iterator[None]:
     from app.db import close_pool, migrate
 
     with psycopg.connect(ADMIN_URL, autocommit=True) as admin:
-        admin.execute("DROP DATABASE IF EXISTS rag_test WITH (FORCE)")
-        admin.execute("CREATE DATABASE rag_test TEMPLATE rag_test_template OWNER rag_owner")
+        name = psycopg.sql.Identifier(DATABASE)
+        admin.execute(psycopg.sql.SQL("DROP DATABASE IF EXISTS {} WITH (FORCE)").format(name))
+        admin.execute("SELECT pg_advisory_lock(1)")  # a template can be copied once at a time
+        make = "CREATE DATABASE {} TEMPLATE rag_test_template OWNER rag_owner"
+        admin.execute(psycopg.sql.SQL(make).format(name))
     migrate(OWNER_URL)
     yield
     close_pool()

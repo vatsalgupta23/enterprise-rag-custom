@@ -25,6 +25,7 @@ dev = [
     "mypy>=1.18",
     "pip-audit>=2.9",
     "pytest>=8.4",
+    "pytest-xdist>=3.9.0",
     "pyyaml>=6.0.5",
     "reportlab>=5.2.0",
     "ruff>=0.14",
@@ -37,7 +38,7 @@ package = false
 testpaths = ["tests"]
 pythonpath = ["."]
 markers = ["live: calls real AI providers; needs keys and is never run in CI"]
-addopts = "-m 'not live' --strict-markers"
+addopts = "-m 'not live' --strict-markers -n auto --maxprocesses 4"
 
 [tool.ruff]
 line-length = 100

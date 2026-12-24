@@ -17,6 +17,31 @@ COMMON = frozenset([
 # fmt: on
 
 
+# Enough to sort the sample documents, whose labels are known.
+_GAP = r"[ \t:|]+"
+FIELD_PATTERNS = {
+    "batch_number": rf"batch no\.{_GAP}([^\s|]*\d[^\s|]*)",
+    "document_number": (
+        r"(?:(?:certificate|sheet|order|invoice|licence|agreement) no\.|\| No\. \|)"
+        rf"{_GAP}([^\s|]+)"
+    ),
+    "party": rf"(?:customer|bill to|supplier){_GAP}([^\n|]+)",
+    "product": rf"^\|? ?product{_GAP}([^\n|]+)",
+    "issue_date": rf"(?:date of issue|(?:invoice|order) date|valid from|^\|? ?date){_GAP}([^\n|]+)",
+    "expiry_date": rf"(?:retest date|valid until|ends on){_GAP}([^\n|]+)",
+}
+TYPE_PATTERNS = {
+    "test_certificate": r"certificate of analysis|test certificate",
+    "safety_data_sheet": r"safety data sheet",
+    "technical_data_sheet": r"technical data sheet",
+    "purchase_order": r"purchase order",
+    "invoice": r"tax invoice",
+    "licence": r"licence no\.",
+    "contract": r"agreement no\.",
+    "procedure": r"\bSOP\b|checklist|विधि",
+}
+
+
 def words(text: str) -> list[str]:
     return [w for w in re.findall(r"[^\W_]+", text.lower()) if w not in COMMON]
 
@@ -31,7 +56,22 @@ class FakeLanguageModel:
     def generate_json[T: BaseModel](
         self, system: str, user: str, schema: type[T]
     ) -> tuple[T, Usage]:
-        return schema.model_validate({}), self._usage(system + user, "")
+        """Fills in the fields it knows how to find by simple rules, and leaves the rest."""
+        found: dict[str, object] = {}
+        for name, pattern in FIELD_PATTERNS.items():
+            match = re.search(pattern, user, re.IGNORECASE | re.MULTILINE)
+            if name in schema.model_fields and match:
+                found[name] = match.group(1).strip()
+        if "doc_type" in schema.model_fields:
+            places = {
+                kind: match.start()
+                for kind, pattern in TYPE_PATTERNS.items()
+                if (match := re.search(pattern, user, re.IGNORECASE))
+            }
+            if places:
+                found["doc_type"] = min(places, key=lambda kind: places[kind])
+                found["doc_type_certain"] = True
+        return schema.model_validate(found), self._usage(system + user, "")
 
     def stream_text(self, system: str, user: str) -> Iterator[str | Usage]:
         reply = f"You wrote {len(words(user))} words."
