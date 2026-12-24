@@ -3,6 +3,7 @@
 import hashlib
 import math
 import re
+from collections import Counter
 from collections.abc import Iterator, Sequence
 
 from pydantic import BaseModel
@@ -57,13 +58,18 @@ def _answer_from_passages(prompt: str) -> str | None:
     question = set(words(prompt.rpartition("Question: ")[2]))
     best = (0.0, "")
     for number, text in passages:
-        body = text.split("\n\n", 1)[-1]
+        # The first paragraph names the document, so its words do not point at any one line.
+        start, _, body = text.partition("\n\n")
+        if not body:
+            start, body = "", text
+        asked = (question - set(words(start))) or question
         shared = len(question & set(words(text)))
+        counts = Counter(words(body))
         for line in filter(str.strip, body.splitlines()):
-            # The passage counts first, then the line within it. Earlier ones win a tie.
-            score = shared + len(question & set(words(line))) / 100
+            # The passage counts first, then the line within it, where rare words count most.
+            score = shared + sum(1 / counts[w] for w in asked & set(words(line))) / 100
             if score > best[0]:
-                best = (score, f"{line.strip()} [{number}]")
+                best = (score, f"{' '.join(re.sub(r'[|#]', ' ', line).split())} [{number}]")
     return best[1] if best[0] >= max(1, len(question) / 2) else "NOT_FOUND"
 
 

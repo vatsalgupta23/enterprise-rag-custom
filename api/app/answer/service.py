@@ -122,7 +122,7 @@ def _events(
             "text": checked.text,
             "found": checked.found,
             "citations": [asdict(citation) for citation in checked.citations],
-            "files": [] if checked.found else files_of(result.hits)[:CLOSEST_FILES],
+            "files": [] if checked.found else files_of(result.hits, plan.text)[:CLOSEST_FILES],
             "notices": notices,
             "nothing_to_search": result.nothing_to_search,
         },

@@ -1,3 +1,4 @@
+import re
 from typing import Annotated, Any
 
 from fastapi import APIRouter, HTTPException, Query
@@ -11,7 +12,7 @@ from app.search.service import Hit, search
 router = APIRouter(tags=["search"])
 
 SEARCHES_PER_MINUTE = 60
-EXCERPT = 300
+EXCERPT, EXCERPT_LINES = 300, 2
 
 
 @router.get("/search")
@@ -25,18 +26,16 @@ def find_files(
     gateway = gateway_for(access.data_class)
     result = search(access, plan_query(q, [], gateway), "hybrid_rerank", gateway)
     return {
-        "files": files_of(result.hits),
+        "files": files_of(result.hits, q),
         "notices": result.notices,
         "nothing_to_search": result.nothing_to_search,
     }
 
 
-def files_of(hits: list[Hit]) -> list[dict[str, Any]]:
+def files_of(hits: list[Hit], question: str) -> list[dict[str, Any]]:
     """One entry for each document, in order, pointing at its best page."""
     files: dict[Any, dict[str, Any]] = {}
     for hit in hits:
-        # The first paragraph only repeats what the document is.
-        body = hit.text.split("\n\n", 1)[-1]
         files.setdefault(
             hit.document_id,
             {
@@ -44,7 +43,19 @@ def files_of(hits: list[Hit]) -> list[dict[str, Any]]:
                 "title": hit.title,
                 "doc_type": hit.doc_type,
                 "page": hit.page_from,
-                "excerpt": body[:EXCERPT],
+                "excerpt": _excerpt(hit.text, question),
             },
         )
     return list(files.values())
+
+
+def _excerpt(text: str, question: str) -> str:
+    """The lines of a passage that share the most words with the question, as plain text."""
+    wanted = set(re.findall(r"\w{2,}", question.lower()))
+    # The first paragraph only repeats what the document is.
+    body = text.split("\n\n", 1)[-1]
+    rows = (re.sub(r"[\s|#]+", " ", line).strip() for line in body.splitlines())
+    lines = [row for row in rows if re.search(r"\w", row)]
+    ranked = sorted(lines, key=lambda row: -len(wanted & set(re.findall(r"\w+", row.lower()))))
+    best = set(ranked[:EXCERPT_LINES])
+    return "\n".join(line for line in lines if line in best)[:EXCERPT]

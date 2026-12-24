@@ -4,3 +4,7 @@ node_modules
 e2e
 test-results
 playwright-report
+
+e2e
+test-results
+playwright.config.ts

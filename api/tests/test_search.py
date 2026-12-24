@@ -228,6 +228,15 @@ def test_search_returns_files_once_each(browser, folder, add):
     assert reply["notices"] == []
 
 
+def test_excerpt_shows_the_matching_lines_without_table_marks(browser, folder, add):
+    table = "| Purity | min 99 % | 99.2 % |\n| --- | --- |"
+    text = f"[COA.pdf]\n\n# Letterhead\nPlot 00\nGSTIN 00\n{table}"
+    add(folder, "COA.pdf", text)
+    (file,) = browser.get("/api/search", params={"q": "purity"}).json()["files"]
+    assert "Purity min 99 % 99.2 %" in file["excerpt"]
+    assert "|" not in file["excerpt"] and "[COA.pdf]" not in file["excerpt"]
+
+
 @pytest.mark.parametrize("q", ["", "   ", "x" * 1001])
 def test_question_that_is_empty_or_over_1000_characters_rejected(browser, q):
     assert browser.get("/api/search", params={"q": q}).status_code == 422

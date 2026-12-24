@@ -1,26 +1,115 @@
 @import "tailwindcss";
 
+/* A steel office cupboard, white paper, stamp-pad ink, and page flags for sources. */
+@theme {
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-steel: #e3e9e6;
+  --color-steel-line: #c3cec9;
+  --color-steel-text: #4a5a54;
+  --color-text: #15201c;
+  --color-ink: #23348f;
+  --color-ink-dark: #18256b;
+  --color-ink-wash: #eceefa;
+  --color-red: #a3231c;
+  --color-red-wash: #fbeceb;
+  --color-flag-1: #ffc83d;
+  --color-flag-2: #ff9fb8;
+  --color-flag-3: #79dab0;
+  --color-flag-4: #8ac7ff;
+  --color-flag-5: #c9b0ff;
+  --font-sans: var(--font-anek), var(--font-anek-devanagari), sans-serif;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  color-scheme: light;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-steel);
+  color: var(--color-text);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+}
+
+@layer base {
+  h1,
+  h2 {
+    font-stretch: 112%;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .button {
+    @apply inline-flex min-h-11 items-center justify-center rounded-md bg-ink px-5 font-semibold text-white hover:bg-ink-dark disabled:opacity-50;
+  }
+  .button-quiet {
+    @apply inline-flex min-h-11 items-center justify-center rounded-md border border-steel-line bg-white px-4 font-medium text-ink hover:border-ink disabled:opacity-50;
+  }
+  .button-text {
+    @apply font-medium text-ink underline decoration-1 underline-offset-4 hover:decoration-2;
+  }
+  .input {
+    @apply min-h-11 w-full rounded-md border border-steel-text bg-white px-3;
+  }
+}
+
+/* One colour for one source, wherever it appears. */
+.flag-1 {
+  --flag: var(--color-flag-1);
+}
+.flag-2 {
+  --flag: var(--color-flag-2);
+}
+.flag-3 {
+  --flag: var(--color-flag-3);
+}
+.flag-4 {
+  --flag: var(--color-flag-4);
+}
+.flag-5 {
+  --flag: var(--color-flag-5);
+}
+
+/* A sticky page flag: square where it is stuck down, notched where it sticks out. */
+.flag {
+  display: inline-block;
+  min-width: 1.85em;
+  padding: 0.1em 0.75em 0.05em 0.5em;
+  background: var(--flag);
+  color: var(--color-text);
+  font-weight: 600;
+  line-height: 1.35;
+  text-align: center;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 0.4em) 50%, 100% 100%, 0 100%);
+}
+button.flag:hover {
+  padding-right: 1em;
+}
+button.flag:focus-visible {
+  outline-offset: -3px;
+}
+.flag-edge {
+  border-left: 0.75rem solid var(--flag, var(--color-steel-line));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .slide-in {
+    animation: slide-in 180ms ease-out;
+  }
+  @keyframes slide-in {
+    from {
+      transform: translateX(1.5rem);
+      opacity: 0;
+    }
+  }
 }
