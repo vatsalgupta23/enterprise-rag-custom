@@ -5,6 +5,7 @@ import os
 from collections.abc import Callable, Iterator, Sequence
 from dataclasses import dataclass
 from functools import lru_cache
+from pathlib import Path
 from uuid import UUID, uuid4
 
 import psycopg
@@ -28,6 +29,7 @@ os.environ.update(
 )
 
 
+SAMPLE = Path(__file__).resolve().parents[2] / "sample-data" / "out"
 PASSWORD = "correct horse battery"
 WRITE_HEADERS = {"Origin": "http://localhost:3000", "X-Requested-With": "rag"}
 

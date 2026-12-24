@@ -55,5 +55,5 @@ files = ["app"]
 plugins = ["pydantic.mypy"]
 
 [[tool.mypy.overrides]]
-module = ["celery.*"]
+module = ["celery.*", "docx.*", "openpyxl.*", "pdfplumber.*", "pypdfium2.*"]
 ignore_missing_imports = true
