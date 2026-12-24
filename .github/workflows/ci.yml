@@ -36,7 +36,9 @@ jobs:
       - name: Audit dependencies
         run: |
           uv export --locked --no-emit-project --format requirements-txt > /tmp/requirements.txt
-          uv run pip-audit --require-hashes --disable-pip -r /tmp/requirements.txt
+          # CVE-2026-137940 has no fix yet and is only in PIL.ImageMath, which a test bans.
+          uv run pip-audit --require-hashes --disable-pip -r /tmp/requirements.txt \
+            --ignore-vuln CVE-2026-137940
 
   web:
     runs-on: ubuntu-24.04

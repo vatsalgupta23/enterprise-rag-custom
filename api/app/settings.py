@@ -33,6 +33,17 @@ class Settings(BaseSettings):
     gemini_api_key: SecretStr | None = None
     voyage_api_key: SecretStr | None = None
     rerank_candidates: int = 15
+    language_model: str = "gemini-3.8-flash"
+    embedding_model: str = "gemini-embedding-2"
+    embedding_dimensions: int = 768
+    rerank_model: str = "rerank-3"
+    # Requests a minute. Set these from the limits shown in each provider's account.
+    gemini_rpm: int = 10
+    gemini_embedding_rpm: int = 60
+    voyage_rpm: int = 3
+    # A person waiting for an answer should not sit through long pauses. Batch runs raise this.
+    pacing_max_wait_seconds: float = 4
+    recordings_dir: Path = Path(__file__).resolve().parents[2] / "evals" / "recordings"
 
     @model_validator(mode="after")
     def production_is_complete(self) -> Self:
