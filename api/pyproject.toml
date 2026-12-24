@@ -39,3 +39,7 @@ select = ["E", "F", "I", "UP", "B", "S", "SIM", "RUF"]
 strict = true
 files = ["app"]
 plugins = ["pydantic.mypy"]
+
+[[tool.mypy.overrides]]
+module = ["celery.*"]
+ignore_missing_imports = true
