@@ -35,8 +35,8 @@ dev = [
 package = false
 
 [tool.pytest.ini_options]
-testpaths = ["tests"]
-pythonpath = ["."]
+testpaths = ["tests", "../evals/tests"]
+pythonpath = [".", ".."]
 markers = ["live: calls real AI providers; needs keys and is never run in CI"]
 addopts = "-m 'not live' --strict-markers -n auto --maxprocesses 4"
 
@@ -52,9 +52,10 @@ select = ["E", "F", "I", "UP", "B", "S", "SIM", "RUF"]
 
 [tool.mypy]
 strict = true
-files = ["app"]
+files = ["app", "../evals"]
+exclude = ["evals/tests/"]
 plugins = ["pydantic.mypy"]
 
 [[tool.mypy.overrides]]
-module = ["celery.*", "docx.*", "openpyxl.*", "pdfplumber.*", "pypdfium2.*"]
+module = ["celery.*", "docx.*", "openpyxl.*", "pdfplumber.*", "pypdfium2.*", "yaml.*"]
 ignore_missing_imports = true

@@ -97,7 +97,9 @@ def upload_samples() -> int:
             raise SystemExit("Create the sample companies first.")
         folder_id = uuid5(NAMESPACE, f"{slug}/{document['folder']}")
         try:
-            service.upload(access, folder_id, file.name, file.read_bytes())
+            # The same ids every time, so that repeated evals see the same order.
+            document_id = uuid5(NAMESPACE, document["file"])
+            service.upload(access, folder_id, file.name, file.read_bytes(), document_id)
             added += 1
         except service.Duplicate:
             pass

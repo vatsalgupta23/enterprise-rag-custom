@@ -11,7 +11,7 @@ from collections.abc import Iterator
 from contextlib import contextmanager
 from dataclasses import dataclass
 from typing import Any
-from uuid import UUID, uuid4
+from uuid import UUID, uuid5
 
 from psycopg.types.json import Jsonb
 
@@ -67,7 +67,7 @@ def process_document(company_id: UUID, document_id: UUID) -> None:
     if job is None:
         return
     try:
-        _run(job)
+        _run(job, gateway_for(job.data_class))
     except _Gone:
         log.info("document %s was deleted while processing", document_id)
     except UnreadableFile as error:
@@ -84,6 +84,13 @@ def process_document(company_id: UUID, document_id: UUID) -> None:
             _fail(job, GAVE_UP)
         else:
             _wait(job, RETRY_DELAYS[job.attempts - 1], WAITING_TO_RETRY, job.attempts)
+
+
+def process_now(company_id: UUID, document_id: UUID, gateway: AiGateway) -> None:
+    """For evals: does all the work at once, and raises whatever goes wrong."""
+    job = _start(company_id, document_id)
+    if job is not None:
+        _run(job, gateway)
 
 
 def _start(company_id: UUID, document_id: UUID) -> _Job | None:
@@ -125,8 +132,7 @@ def _start(company_id: UUID, document_id: UUID) -> _Job | None:
     )
 
 
-def _run(job: _Job) -> None:
-    gateway = gateway_for(job.data_class)
+def _run(job: _Job, gateway: AiGateway) -> None:
     data = get_storage().get(job.storage_key)
     done = {page.number for page in _saved_pages(job)}
     for raw in open_pages(data, job.kind, skip=done):
@@ -181,7 +187,8 @@ def _finish(
     vectors: list[list[float]],
     gateway: AiGateway,
 ) -> None:
-    ids = [uuid4() for _ in chunks]
+    # Ids that follow from the document, so that equal scores always sort the same way.
+    ids = [uuid5(job.document_id, str(position)) for position in range(len(chunks))]
     with _locked(job) as (conn, document), conn.cursor() as cursor:
         cursor.execute("DELETE FROM chunk WHERE document_id = %s", [job.document_id])
         cursor.executemany(

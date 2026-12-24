@@ -15,7 +15,12 @@ REPOSITORY = Path(__file__).resolve().parents[2]
 
 
 class Settings(BaseSettings):
-    model_config = SettingsConfigDict(env_file=".env", extra="ignore", hide_input_in_errors=True)
+    model_config = SettingsConfigDict(
+        env_file=".env",
+        env_ignore_empty=True,  # "GEMINI_API_KEY=" means that there is no key
+        extra="ignore",
+        hide_input_in_errors=True,
+    )
 
     environment: Environment = "development"
     database_url: SecretStr = SecretStr("")

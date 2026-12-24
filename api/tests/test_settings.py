@@ -49,3 +49,12 @@ def test_health(client: TestClient) -> None:
 def test_production_requires_https_origin() -> None:
     with pytest.raises(ValidationError, match="WEB_ORIGIN"):
         Settings(_env_file=None, **{**PRODUCTION, "web_origin": "http://example.test"})
+
+
+def test_a_key_left_empty_in_the_env_file_counts_as_no_key(tmp_path, monkeypatch):
+    for name in ("GEMINI_API_KEY", "VOYAGE_API_KEY"):
+        monkeypatch.delenv(name, raising=False)
+    (tmp_path / ".env").write_text("GEMINI_API_KEY=\nVOYAGE_API_KEY=\n")
+    settings = Settings(_env_file=tmp_path / ".env")
+    assert settings.gemini_api_key is None
+    assert settings.voyage_api_key is None

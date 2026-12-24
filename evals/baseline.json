@@ -1,0 +1,9 @@
+{
+  "ai": "fake",
+  "recall": {
+    "keyword": 0.9104,
+    "meaning": 0.9254,
+    "hybrid": 0.9403,
+    "hybrid_rerank": 0.9552
+  }
+}

@@ -1,8 +1,9 @@
 """Answers a question from the documents a person may see, and keeps a record of how."""
 
 import logging
-from collections.abc import Iterator
+from collections.abc import Generator, Iterator, Sequence
 from dataclasses import asdict, dataclass
+from datetime import date
 from time import perf_counter
 from typing import Any, Literal
 from uuid import UUID, uuid4
@@ -19,7 +20,7 @@ from app.providers.base import Usage
 from app.providers.gateway import AiGateway
 from app.search.query_plan import QueryPlan, Turn, plan_query
 from app.search.routes import files_of
-from app.search.service import PROVIDER_PROBLEMS, SearchResult, has_documents, search
+from app.search.service import PROVIDER_PROBLEMS, SearchMode, SearchResult, has_documents, search
 
 log = logging.getLogger("app.answer")
 
@@ -41,7 +42,7 @@ class Event:
 
 
 @dataclass(frozen=True)
-class _Record:
+class Written:
     """What is kept once an answer is complete."""
 
     question: str
@@ -71,12 +72,40 @@ def _events(
     history: list[Turn],
     gateway: AiGateway,
 ) -> Iterator[Event]:
+    written = yield from write_answer(access, question, history, gateway)
+    conversation_id, message_id = _save(access, conversation_id, written)
+    checked, result = written.checked, written.result
+    files = [] if checked.found else files_of(result.hits, written.plan.text)[:CLOSEST_FILES]
+    yield Event(
+        "final",
+        {
+            "conversation_id": conversation_id,
+            "message_id": message_id,
+            "text": checked.text,
+            "found": checked.found,
+            "citations": [asdict(citation) for citation in checked.citations],
+            "files": files,
+            "notices": written.notices,
+            "nothing_to_search": result.nothing_to_search,
+        },
+    )
+
+
+def write_answer(
+    access: Access,
+    question: str,
+    history: Sequence[Turn],
+    gateway: AiGateway,
+    mode: SearchMode = "hybrid_rerank",
+    today: date | None = None,
+) -> Generator[Event, None, Written]:
+    """Gives events while it works and returns the whole answer. Saves nothing."""
     yield Event("status", {"step": "searching"})
     if has_documents(access):
         start = perf_counter()
         plan = plan_query(question, history, gateway)
         planned = round(perf_counter() - start, 4)
-        result = search(access, plan, "hybrid_rerank", gateway)
+        result = search(access, plan, mode, gateway)
         result.timings["plan"] = planned
     else:
         plan, result = QueryPlan(question), SearchResult(nothing_to_search=True)
@@ -92,11 +121,10 @@ def _events(
         model = gateway.language.model_id
         pieces: list[str] = []
         shown = 0
+        prompt = build_prompt(plan.text, result.hits, today)
         try:
             with result.timed("answer"):
-                for piece in gateway.language.stream_text(
-                    SYSTEM, build_prompt(plan.text, result.hits)
-                ):
+                for piece in gateway.language.stream_text(SYSTEM, prompt):
                     if isinstance(piece, Usage):
                         usage = piece
                         continue
@@ -111,22 +139,7 @@ def _events(
         except PROVIDER_PROBLEMS as error:
             log.warning("no answer written: %s", type(error).__name__)
             checked = CheckedAnswer(UNAVAILABLE)
-
-    kept = _Record(question, plan, result, checked, notices, model, usage)
-    conversation_id, message_id = _save(access, conversation_id, kept)
-    yield Event(
-        "final",
-        {
-            "conversation_id": conversation_id,
-            "message_id": message_id,
-            "text": checked.text,
-            "found": checked.found,
-            "citations": [asdict(citation) for citation in checked.citations],
-            "files": [] if checked.found else files_of(result.hits, plan.text)[:CLOSEST_FILES],
-            "notices": notices,
-            "nothing_to_search": result.nothing_to_search,
-        },
-    )
+    return Written(question, plan, result, checked, notices, model, usage)
 
 
 def _may_be_not_found(text: str) -> bool:
@@ -151,7 +164,7 @@ def _history(access: Access, conversation_id: UUID) -> list[Turn]:
     return [Turn(row["question"], row["answer"]) for row in reversed(rows)]
 
 
-def _save(access: Access, conversation_id: UUID | None, kept: _Record) -> tuple[UUID, UUID]:
+def _save(access: Access, conversation_id: UUID | None, kept: Written) -> tuple[UUID, UUID]:
     company, message_id, trace_id = access.company_id, uuid4(), uuid4()
     with company_tx(company) as conn, conn.cursor() as cursor:
         if conversation_id is None:

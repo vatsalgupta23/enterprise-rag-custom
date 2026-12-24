@@ -8,6 +8,7 @@ from pathlib import Path
 
 import pypdfium2 as pdfium
 import pytest
+import yaml
 
 SAMPLE = Path(__file__).resolve().parents[2] / "sample-data"
 TRAITS = {
@@ -155,3 +156,16 @@ def test_sample_documents_are_uploaded_once(db, jobs):
     assert upload_samples() == 60
     assert len(jobs) == 60
     assert upload_samples() == 0
+
+
+def test_no_fact_is_cut_short_by_a_missing_quote():
+    # In YAML, an unquoted "Rs. 2,500 a day" becomes "Rs. 2" and an empty entry "500 a day".
+    def empty(value, path=""):
+        if isinstance(value, dict):
+            return [p for key, inner in value.items() for p in empty(inner, f"{path}/{key}")]
+        if isinstance(value, list):
+            return [p for n, inner in enumerate(value) for p in empty(inner, f"{path}/{n}")]
+        return [path] if value is None else []
+
+    facts = yaml.safe_load((SAMPLE / "facts.yaml").read_text(encoding="utf-8"))
+    assert empty(facts) == []

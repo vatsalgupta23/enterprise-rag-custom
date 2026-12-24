@@ -49,13 +49,15 @@ def safe_title(filename: str) -> str:
     return stem[: MAX_TITLE - 10] + dot + extension[:9]
 
 
-def upload(access: Access, folder_id: UUID, filename: str, data: bytes) -> UUID:
+def upload(
+    access: Access, folder_id: UUID, filename: str, data: bytes, document_id: UUID | None = None
+) -> UUID:
     if folder_id not in access.folder_ids:
         raise NotFound
     title = safe_title(filename)
     kind = sniff(data, title)
     sha256 = hashlib.sha256(data).hexdigest()
-    document_id = uuid4()
+    document_id = document_id or uuid4()
     folder_key = f"{access.company_id}/{document_id}"
     try:
         with company_tx(access.company_id) as conn:

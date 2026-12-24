@@ -26,13 +26,16 @@ jobs:
         with:
           version: 0.11.32
       - run: uv sync --locked
-      - run: uv run ruff check
-      - run: uv run ruff format --check
+      - run: uv run ruff check . ../evals
+      - run: uv run ruff format --check . ../evals
       - run: uv run mypy
       - name: Start Postgres and Redis
         working-directory: .
         run: cp .env.example .env && docker compose up -d --build --wait db redis
       - run: uv run pytest
+      - name: Check search for leaks and lost recall
+        working-directory: .
+        run: uv run --project api python -m evals.run --retrieval-only
       - name: Audit dependencies
         run: |
           uv export --locked --no-emit-project --format requirements-txt > /tmp/requirements.txt
