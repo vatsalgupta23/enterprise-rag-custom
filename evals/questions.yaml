@@ -31,9 +31,11 @@ exact:
   - {user: accounts@quorvex, question: "What is the total of order OFC/7730?", answer: "{po-2.total}"}
   - {user: quality@quorvex, question: "Acid value of batch 144?", answer: "{coa-144.acid_value}"}
 
+# Three of these use a word such as "procedure" or "bill" that is not the type of document
+# holding the answer.
 meaning:
   - {tune: true, user: quality@zintara, question: "What should I wear on my hands when pouring Solvent A-20?", answer: "{sds-a20.gloves}"}
-  - {tune: true, user: quality@zintara, question: "How do we put out a fire involving Thinner T-9?", answer: "{sds-t9.extinguisher}"}
+  - {tune: true, user: quality@zintara, question: "What is the fire fighting procedure for Thinner T-9?", answer: "{sds-t9.extinguisher}"}
   - {tune: true, user: quality@zintara, question: "What is C-5 good for?", answer: "{tds-c5.use}"}
   - {tune: true, user: accounts@zintara, question: "What happens if Brightcoat pays us late?", answer: "Interest of {con-brightcoat.interest} is charged."}
   - {tune: true, user: accounts@zintara, question: "How often do we have to check the wall around the storage tanks?", answer: "{lic-store.condition}"}
@@ -41,7 +43,7 @@ meaning:
   - {tune: true, user: quality@quorvex, question: "How much plasticiser goes into a cable compound?", answer: "{tds-p11.dose}"}
   - {tune: true, user: accounts@quorvex, question: "What do we owe Novapipe if we deliver late?", answer: "{con-novapipe.late}"}
   - {tune: true, user: accounts@quorvex, question: "How high may the steam pressure go?", answer: "{lic-boiler.limit}"}
-  - {user: quality@zintara, question: "How should I clean up a leak of Cleaner C-5?", answer: "Use {sds-c5.spill}."}
+  - {user: quality@zintara, question: "What is the spill procedure for Cleaner C-5?", answer: "Use {sds-c5.spill}."}
   - {user: quality@zintara, question: "How warm must Solvent A-20 get before its vapour can catch fire?", answer: "{sds-a20.flash}"}
   - {user: quality@zintara, question: "Can we use water if there is a fire near the alkali flakes?", answer: "No. Use {sds-f1.extinguisher}."}
   - {user: quality@zintara, question: "How much T-9 should be mixed into a lacquer?", answer: "{tds-t9.dose}"}
@@ -50,7 +52,7 @@ meaning:
   - {user: accounts@zintara, question: "How much solvent are we allowed to keep on site?", answer: "{lic-store.limit}"}
   - {user: accounts@zintara, question: "Who has to check the water we discharge?", answer: "{lic-water.condition}"}
   - {user: accounts@zintara, question: "What is the least work we promised the transporter each month?", answer: "{con-carrier.minimum}"}
-  - {user: accounts@zintara, question: "What does the transporter pay us for each day a truck is late?", answer: "{con-carrier.late}"}
+  - {user: accounts@zintara, question: "What can we take off the transporter's bill for each day a truck is late?", answer: "{con-carrier.late}"}
   - {user: quality@quorvex, question: "How much hardener vapour may a worker breathe over a shift?", answer: "{sds-h3.exposure}"}
   - {user: quality@quorvex, question: "What do we soak up a spilt resin with?", answer: "{sds-r7.spill}"}
   - {user: quality@quorvex, question: "What container does the resin base come in?", answer: "{tds-r7.pack}"}
@@ -136,9 +138,9 @@ conflict:
 unanswerable:
   - {tune: true, user: quality@zintara, question: "What was the purity of batch 999?"}
   - {tune: true, user: owner@zintara, question: "When does our fire insurance policy expire?"}
-  - {tune: true, user: quality@quorvex, question: "What is the batch number on certificate QSP-TC-140?"}
+  - {tune: true, user: quality@quorvex, question: "What did we pay for the reactor?"}
   - {tune: true, user: owner@quorvex, question: "How many days of paid leave do workers get?"}
-  - {user: quality@zintara, question: "What is the batch number on certificate ZDC/COA/0138?"}
+  - {user: quality@zintara, question: "What was the pH of batch 114?"}
   - {user: quality@zintara, question: "What is the viscosity of Solvent A-20?"}
   - {user: owner@zintara, question: "What solids did batch 144 have?"}
   - {user: owner@zintara, question: "What is the quality manager's salary?"}

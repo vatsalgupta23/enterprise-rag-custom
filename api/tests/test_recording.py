@@ -3,10 +3,12 @@ from pydantic import BaseModel
 
 from app.providers.base import PageText, RecordingMissing, Usage
 from app.providers.fakes import FakeEmbedder, FakeLanguageModel, FakeReranker
+from app.providers.pacing import Pacer
 from app.providers.recording import (
     RecordedEmbedder,
     RecordedLanguageModel,
     RecordedReranker,
+    call_time,
 )
 
 
@@ -99,3 +101,44 @@ def test_cut_off_stream_is_not_recorded(tmp_path):
     next(stream)
     stream.close()
     assert not list(tmp_path.rglob("*.json"))
+
+
+def test_replay_reports_the_time_the_real_call_took(tmp_path, monkeypatch):
+    ticks = iter([10.0, 12.5])
+    monkeypatch.setattr("app.providers.recording.perf_counter", lambda: next(ticks))
+    first = RecordedEmbedder(FakeEmbedder(), tmp_path, replay=False)
+    before = call_time.seconds
+    first.embed(["purity"], "query")
+    assert call_time.seconds - before == pytest.approx(2.5)
+    RecordedEmbedder(FakeEmbedder(), tmp_path, replay=True).embed(["purity"], "query")
+    assert call_time.seconds - before == pytest.approx(5.0)
+
+
+def test_time_spent_waiting_for_a_limit_is_not_counted(tmp_path, monkeypatch):
+    ticks = iter([0.0, 61.0])
+    monkeypatch.setattr("app.providers.recording.perf_counter", lambda: next(ticks))
+
+    class Paced(FakeEmbedder):
+        def embed(self, texts, kind):
+            pacer = Pacer(1, 90, clock=lambda: 0.0, sleep=lambda _: None)
+            pacer.wait()
+            pacer.wait()  # has to wait a minute
+            return super().embed(texts, kind)
+
+    before = call_time.seconds
+    RecordedEmbedder(Paced(), tmp_path, replay=False).embed(["purity"], "query")
+    assert call_time.seconds - before == pytest.approx(1.0)
+
+
+def test_changing_the_words_put_before_a_text_makes_its_vector_stale(tmp_path):
+    class Prefixed(FakeEmbedder):
+        prefix = "old: "
+
+        def prepared(self, text, kind):
+            return self.prefix + text
+
+    RecordedEmbedder(Prefixed(), tmp_path, replay=False).embed(["purity"], "query")
+    changed = Prefixed()
+    changed.prefix = "new: "
+    with pytest.raises(RecordingMissing):
+        RecordedEmbedder(changed, tmp_path, replay=True).embed(["purity"], "query")

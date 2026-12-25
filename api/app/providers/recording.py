@@ -8,7 +8,9 @@ import hashlib
 import json
 from array import array
 from collections.abc import Iterator, Sequence
+from contextlib import contextmanager
 from pathlib import Path
+from time import perf_counter
 from typing import Any
 
 from pydantic import BaseModel
@@ -24,6 +26,25 @@ from app.providers.base import (
     RerankHit,
     Usage,
 )
+from app.providers.pacing import waited
+
+
+class _CallTime:
+    seconds = 0.0
+
+
+# How long the real calls took, also when a saved result is used in place of one.
+call_time = _CallTime()
+
+
+@contextmanager
+def _timed() -> Iterator[dict[str, float]]:
+    """Measures one real call, without any wait to stay under a limit."""
+    result: dict[str, float] = {}
+    start, waited_before = perf_counter(), waited.seconds
+    yield result
+    taken = perf_counter() - start - (waited.seconds - waited_before)
+    result["seconds"] = round(taken, 4)
 
 
 class _Store:
@@ -72,9 +93,11 @@ class RecordedLanguageModel:
         key = ("read_page", self.model_id, READ_PROMPT, mime, hashlib.sha256(image).hexdigest())
         saved = self._store.load(*key)
         if saved is None:
-            page, usage = self._inner.read_page(image, mime)
-            saved = {"markdown": page.markdown, "usage": vars(usage)}
+            with _timed() as time:
+                page, usage = self._inner.read_page(image, mime)
+            saved = {"markdown": page.markdown, "usage": vars(usage), **time}
             self._store.save(saved, *key)
+        call_time.seconds += saved["seconds"]
         return PageText(markdown=saved["markdown"]), _usage(saved["usage"])
 
     def generate_json[T: BaseModel](
@@ -84,25 +107,34 @@ class RecordedLanguageModel:
         key = ("generate_json", self.model_id, system, user, shape)
         saved = self._store.load(*key)
         if saved is None:
-            value, usage = self._inner.generate_json(system, user, schema)
-            saved = {"value": value.model_dump(mode="json"), "usage": vars(usage)}
+            with _timed() as time:
+                value, usage = self._inner.generate_json(system, user, schema)
+            saved = {"value": value.model_dump(mode="json"), "usage": vars(usage), **time}
             self._store.save(saved, *key)
+        call_time.seconds += saved["seconds"]
         return schema.model_validate(saved["value"]), _usage(saved["usage"])
 
     def stream_text(self, system: str, user: str) -> Iterator[str | Usage]:
         key = ("stream_text", self.model_id, system, user)
         saved = self._store.load(*key)
         if saved is not None:
+            call_time.seconds += saved["seconds"]
             yield from saved["pieces"]
             yield _usage(saved["usage"])
             return
         pieces: list[str] = []
-        for item in self._inner.stream_text(system, user):
-            if isinstance(item, Usage):
-                self._store.save({"pieces": pieces, "usage": vars(item)}, *key)
-            else:
-                pieces.append(item)
-            yield item
+        usage: Usage | None = None
+        with _timed() as time:
+            for item in self._inner.stream_text(system, user):
+                if isinstance(item, Usage):
+                    usage = item
+                else:
+                    pieces.append(item)
+                    yield item
+        call_time.seconds += time["seconds"]
+        if usage is not None:
+            self._store.save({"pieces": pieces, "usage": vars(usage), **time}, *key)
+            yield usage
 
 
 class RecordedEmbedder:
@@ -130,16 +162,24 @@ class RecordedEmbedder:
             if saved is None:
                 missing.append(text)
             else:
-                found[text] = array("f", base64.b64decode(saved)).tolist()
+                call_time.seconds += saved["seconds"]
+                found[text] = array("f", base64.b64decode(saved["vector"])).tolist()
         if missing:
-            for text, vector in zip(missing, self._inner.embed(missing, kind), strict=True):
+            with _timed() as time:
+                vectors = self._inner.embed(missing, kind)
+            call_time.seconds += time["seconds"]
+            each = round(time["seconds"] / len(missing), 4)
+            for text, vector in zip(missing, vectors, strict=True):
                 packed = base64.b64encode(array("f", vector).tobytes()).decode()
-                self._store.save(packed, *self._key(text, kind))
+                self._store.save({"vector": packed, "seconds": each}, *self._key(text, kind))
                 found[text] = vector
         return [found[text] for text in texts]
 
     def _key(self, text: str, kind: EmbedKind) -> tuple[str, str, str, str, str]:
-        return ("embed", self.model_id, str(self.dimensions), kind, text)
+        # Some models are sent a few words before the text. Changing those changes the vector.
+        prepared = getattr(self._inner, "prepared", None)
+        sent = prepared(text, kind) if prepared else text
+        return ("embed", self.model_id, str(self.dimensions), kind, sent)
 
 
 class RecordedReranker:
@@ -159,7 +199,9 @@ class RecordedReranker:
         key = ("rerank", self.model_id, query, str(top_k), *passages)
         saved = self._store.load(*key)
         if saved is None:
-            hits = self._inner.rerank(query, passages, top_k)
-            saved = [vars(hit) for hit in hits]
+            with _timed() as time:
+                hits = self._inner.rerank(query, passages, top_k)
+            saved = {"hits": [vars(hit) for hit in hits], **time}
             self._store.save(saved, *key)
-        return [RerankHit(**hit) for hit in saved]
+        call_time.seconds += saved["seconds"]
+        return [RerankHit(**hit) for hit in saved["hits"]]

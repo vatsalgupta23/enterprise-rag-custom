@@ -57,7 +57,8 @@ def _parse(arguments: Sequence[str] | None) -> argparse.Namespace:
 def _run(options: argparse.Namespace, ai_mode: str, ai: str) -> int:
     manifest = load_manifest()
     questions = load_questions(manifest)
-    run_id = options.resume or f"{ai}-{datetime.now(UTC):%Y%m%d-%H%M%S}"
+    kind = {"record": "live"}.get(ai_mode, ai_mode)  # only a live run may be shown as one
+    run_id = options.resume or f"{kind}-{datetime.now(UTC):%Y%m%d-%H%M%S}"
     file = RESULTS / f"{run_id}.json"
     saved = json.loads(file.read_text(encoding="utf-8")) if options.resume else None
     rows: list[dict[str, Any]] = saved["questions"] if saved else []

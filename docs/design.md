@@ -137,7 +137,7 @@ Statuses are `queued`, `processing`, `ready` and `failed`. Temporary errors retr
 ## 7. How a question is answered
 
 1. **Resolve access.** Load the user's company and allowed folders. This happens before any search.
-2. **Understand the query.** Turn follow-ups into standalone questions. Pick out batch numbers, document numbers, dates and types. A low-confidence filter boosts results instead of excluding them.
+2. **Understand the query.** Turn follow-ups into standalone questions. Pick out batch numbers, document numbers, dates and types. Dates and types move documents up and never hide any, because words such as "procedure" and "bill" are also used in passing.
 3. **Search two ways:** by meaning (top 40) and by keyword with BM25 (top 40). Exact matches on batch or document number always join the candidates.
 4. **Merge** with reciprocal rank fusion.
 5. **Rerank** the best 15 and keep up to 8.

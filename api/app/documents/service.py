@@ -206,7 +206,7 @@ def retry(access: Access, document_id: UUID) -> None:
             raise NotFailed
         conn.execute(
             "UPDATE document SET status = 'queued', status_reason = NULL, attempts = 0, "
-            "waiting_until = NULL WHERE id = %s",
+            "waiting_until = NULL, progress_at = now() WHERE id = %s",
             [document_id],
         )
     enqueue(access.company_id, document_id)

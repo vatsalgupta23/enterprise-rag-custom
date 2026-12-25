@@ -41,7 +41,7 @@ The full reasoning is in [docs/design.md](docs/design.md).
 <!-- results -->
 Not measured with live models yet. The question set and the checks are ready: 120 questions, of which 40 are for tuning and 80 are held out for reporting. The numbers will go here, misses included.
 
-Every pull request already runs all 120 questions through four search setups with stand-in models. That proves nobody is given a file they may not see and that search has not got worse. It says nothing about answer quality.
+Every pull request already runs all 120 questions through four search setups with stand-in models. That checks that nobody is given a file they may not see and that search has not got worse. It says nothing about answer quality.
 <!-- /results -->
 
 ## Run it
@@ -81,7 +81,7 @@ Document text then goes to Google and Voyage. Use fictional documents only. [SEC
 docker compose up -d --wait db redis
 cd api && uv sync && uv run pytest               # service and evals
 cd .. && uv run --project api python -m evals.run --retrieval-only   # leaks and recall
-cd web && npm ci && npx playwright test          # screens; needs the whole app running
+cd web && npm ci && npx playwright install chromium && npx playwright test          # screens; needs the whole app running
 ```
 
 `python -m evals.run --record` runs the full set with live models. It pauses at a daily limit and prints the command to carry on.
@@ -91,6 +91,7 @@ cd web && npm ci && npx playwright test          # screens; needs the whole app 
 - Accounts are made by script. There is no screen for adding people or resetting a password.
 - The document list has no paging, so it suits hundreds of files, not tens of thousands.
 - Each document is read whole by one worker, so large batches take a while on the free tier.
+- Text in Word headers, text boxes and pictures inside Word files is not read.
 - Security limits are listed in [SECURITY.md](SECURITY.md).
 
 ## Folders

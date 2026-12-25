@@ -70,7 +70,10 @@ export function Ask() {
     running.current = control;
     try {
       if (filesOnly) {
-        const reply = await apiFetch<Files>(`/search?q=${encodeURIComponent(text)}`, {
+        const reply = await apiFetch<Files>("/search", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ q: text }),
           signal: control.signal,
         });
         const none = reply.nothing_to_search

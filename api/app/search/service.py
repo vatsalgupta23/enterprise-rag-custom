@@ -24,7 +24,7 @@ SearchMode = Literal["keyword", "meaning", "hybrid", "hybrid_rerank"]
 
 EACH_WAY = 40
 KEEP = 8
-DATE_BONUS = 0.01
+TYPE_BONUS = DATE_BONUS = 0.01
 
 KEYWORD_ONLY = "Only exact words are being searched right now, so some results may be missing."
 SIMPLE_ORDER = "Results may not be in the best order right now."
@@ -67,7 +67,7 @@ class _Scope:
 
     documents: list[UUID]
     exact: list[UUID]
-    dated: set[UUID]
+    bonus: dict[UUID, float]
 
 
 def has_documents(access: Access) -> bool:
@@ -111,23 +111,22 @@ def search(access: Access, plan: QueryPlan, mode: SearchMode, gateway: AiGateway
 def _scope(conn: Connection, access: Access, plan: QueryPlan) -> _Scope:
     rows = conn.execute(
         """SELECT id, codes && %(codes)s::text[] AS exact,
-                  %(type)s::text IS NOT NULL AND doc_type IS DISTINCT FROM %(type)s
-                    AND fields #>> '{doc_type,confidence}' = 'high' AS other_type,
+                  coalesce(doc_type = %(type)s
+                    AND fields #>> '{doc_type,confidence}' = 'high', false) AS named_type,
                   fields #>> '{issue_date,value}' AS issued,
                   fields #>> '{expiry_date,value}' AS expires
            FROM document WHERE status = 'ready' AND folder_id = ANY(%(folders)s)
            ORDER BY created_at DESC, id""",
         {"codes": list(plan.codes), "type": plan.doc_type, "folders": list(access.folder_ids)},
     ).fetchall()
-    # If no document of the named type exists, the type is ignored rather than finding nothing.
-    kept = [row for row in rows if row["exact"] or not row["other_type"]]
-    if all(row["other_type"] for row in kept):
-        kept = rows
-    return _Scope(
-        [row["id"] for row in kept],
-        [row["id"] for row in kept if row["exact"]],
-        {row["id"] for row in kept if _on(plan, row["issued"]) or _on(plan, row["expires"])},
-    )
+    # A type or date only moves documents up. Words such as "procedure" and "bill" are also used
+    # when nobody means a type of document, so they must not hide anything.
+    bonus = {
+        row["id"]: TYPE_BONUS * row["named_type"]
+        + DATE_BONUS * (_on(plan, row["issued"]) or _on(plan, row["expires"]))
+        for row in rows
+    }
+    return _Scope([row["id"] for row in rows], [r["id"] for r in rows if r["exact"]], bonus)
 
 
 def _on(plan: QueryPlan, iso: str | None) -> bool:
@@ -150,7 +149,7 @@ def _embed(text: str, gateway: AiGateway, result: SearchResult) -> list[float] |
 def _merge(
     conn: Connection, fused: list[tuple[UUID, float]], scope: _Scope
 ) -> tuple[list[Hit], set[UUID]]:
-    """Loads the passages, adds the date bonus, and makes sure exact matches are among them."""
+    """Loads the passages, adds any bonus, and makes sure exact matches are among them."""
     scores = dict(fused)
     rows = conn.execute(
         """SELECT c.id, c.document_id, c.page_from, c.page_to, c.text, d.title, d.doc_type
@@ -166,7 +165,7 @@ def _merge(
             row["page_from"],
             row["page_to"],
             row["text"],
-            scores.get(row["id"], 0) + (DATE_BONUS if row["document_id"] in scope.dated else 0),
+            scores.get(row["id"], 0) + scope.bonus[row["document_id"]],
             row["doc_type"],
         )
         for row in rows

@@ -15,7 +15,7 @@ from uuid import UUID, uuid5
 
 from psycopg.types.json import Jsonb
 
-from app.db import Connection, company_tx
+from app.db import Connection, company_tx, plain_tx
 from app.ingest.chunk import ChunkDraft, chunk_document
 from app.ingest.classify import DocumentFields, classify
 from app.ingest.queue import enqueue
@@ -86,6 +86,17 @@ def process_document(company_id: UUID, document_id: UUID) -> None:
             _wait(job, RETRY_DELAYS[job.attempts - 1], WAITING_TO_RETRY, job.attempts)
 
 
+def requeue_stuck() -> int:
+    """Asks again for documents whose job was lost, for example when the database went away."""
+    with plain_tx() as conn:
+        stuck = conn.execute("SELECT * FROM claim_stuck_documents()").fetchall()
+    for row in stuck:
+        enqueue(row["company_id"], row["document_id"])
+    if stuck:
+        log.warning("%d stuck documents were queued again", len(stuck))
+    return len(stuck)
+
+
 def process_now(company_id: UUID, document_id: UUID, gateway: AiGateway) -> None:
     """For evals: does all the work at once, and raises whatever goes wrong."""
     job = _start(company_id, document_id)
@@ -111,7 +122,7 @@ def _start(company_id: UUID, document_id: UUID) -> _Job | None:
             worn_out = row["attempts"] >= MAX_ATTEMPTS
             conn.execute(
                 """UPDATE document SET status = %s, status_reason = %s, waiting_until = NULL,
-                          attempts = attempts + %s WHERE id = %s""",
+                          attempts = attempts + %s, progress_at = now() WHERE id = %s""",
                 ["failed", GAVE_UP, 0, document_id]
                 if worn_out
                 else ["processing", None, 1, document_id],
@@ -178,6 +189,7 @@ def _save_page(job: _Job, page: ReadPage) -> None:
                VALUES (%s, %s, %s, %s, %s, %s) ON CONFLICT DO NOTHING""",
             [job.company_id, job.document_id, page.number, text, page.method, image_key],
         )
+        conn.execute("UPDATE document SET progress_at = now() WHERE id = %s", [job.document_id])
 
 
 def _finish(
@@ -242,7 +254,8 @@ def _wait(job: _Job, seconds: int, reason: str, attempts: int) -> None:
     with company_tx(job.company_id) as conn:
         found = conn.execute(
             """UPDATE document SET status = 'queued', status_reason = %s, attempts = %s,
-                      waiting_until = now() + make_interval(secs => %s) WHERE id = %s""",
+                      waiting_until = now() + make_interval(secs => %s), progress_at = now()
+               WHERE id = %s""",
             [reason, attempts, seconds, job.document_id],
         ).rowcount
     if found:

@@ -13,6 +13,7 @@ ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 HOSTNAME=0.0.0.0 PORT=3000
 WORKDIR /srv/web
 COPY --from=build /srv/web/.next/standalone ./
 COPY --from=build /srv/web/.next/static ./.next/static
+COPY client-address.mjs ./
 USER node
 EXPOSE 3000
-CMD ["node", "server.js"]
+CMD ["node", "--import", "./client-address.mjs", "server.js"]

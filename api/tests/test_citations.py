@@ -82,3 +82,18 @@ def test_prompt_holds_question_and_numbered_passages():
     assert 'number="1"' in prompt and 'number="2"' in prompt
     assert "SDS.pdf" in prompt and "Flash point 27 °C" in prompt
     assert prompt.rstrip().endswith("Purity of 114?")
+
+
+@pytest.mark.parametrize("words", ["[67-63-0]", "[2024]", "[12-05-2026]"])
+def test_bracketed_numbers_that_are_not_sources_are_left_alone(words):
+    alone = check_answer(f"Contains isopropanol {words}.", HITS)
+    assert not alone.found and alone.citations == []
+    beside = check_answer(f"Contains isopropanol {words} [1].", HITS)
+    assert beside.text == f"Contains isopropanol {words} [1]."
+    assert [c.number for c in beside.citations] == [1] and beside.removed == 0
+
+
+def test_a_range_reaching_past_the_passages_is_not_trusted():
+    checked = check_answer("Purity 99.2 % [1]. Solids are in range [1-15].", HITS)
+    assert checked.text == "Purity 99.2 % [1]. Solids are in range."
+    assert checked.removed == 1

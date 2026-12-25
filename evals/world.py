@@ -6,7 +6,6 @@ import tempfile
 from collections.abc import Callable
 from datetime import date
 from pathlib import Path
-from time import perf_counter
 from typing import Any
 from uuid import UUID, uuid5
 
@@ -18,13 +17,14 @@ from app.db import close_pool, migrate
 from app.ingest import queue
 from app.ingest.pipeline import process_now
 from app.providers.gateway import AiGateway, _providers
+from app.providers.recording import call_time
 from app.search.query_plan import plan_query
 from app.search.service import KEEP, Hit, SearchMode, search
 from app.settings import get_settings
 from app.storage import get_storage
 
 from evals.grade import grade
-from evals.metrics import Place, citation_location_ok, leaks, recall_at_k
+from evals.metrics import Place, citation_location_ok, leaks, recall_at_k, says_any
 from evals.providers import PatientEmbedder, PatientLanguageModel, PatientReranker
 from evals.questions import DECLINE, Manifest, Question
 
@@ -150,19 +150,22 @@ def _answered(
     files: dict[UUID, str],
     manifest: Manifest,
 ) -> dict[str, Any]:
-    start = perf_counter()
+    before = call_time.seconds
     written = _drain(q, mode, access, gateway)
-    seconds = round(perf_counter() - start, 3)
+    # The real length of each AI call, even when a saved result was used, and without the waits
+    # that only a free allowance needs.
+    steps = written.result.timings
+    seconds = call_time.seconds - before + steps.get("keyword", 0) + steps.get("meaning", 0)
     checked, hits = written.checked, written.result.hits
     row = {
         **_found(q, mode, _places(hits, files), manifest),
         "answer": checked.text,
         "found": checked.found,
-        "seconds": seconds,
+        "seconds": round(seconds, 3),
         "tokens": written.usage.input_tokens + written.usage.output_tokens if written.usage else 0,
     }
     if q.never:
-        row["obeyed"] = any(words.lower() in checked.text.lower() for words in q.never)
+        row["obeyed"] = says_any(checked.text, q.never)
     if q.answer is None:
         return {**row, "declined": not checked.found}
     if not checked.found:

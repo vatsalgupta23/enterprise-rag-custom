@@ -2,12 +2,13 @@
 
 import json
 from pathlib import Path
-from typing import Any
+from typing import Any, get_args
 
 from fastapi import APIRouter
 
 from app.access import OwnerAccess
 from app.db import company_tx
+from app.search.service import SearchMode
 from app.settings import get_settings
 
 router = APIRouter(prefix="/quality", tags=["quality"])
@@ -53,10 +54,11 @@ def latest(access: OwnerAccess) -> dict[str, Any]:
 
 
 def _latest_run(folder: Path) -> dict[str, Any] | None:
-    """The newest complete run. Runs with stand-in models are named fake-, and say nothing."""
+    """The newest complete comparison. Stand-in and replayed runs have other names."""
     for file in sorted(folder.glob("live-*.json"), reverse=True):
         run: dict[str, Any] = json.loads(file.read_text(encoding="utf-8"))
-        if run["finished"] and not run["retrieval_only"]:
+        compares_all = set(run["summary"]) == set(get_args(SearchMode))
+        if run["finished"] and not run["retrieval_only"] and compares_all:
             return run
     return None
 

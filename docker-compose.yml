@@ -12,6 +12,8 @@ x-api: &api
     SESSION_SECRET: ${SESSION_SECRET:?copy .env.example to .env}
     WEB_ORIGIN: http://localhost:${WEB_PORT:-3000},http://127.0.0.1:${WEB_PORT:-3000}
     STORAGE_DIR: /data/storage
+    # The web app states each caller's address (web/client-address.mjs).
+    TRUSTED_PROXY_HOPS: 1
     AI_MODE: ${AI_MODE:-fake}
     GEMINI_API_KEY: ${GEMINI_API_KEY:-}
     VOYAGE_API_KEY: ${VOYAGE_API_KEY:-}
@@ -94,7 +96,7 @@ services:
 
   worker:
     <<: *api
-    command: ["celery", "-A", "app.worker", "worker", "--concurrency=1", "--loglevel=INFO"]
+    command: ["celery", "-A", "app.worker", "worker", "--concurrency=1", "--loglevel=INFO", "--beat", "--schedule=/tmp/beat"]
     mem_limit: 1g
 
   web:

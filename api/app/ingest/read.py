@@ -24,9 +24,12 @@ from app.providers.gateway import AiGateway
 
 MAX_PAGES = 100
 MIN_DIRECT_CHARACTERS = 50
+# A picture over most of the page with only this much text is a scan with a stamp or signature.
+SCAN_COVERS, FEW_CHARACTERS = 0.5, 600
 PART_CHARACTERS = 3000
 MAX_UNPACKED_BYTES = 200_000_000
 MAX_SHEET_CHARACTERS = 1_000_000
+MAX_SHEET_CELLS = 5_000_000
 MAX_PIXELS = 80_000_000
 MAX_SIDE = 2000
 DPI = 150
@@ -133,14 +136,29 @@ def _pdf_page(file: pdfium.PdfDocument, data: bytes, index: int) -> RawPage:
         # A page can claim to be metres wide, so its picture is limited in size.
         image = page.render(scale=min(DPI / 72, 2 * MAX_SIDE / longest)).to_pil()
         text = page.get_textpage().get_text_bounded()
+        covered = _picture_share(page)
     finally:
         page.close()
-    direct = sum(not character.isspace() for character in text) >= MIN_DIRECT_CHARACTERS
+    characters = sum(not character.isspace() for character in text)
+    is_scan = covered >= SCAN_COVERS and characters < FEW_CHARACTERS
+    direct = characters >= MIN_DIRECT_CHARACTERS and not is_scan
     if direct:
         text = _pdf_layout(data, index) or text
     elif _is_blank(image):
         text, direct = "", True
     return RawPage(index + 1, text.strip() if direct else None, _png(image))
+
+
+def _picture_share(page: pdfium.PdfPage) -> float:
+    """How much of the page its largest picture covers, from 0 to 1."""
+    width, height = page.get_size()
+    largest = 0.0
+    for picture in page.get_objects(filter=[pdfium.raw.FPDF_PAGEOBJ_IMAGE]):
+        left, bottom, right, top = picture.get_bounds()
+        across = min(right, width) - max(left, 0)
+        up = min(top, height) - max(bottom, 0)
+        largest = max(largest, max(across, 0) * max(up, 0))
+    return float(largest / (width * height))
 
 
 def _is_blank(image: Image.Image) -> bool:
@@ -232,11 +250,13 @@ def _xlsx(data: bytes) -> Iterator[RawPage]:
     with _damaged_unless_read():
         _check_unpacked(data)
         book = openpyxl.load_workbook(io.BytesIO(data), read_only=True, data_only=True)
-        used = 0
+        used = visited = 0
         for sheet in book.worksheets:
             if sheet.sheet_state != "visible":
                 continue
             rows = []
+            # Otherwise one stray cell makes every row as wide as the sheet's furthest column.
+            sheet.reset_dimensions()
             for row in sheet.iter_rows(values_only=True):
                 values = list(row)
                 while values and values[-1] is None:
@@ -244,7 +264,8 @@ def _xlsx(data: bytes) -> Iterator[RawPage]:
                 if values:
                     rows.append(values)
                     used += sum(len(str(value)) for value in values if value is not None)
-                if used > MAX_SHEET_CHARACTERS:
+                visited += 1 + len(row)
+                if used > MAX_SHEET_CHARACTERS or visited > MAX_SHEET_CELLS:
                     raise UnreadableFile(TOO_LARGE)
             if rows:
                 text = f"# {sheet.title}\n\n" + "\n".join(_rows([row]) for row in rows)

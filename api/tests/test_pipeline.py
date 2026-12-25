@@ -3,6 +3,7 @@
 import io
 from datetime import UTC, datetime, timedelta
 
+import psycopg
 import pytest
 from reportlab.lib.pdfencrypt import StandardEncryption
 from reportlab.pdfgen import canvas
@@ -291,3 +292,49 @@ def test_document_from_another_company_is_ignored(owner, folder, make_company, a
     document_id = add(owner, folder)
     pipeline.process_document(make_company("Other").id, document_id)
     assert state(owner, document_id)[0]["status"] == "queued"
+
+
+def test_database_lost_during_a_job_does_not_strand_the_document(
+    owner, folder, ai, jobs, monkeypatch, db
+):
+    document = add(owner, folder)
+    jobs.clear()
+
+    def gone(*_):
+        raise psycopg.OperationalError
+
+    with monkeypatch.context() as broken:
+        broken.setattr(pipeline, "_run", gone)
+        broken.setattr(pipeline, "_wait", gone)
+        with pytest.raises(psycopg.OperationalError):
+            pipeline.process_document(folder.company.id, document)
+    assert pipeline.requeue_stuck() == 0  # it may still be running
+
+    set_progress(db, folder.company, document, "20 minutes")
+    assert pipeline.requeue_stuck() == 1
+    assert jobs == [(folder.company.id, document, 0)]
+    assert pipeline.requeue_stuck() == 0  # not asked for twice
+    pipeline.process_document(folder.company.id, document)
+    assert state(owner, document)[0]["status"] == "ready"
+
+
+def test_only_documents_that_stopped_are_requeued(owner, folder, ai, jobs, db, make_document):
+    company = folder.company
+    waiting = make_document(
+        folder, status="queued", waiting_until=datetime.now(UTC) + timedelta(hours=9)
+    )
+    lost = make_document(folder, status="queued")
+    done, failed = make_document(folder), make_document(folder, status="failed")
+    for document in (waiting, lost, done, failed):
+        set_progress(db, company, document.id, "2 hours")
+    make_document(folder, status="queued")  # just uploaded
+    assert pipeline.requeue_stuck() == 1
+    assert jobs == [(company.id, lost.id, 0)]
+
+
+def set_progress(db, company, document, ago):
+    with db.transaction():
+        db.execute("SELECT set_config('app.company_id', %s, true)", [str(company.id)])
+        db.execute(
+            "UPDATE document SET progress_at = now() - %s::interval WHERE id = %s", [ago, document]
+        )

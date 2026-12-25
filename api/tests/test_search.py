@@ -116,12 +116,20 @@ def test_folder_limit_applies_in_every_mode(company, folder, add, ai, make_folde
     assert titles(find(staff, "batch 114 price", ai.gateway(), mode)) == ["open.pdf"]
 
 
-def test_named_type_excludes_only_confidently_different_types(owner, folder, add, ai):
-    add(folder, "invoice.pdf", "solvent price", doc_type="invoice")
+def test_named_type_comes_first_without_hiding_other_types(owner, folder, add, ai):
     add(folder, "order.pdf", "solvent price", doc_type="purchase_order")
-    add(folder, "unsure.pdf", "solvent price", doc_type="purchase_order", certain=False)
-    found = titles(find(owner, "invoice for solvent price", ai.gateway()))
-    assert set(found) == {"invoice.pdf", "unsure.pdf"}
+    add(folder, "unsure.pdf", "solvent price", doc_type="invoice", certain=False)
+    add(folder, "invoice.pdf", "solvent price", doc_type="invoice")
+    found = titles(find(owner, "invoice for solvent price", ai.gateway(), "hybrid"))
+    assert found[0] == "invoice.pdf"
+    assert set(found) == {"invoice.pdf", "unsure.pdf", "order.pdf"}
+
+
+def test_an_everyday_word_does_not_hide_the_right_document(owner, folder, add, ai):
+    add(folder, "SDS.pdf", "First aid for solvent in the eyes", doc_type="safety_data_sheet")
+    add(folder, "Drums.docx", "How to move drums", doc_type="procedure")
+    found = titles(find(owner, "first aid procedure for solvent in the eyes", ai.gateway()))
+    assert found[0] == "SDS.pdf"
 
 
 def test_wrongly_sorted_document_found_by_exact_code(owner, folder, add, ai):
@@ -221,7 +229,7 @@ def browser(company, folder, make_user, sign_in):
 
 def test_search_returns_files_once_each(browser, folder, add):
     add(folder, "SDS.pdf", "flash point heading", "flash point 27 °C", doc_type="safety_data_sheet")
-    reply = browser.get("/api/search", params={"q": "flash point"}).json()
+    reply = browser.post("/api/search", json={"q": "flash point"}).json()
     (file,) = reply["files"]
     assert (file["title"], file["doc_type"]) == ("SDS.pdf", "safety_data_sheet")
     assert file["page"] in (1, 2) and "flash point" in file["excerpt"]
@@ -232,26 +240,26 @@ def test_excerpt_shows_the_matching_lines_without_table_marks(browser, folder, a
     table = "| Purity | min 99 % | 99.2 % |\n| --- | --- |"
     text = f"[COA.pdf]\n\n# Letterhead\nPlot 00\nGSTIN 00\n{table}"
     add(folder, "COA.pdf", text)
-    (file,) = browser.get("/api/search", params={"q": "purity"}).json()["files"]
+    (file,) = browser.post("/api/search", json={"q": "purity"}).json()["files"]
     assert "Purity min 99 % 99.2 %" in file["excerpt"]
     assert "|" not in file["excerpt"] and "[COA.pdf]" not in file["excerpt"]
 
 
 @pytest.mark.parametrize("q", ["", "   ", "x" * 1001])
 def test_question_that_is_empty_or_over_1000_characters_rejected(browser, q):
-    assert browser.get("/api/search", params={"q": q}).status_code == 422
+    assert browser.post("/api/search", json={"q": q}).status_code == 422
 
 
 def test_signed_out_search_is_refused(client):
-    assert client.get("/api/search", params={"q": "purity"}).status_code == 401
+    assert client.post("/api/search", json={"q": "purity"}).status_code == 401
 
 
 def test_searches_are_limited(browser, monkeypatch):
     from app.search import routes
 
     monkeypatch.setattr(routes, "SEARCHES_PER_MINUTE", 1)
-    assert browser.get("/api/search", params={"q": "purity"}).status_code == 200
-    assert browser.get("/api/search", params={"q": "purity"}).status_code == 429
+    assert browser.post("/api/search", json={"q": "purity"}).status_code == 200
+    assert browser.post("/api/search", json={"q": "purity"}).status_code == 429
 
 
 # --- Changing the embedding model --------------------------------------------------------------
@@ -277,3 +285,8 @@ def test_service_login_cannot_list_companies(app_conn, make_company):
     make_company()
     with pytest.raises(psycopg.errors.InsufficientPrivilege):
         app_conn.execute("SELECT * FROM all_companies()")
+
+
+def test_a_search_never_puts_the_question_in_an_address(browser):
+    # Web servers and proxies write addresses to their logs.
+    assert browser.get("/api/search", params={"q": "salary"}).status_code == 405

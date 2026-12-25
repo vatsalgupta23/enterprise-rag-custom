@@ -20,4 +20,12 @@ celery.conf.update(
     broker_connection_retry_on_startup=True,
     task_serializer="json",
     accept_content=["json"],
+    # Run by the worker itself (--beat). A turn missed while it is busy is dropped.
+    beat_schedule={
+        "requeue-stuck": {
+            "task": "ingest.requeue_stuck",
+            "schedule": 300,
+            "options": {"expires": 240},
+        }
+    },
 )

@@ -10,8 +10,10 @@ from app.search.service import Hit
 
 NOT_FOUND_TEXT = "I couldn't find this in your documents"
 
-# [1], [1, 2], [1; 2] and [1-3], with any spaces before
-_CITED = re.compile(r"[ \t]*\[\s*(-?\d+(?:\s*[,;\u2013-]\s*\d+)*)\s*\]")
+# [1], [1, 2], [1; 2] and [1-3], with any spaces before. Other bracketed numbers, such as the
+# CAS number [67-63-0] or the year [2024], are part of the answer and not sources.
+_ONE = r"\d{1,2}(?:\s*[\u2013-]\s*\d{1,2})?"
+_CITED = re.compile(rf"[ \t]*\[\s*(-\d{{1,2}}|{_ONE}(?:\s*[,;]\s*{_ONE})*)\s*\]")
 
 
 @dataclass(frozen=True)
@@ -67,7 +69,9 @@ def _numbers(written: str, count: int) -> tuple[list[int], bool]:
     all_valid = True
     for part in re.split(r"[,;]", written):
         ends = [int(end) for end in re.split(r"[\u2013-]", part)]
-        first, last = min(ends), max(ends)
-        all_valid = all_valid and first >= 1 and last <= count
-        numbers += [n for n in range(max(1, first), min(count, last) + 1) if n not in numbers]
+        first, last = ends[0], ends[-1]
+        if 1 <= first <= last <= count:
+            numbers += [n for n in range(first, last + 1) if n not in numbers]
+        else:
+            all_valid = False
     return numbers, all_valid

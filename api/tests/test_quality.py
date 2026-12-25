@@ -4,6 +4,8 @@ import json
 
 import pytest
 
+MODES = ["keyword", "meaning", "hybrid", "hybrid_rerank"]
+
 
 @pytest.fixture
 def results(monkeypatch, tmp_path):
@@ -18,7 +20,7 @@ def results(monkeypatch, tmp_path):
             "retrieval_only": False,
             "finished": True,
             "models": {"language": "m"},
-            "summary": {"hybrid": {"tune": {"recall": 0.1}, "held_out": {"recall": 0.9}}},
+            "summary": {m: {"tune": {"recall": 0.1}, "held_out": {"recall": 0.9}} for m in MODES},
             "questions": [],
             **changes,
         }
@@ -53,10 +55,13 @@ def test_latest_finished_live_run_with_held_out_numbers_only(owner, sign_in, res
     results("live-20261202-100000", finished=False)
     results("live-20261203-100000", retrieval_only=True)
     results("fake-20261204-100000", ai="fake")
+    results("replay-20261205-100000")
+    one = {"hybrid": {"tune": {}, "held_out": {}}}
+    results("live-20261206-100000", summary=one)  # not a comparison of all four
     run = sign_in(owner).get("/api/quality/latest").json()["run"]
     assert run["models"] == {"language": "wanted"}
     assert run["measured_on"] == "2026-12-01"
-    assert run["modes"] == [{"mode": "hybrid", "recall": 0.9}]
+    assert run["modes"] == [{"mode": mode, "recall": 0.9} for mode in MODES]
 
 
 def test_failures_are_listed_with_the_reason(owner, sign_in, results):

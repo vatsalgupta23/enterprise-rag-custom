@@ -1,4 +1,5 @@
 import io
+import time
 import zipfile
 
 import docx
@@ -208,3 +209,67 @@ def test_storage_key_cannot_escape_root(tmp_path, key):
     for action in (lambda: storage.put(key, b"x"), lambda: storage.delete_folder(key)):
         with pytest.raises(ValueError, match="key"):
             action()
+
+
+def scan_with_footer():
+    photo = Image.effect_noise((600, 800), 80).convert("RGB")
+    out = io.BytesIO()
+    page = canvas.Canvas(out, pagesize=(600, 800))
+    page.drawInlineImage(photo, 0, 60, 600, 740)
+    page.drawString(20, 45, "Digitally signed by A Person, Example Tax Office, 01 Apr 2026")
+    page.drawString(20, 30, "Signature valid. Reason: issued to the holder named above.")
+    page.showPage()
+    page.save()
+    return out.getvalue()
+
+
+def test_signed_scan_is_read_by_ai_and_not_by_its_footer():
+    (page,) = open_pages(scan_with_footer(), "pdf")
+    assert page.text is None and page.image_png
+
+
+def test_page_with_a_small_picture_and_text_is_not_sent_to_ai():
+    out = io.BytesIO()
+    page = canvas.Canvas(out, pagesize=(600, 800))
+    page.drawInlineImage(Image.new("RGB", (50, 50), "red"), 20, 700, 100, 60)
+    page.drawString(
+        60, 600, "A letter with a small logo and enough words to be read directly here."
+    )
+    page.showPage()
+    page.save()
+    (found,) = open_pages(out.getvalue(), "pdf")
+    assert "enough words" in found.text
+
+
+def sheet_with(cells):
+    book = openpyxl.Workbook()
+    for place, value in cells.items():
+        book.active[place] = value
+    out = io.BytesIO()
+    book.save(out)
+    return out.getvalue()
+
+
+def test_stray_cell_far_away_does_not_slow_a_sheet_down():
+    data = sheet_with({"A1": "Batch", "B1": 114, "XFD1048576": " "})
+    start = time.perf_counter()
+    (page,) = open_pages(data, "xlsx")
+    assert time.perf_counter() - start < 3
+    assert "| Batch | 114 |" in page.text
+
+
+def test_sheet_made_of_empty_cells_is_refused_quickly():
+    cells = "".join(f'<row r="{n}"><c r="XFD{n}"><v>1</v></c></row>' for n in range(1, 2000))
+    data = io.BytesIO()
+    with (
+        zipfile.ZipFile(io.BytesIO(sheet_with({"A1": 1}))) as old,
+        zipfile.ZipFile(data, "w", zipfile.ZIP_DEFLATED) as new,
+    ):
+        for name in old.namelist():
+            body = old.read(name)
+            if name == "xl/worksheets/sheet1.xml":
+                start, _, rest = body.decode().partition("<sheetData>")
+                body = f"{start}<sheetData>{cells}</sheetData>{rest.partition('</sheetData>')[2]}"
+            new.writestr(name, body)
+    with pytest.raises(UnreadableFile, match="too large"):
+        list(open_pages(data.getvalue(), "xlsx"))

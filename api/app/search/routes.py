@@ -1,7 +1,8 @@
 import re
 from typing import Annotated, Any
 
-from fastapi import APIRouter, HTTPException, Query
+from fastapi import APIRouter, HTTPException
+from pydantic import BaseModel, StringConstraints
 
 from app.access import CurrentAccess
 from app.auth.rate_limit import limit
@@ -15,11 +16,17 @@ SEARCHES_PER_MINUTE = 60
 EXCERPT, EXCERPT_LINES = 300, 2
 
 
-@router.get("/search")
-def find_files(
-    access: CurrentAccess, q: Annotated[str, Query(max_length=MAX_QUESTION)]
-) -> dict[str, Any]:
-    """The files that best match, without writing an answer. Works when the AI is unavailable."""
+class Search(BaseModel):
+    q: Annotated[str, StringConstraints(max_length=MAX_QUESTION)]
+
+
+@router.post("/search")
+def find_files(access: CurrentAccess, body: Search) -> dict[str, Any]:
+    """The files that best match, without writing an answer. Works when the AI is unavailable.
+
+    A POST, because addresses end up in logs and questions must not.
+    """
+    q = body.q
     if not q.strip():
         raise HTTPException(422, "Type something to search for.")
     limit(f"search:{access.user_id}", SEARCHES_PER_MINUTE, 60)

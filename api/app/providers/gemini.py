@@ -165,8 +165,12 @@ class GeminiEmbedder:
         self._client = _client(settings, http)
         self._pacer = Pacer(settings.gemini_embedding_rpm, settings.pacing_max_wait_seconds)
 
+    def prepared(self, text: str, kind: EmbedKind) -> str:
+        """The text as it is sent. Saved results are found again by this."""
+        return PREFIX[kind] + text
+
     def embed(self, texts: Sequence[str], kind: EmbedKind) -> list[list[float]]:
-        prepared = [PREFIX[kind] + text for text in texts]
+        prepared = [self.prepared(text, kind) for text in texts]
         if any(estimate_tokens(text) > MAX_EMBED_TOKENS for text in prepared):
             raise ValueError("Text is too long to embed whole")
         vectors: list[list[float]] = []

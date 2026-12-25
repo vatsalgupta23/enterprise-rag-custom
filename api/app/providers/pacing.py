@@ -10,6 +10,14 @@ from app.providers.base import ProviderRateLimited
 MINUTE = 60.0
 
 
+class _Waited:
+    seconds = 0.0
+
+
+# All time spent waiting in this process, so that measurements can leave it out.
+waited = _Waited()
+
+
 class Pacer:
     """At most `per_minute` requests in any 60 seconds, from this process."""
 
@@ -36,4 +44,5 @@ class Pacer:
                 raise ProviderRateLimited(retry_after=start - now)
             self._starts.append(start)
         if start > now:
+            waited.seconds += start - now
             self._sleep(start - now)
