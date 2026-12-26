@@ -39,7 +39,7 @@ class Settings(BaseSettings):
     gemini_api_key: SecretStr | None = None
     voyage_api_key: SecretStr | None = None
     rerank_candidates: int = 15
-    language_model: str = "gemini-3.8-flash"
+    language_model: str = "gemini-3.5-flash-lite"
     embedding_model: str = "gemini-embedding-2"
     embedding_dimensions: int = 768
     rerank_model: str = "rerank-3"

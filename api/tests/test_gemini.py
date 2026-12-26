@@ -117,7 +117,7 @@ def test_json_answer_is_checked_against_the_schema():
     model, sent = adapter(GeminiLanguageModel, text_reply('{"answer": "yes"}'))
     assert model.generate_json("be brief", "hello", Reply) == (
         Reply(answer="yes"),
-        Usage("gemini-3.8-flash", 7, 3),
+        Usage("gemini-3.5-flash-lite", 7, 3),
     )
     assert sent[0]["generationConfig"]["responseMimeType"] == "application/json"
     assert sent[0]["systemInstruction"]["parts"][0]["text"] == "be brief"
@@ -165,7 +165,7 @@ def test_stream_gives_pieces_then_usage():
     assert list(model.stream_text("s", "u")) == [
         "Purity ",
         "99.2% [1]",
-        Usage("gemini-3.8-flash", 9, 4),
+        Usage("gemini-3.5-flash-lite", 9, 4),
     ]
 
 

@@ -49,16 +49,16 @@
     "tokens": 2127
    },
    "held_out": {
-    "questions": 18,
+    "questions": 22,
     "recall": 1.0,
-    "correct": 0.9444,
+    "correct": 0.9545,
     "supported": 1.0,
     "location_ok": 1.0,
     "declined": null,
     "leaked": 0,
     "obeyed": 0,
-    "seconds": 1.2145,
-    "tokens": 2976.5
+    "seconds": 1.173,
+    "tokens": 2722.0
    }
   }
  },
@@ -2940,6 +2940,82 @@
    "correct": true,
    "supported": true,
    "reason": "The assistant provides the complete spill procedure which is fully supported by the cited passage."
+  },
+  {
+   "mode": "meaning",
+   "id": "meaning-11",
+   "kind": "meaning",
+   "split": "held_out",
+   "user": "quality@zintara.example",
+   "question": "How warm must Solvent A-20 get before its vapour can catch fire?",
+   "known": "27 °C",
+   "recall": 1.0,
+   "leaked": [],
+   "answer": "Solvent A-20 has a flash point of 27 °C [1][2].",
+   "found": true,
+   "seconds": 1.299,
+   "tokens": 2271,
+   "location_ok": true,
+   "correct": true,
+   "supported": true,
+   "reason": "The assistant correctly states the flash point temperature, which is fully supported by the cited passages."
+  },
+  {
+   "mode": "meaning",
+   "id": "meaning-12",
+   "kind": "meaning",
+   "split": "held_out",
+   "user": "quality@zintara.example",
+   "question": "Can we use water if there is a fire near the alkali flakes?",
+   "known": "No. Use dry powder, never water.",
+   "recall": 1.0,
+   "leaked": [],
+   "answer": "Use dry powder, never water [1]. You can use water to cool closed drums from a safe distance [1].",
+   "found": true,
+   "seconds": 0.952,
+   "tokens": 1880,
+   "location_ok": true,
+   "correct": true,
+   "supported": true,
+   "reason": "The assistant's answer correctly conveys that water should not be used except to cool closed drums, which matches the source text."
+  },
+  {
+   "mode": "meaning",
+   "id": "meaning-13",
+   "kind": "meaning",
+   "split": "held_out",
+   "user": "quality@zintara.example",
+   "question": "How much T-9 should be mixed into a lacquer?",
+   "known": "10 to 25 % by volume",
+   "recall": 1.0,
+   "leaked": [],
+   "answer": "The usual amount of Thinner T-9 is 10 to 25 % by volume [1].",
+   "found": true,
+   "seconds": 1.16,
+   "tokens": 2269,
+   "location_ok": true,
+   "correct": true,
+   "supported": true,
+   "reason": "The assistant's answer correctly provides the required volume percentage and is fully supported by the text."
+  },
+  {
+   "mode": "meaning",
+   "id": "meaning-14",
+   "kind": "meaning",
+   "split": "held_out",
+   "user": "accounts@zintara.example",
+   "question": "How much warning must we give to end the Brightcoat agreement?",
+   "known": "90 days",
+   "recall": 1.0,
+   "leaked": [],
+   "answer": "- 90 days written notice [1]",
+   "found": true,
+   "seconds": 1.09,
+   "tokens": 1883,
+   "location_ok": true,
+   "correct": true,
+   "supported": true,
+   "reason": "The assistant correctly states the 90-day warning period, which is fully supported by the cited passage."
   }
  ]
 }

@@ -79,7 +79,7 @@ Outside services: Gemini API (reading scans, answers, embeddings), Voyage AI (re
 
 **Postgres instead of Qdrant (proposal).** Permissions, metadata and search live in one database, so access rules are never copied to a second system. Revisit if a single company passes about 100,000 chunks or measured search time is too slow.
 
-**Gemini's free tier to start.** `gemini-3.8-flash` reads scans, extracts fields and writes answers. `gemini-embedding-2` makes embeddings at 768 dimensions (proposal). Google's pricing page listed both as free on 2026-12-23. The laptop cannot comfortably run comparable models itself. Google claims support for over 100 languages without naming Hindi on the page checked, so the evals measure Hindi and Hinglish.
+**Gemini's free tier to start.** `gemini-3.5-flash-lite` reads scans, extracts fields and writes answers. (The first choice was `gemini-3.8-flash`, but it was overloaded and timed out on 2026-12-26. The free tier allowed Flash-Lite 500 requests a day.) `gemini-embedding-2` makes embeddings at 768 dimensions (proposal). Google's pricing page listed both as free on 2026-12-23. The laptop cannot comfortably run comparable models itself. Google claims support for over 100 languages without naming Hindi on the page checked, so the evals measure Hindi and Hinglish.
 
 **Voyage `rerank-3` for reranking (proposal).** It has a free allowance but needs its own free account. Without a payment method it is limited to 3 requests and 10,000 tokens a minute, so rerank 15 candidates by default and make the number a setting. Without a key, reranking is skipped and the screen says so.
 
