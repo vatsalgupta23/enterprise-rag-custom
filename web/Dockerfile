@@ -1,4 +1,4 @@
-FROM node:22-slim@sha256:c88745c2d38bc82ba20d2bdfdb18423b1d2b8968dbcfc6dbae140044ed14b31e AS build
+FROM node:26-slim@sha256:a74d637856659a6f5bb7e8e815a0c9c0be1901711ae0d0279c1e8a53e8d0c27e AS build
 ENV NEXT_TELEMETRY_DISABLED=1
 WORKDIR /srv/web
 COPY package.json package-lock.json ./
@@ -8,7 +8,7 @@ ARG API_URL=http://api:8000
 ENV API_URL=$API_URL
 RUN npm run build
 
-FROM node:22-slim@sha256:c88745c2d38bc82ba20d2bdfdb18423b1d2b8968dbcfc6dbae140044ed14b31e
+FROM node:26-slim@sha256:a74d637856659a6f5bb7e8e815a0c9c0be1901711ae0d0279c1e8a53e8d0c27e
 ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 HOSTNAME=0.0.0.0 PORT=3000
 WORKDIR /srv/web
 COPY --from=build /srv/web/.next/standalone ./
