@@ -1,0 +1,1 @@
+{"value": {"correct": true, "supported": true, "reason": "The assistant provides the correct overall viscosity for batch 144 as well as individual drum values, all supported by the text."}, "usage": {"model": "gemini-3.5-flash-lite", "input_tokens": 2842, "output_tokens": 49}, "seconds": 0.6328}

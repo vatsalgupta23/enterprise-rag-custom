@@ -1,0 +1,1 @@
+{"value": {"correct": true, "supported": true, "reason": "सहायक का उत्तर पूरी तरह से सही है और दिए गए संदर्भ से समर्थित है।"}, "usage": {"model": "gemini-3.5-flash-lite", "input_tokens": 577, "output_tokens": 41}, "seconds": 0.6708}

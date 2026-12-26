@@ -1,0 +1,1 @@
+{"value": {"correct": true, "supported": false, "reason": "The answer cites passage 3, but the information about damage reporting is in passage 8."}, "usage": {"model": "gemini-3.5-flash-lite", "input_tokens": 747, "output_tokens": 42}, "seconds": 3.1803}

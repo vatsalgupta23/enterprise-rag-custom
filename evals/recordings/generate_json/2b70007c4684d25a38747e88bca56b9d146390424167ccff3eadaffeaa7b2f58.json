@@ -1,0 +1,1 @@
+{"value": {"correct": true, "supported": true, "reason": "The assistant correctly identifies the purchase order as NEM-163, which is supported by the cited text."}, "usage": {"model": "gemini-3.5-flash-lite", "input_tokens": 618, "output_tokens": 45}, "seconds": 0.608}

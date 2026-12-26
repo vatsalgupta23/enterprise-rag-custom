@@ -1,0 +1,1 @@
+{"value": {"correct": true, "supported": true, "reason": "The assistant correctly states the inspection frequency as requested by the question."}, "usage": {"model": "gemini-3.5-flash-lite", "input_tokens": 507, "output_tokens": 36}, "seconds": 0.5909}

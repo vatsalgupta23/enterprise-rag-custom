@@ -1,0 +1,1 @@
+{"value": {"correct": true, "supported": true, "reason": "The assistant's answer correctly identifies Bay 5 as the storage location for batch 150, which is fully supported by the cited passage."}, "usage": {"model": "gemini-3.5-flash-lite", "input_tokens": 421, "output_tokens": 53}, "seconds": 1.1858}

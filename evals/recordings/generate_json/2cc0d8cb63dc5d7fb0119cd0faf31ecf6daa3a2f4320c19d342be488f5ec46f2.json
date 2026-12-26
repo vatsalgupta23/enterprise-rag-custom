@@ -1,0 +1,1 @@
+{"value": {"correct": true, "supported": true, "reason": "The assistant correctly answers that water should never be used, citing the safety data sheet."}, "usage": {"model": "gemini-3.5-flash-lite", "input_tokens": 980, "output_tokens": 32}, "seconds": 3.0482}

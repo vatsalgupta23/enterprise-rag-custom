@@ -1,0 +1,1 @@
+{"value": {"correct": true, "supported": true, "reason": "The assistant correctly states that batch 151 is on Rack D, which is supported by the cited text."}, "usage": {"model": "gemini-3.5-flash-lite", "input_tokens": 413, "output_tokens": 46}, "seconds": 6.2433}

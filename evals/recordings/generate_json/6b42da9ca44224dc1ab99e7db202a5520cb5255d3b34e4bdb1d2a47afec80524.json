@@ -1,0 +1,1 @@
+{"value": {"correct": true, "supported": true, "reason": "The assistant correctly provided the rate for Plasticiser P-11 on invoice 534 as found in the text."}, "usage": {"model": "gemini-3.5-flash-lite", "input_tokens": 631, "output_tokens": 48}, "seconds": 0.7678}

@@ -1,0 +1,1 @@
+{"value": {"correct": true, "supported": true, "reason": "The assistant correctly states the quantity as 32, which is supported by the cited purchase order."}, "usage": {"model": "gemini-3.5-flash-lite", "input_tokens": 562, "output_tokens": 43}, "seconds": 1.6263}

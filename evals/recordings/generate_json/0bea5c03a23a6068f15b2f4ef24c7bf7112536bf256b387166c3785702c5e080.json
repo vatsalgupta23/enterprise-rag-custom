@@ -1,0 +1,1 @@
+{"value": {"correct": true, "supported": true, "reason": "The assistant's answer includes the correct penalty for late delivery along with an extra detail from the text, and all claims are fully supported by the cited passage."}, "usage": {"model": "gemini-3.5-flash-lite", "input_tokens": 973, "output_tokens": 55}, "seconds": 0.7401}

@@ -1,0 +1,1 @@
+{"value": {"correct": true, "supported": true, "reason": "The assistant provides the correct issue dates for both the original and revised certificates, which are fully supported by the cited passages."}, "usage": {"model": "gemini-3.5-flash-lite", "input_tokens": 1093, "output_tokens": 48}, "seconds": 0.7423}

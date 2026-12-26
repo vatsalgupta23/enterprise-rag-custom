@@ -1,0 +1,1 @@
+{"value": {"correct": true, "supported": true, "reason": "The assistant's answer correctly provides the required proportion of plasticiser based on the cited passage."}, "usage": {"model": "gemini-3.5-flash-lite", "input_tokens": 531, "output_tokens": 42}, "seconds": 3.6929}

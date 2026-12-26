@@ -1,0 +1,1 @@
+{"value": {"correct": true, "supported": true, "reason": "The answer accurately states that prices can be reviewed twice a year as supported by the text."}, "usage": {"model": "gemini-3.5-flash-lite", "input_tokens": 911, "output_tokens": 41}, "seconds": 6.0099}

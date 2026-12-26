@@ -1,0 +1,1 @@
+{"value": {"correct": true, "supported": true, "reason": "The assistant correctly provided the rate for Solvent A-20 as found in the cited passage."}, "usage": {"model": "gemini-3.5-flash-lite", "input_tokens": 653, "output_tokens": 42}, "seconds": 0.627}

@@ -1,0 +1,1 @@
+{"value": {"correct": false, "supported": true, "reason": "The assistant's answer omits the purity percentage required by the question."}, "usage": {"model": "gemini-3.5-flash-lite", "input_tokens": 1475, "output_tokens": 38}, "seconds": 2.6624}
