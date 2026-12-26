@@ -1,0 +1,1 @@
+{"value": {"correct": true, "supported": false, "reason": "The assistant's answer is correct, but contains a hallucinated minimum viscosity value not supported by the text."}, "usage": {"model": "gemini-3.5-flash-lite", "input_tokens": 1950, "output_tokens": 45}, "seconds": 4.8937}

@@ -1,0 +1,1 @@
+{"value": {"correct": true, "supported": true, "reason": "The assistant correctly states the purity of batch 114 based on the cited passage."}, "usage": {"model": "gemini-3.5-flash-lite", "input_tokens": 602, "output_tokens": 41}, "seconds": 4.8278}

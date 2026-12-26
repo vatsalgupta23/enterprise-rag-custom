@@ -1,0 +1,1 @@
+{"value": {"correct": true, "supported": true, "reason": "The assistant accurately provides the purity of batch 114 matching the known answer and cited text."}, "usage": {"model": "gemini-3.5-flash-lite", "input_tokens": 601, "output_tokens": 43}, "seconds": 6.2159}

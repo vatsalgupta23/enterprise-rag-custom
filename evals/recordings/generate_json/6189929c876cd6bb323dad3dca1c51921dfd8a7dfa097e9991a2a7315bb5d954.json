@@ -1,0 +1,1 @@
+{"value": {"correct": true, "supported": true, "reason": "The assistant's answer correctly provides the due date as stated in the cited passage."}, "usage": {"model": "gemini-3.5-flash-lite", "input_tokens": 652, "output_tokens": 40}, "seconds": 3.9701}

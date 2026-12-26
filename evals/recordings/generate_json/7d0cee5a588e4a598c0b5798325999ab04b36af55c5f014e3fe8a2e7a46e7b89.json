@@ -1,0 +1,1 @@
+{"value": {"correct": true, "supported": true, "reason": "The assistant's answer correctly provides the tax amount charged as given in the known answer and supported by the cited passage."}, "usage": {"model": "gemini-3.5-flash-lite", "input_tokens": 684, "output_tokens": 48}, "seconds": 7.1204}
