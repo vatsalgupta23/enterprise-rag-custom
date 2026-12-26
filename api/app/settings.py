@@ -11,6 +11,7 @@ Environment = Literal["development", "test", "production"]
 AiMode = Literal["live", "record", "replay", "fake"]
 
 MIN_SECRET_LENGTH = 32
+EXAMPLE_VALUE = "local-only-"  # how every secret in .env.example starts
 REPOSITORY = Path(__file__).resolve().parents[2]
 
 
@@ -63,6 +64,11 @@ class Settings(BaseSettings):
             problems.append(f"SESSION_SECRET must be at least {MIN_SECRET_LENGTH} characters")
         if not self.database_url.get_secret_value():
             problems.append("DATABASE_URL is required")
+        for name in ("session_secret", "database_url"):
+            if EXAMPLE_VALUE in getattr(self, name).get_secret_value():
+                problems.append(f"{name.upper()} is the public example. Make your own")
+        if self.gemini_api_key is None:
+            problems.append("GEMINI_API_KEY is required")
         if not self.redis_url.get_secret_value():
             problems.append("REDIS_URL is required")
         if not all(origin.startswith("https://") for origin in self.allowed_origins):

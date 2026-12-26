@@ -1,5 +1,6 @@
 import pytest
 
+from app.auth import rate_limit
 from app.auth.passwords import hash_password
 from tests.conftest import PASSWORD
 
@@ -173,3 +174,10 @@ def test_api_replies_are_not_cached_or_sniffed(client):
 def test_password_length_is_limited(length):
     with pytest.raises(ValueError, match="12 to 128"):
         hash_password("a" * length)
+
+
+def test_giving_back_after_the_window_ends_leaves_no_counter_behind(client, monkeypatch):
+    # The counter can run out between looking for it and changing it.
+    monkeypatch.setattr(type(rate_limit._redis()), "exists", lambda *_: 1)
+    rate_limit.give_back("ended-window")
+    assert rate_limit._redis().get(rate_limit._name("ended-window")) is None

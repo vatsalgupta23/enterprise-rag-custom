@@ -1,6 +1,8 @@
 """Uploading, listing, opening and deleting documents, within the folders a person may see."""
 
+import contextlib
 import hashlib
+import logging
 import re
 from typing import Any
 from uuid import UUID, uuid4
@@ -15,6 +17,8 @@ from app.folders.service import NotFound
 from app.ingest.queue import enqueue
 from app.ingest.sniff import sniff
 from app.storage import get_storage
+
+log = logging.getLogger("app")
 
 MAX_FILE_BYTES = 25_000_000
 MAX_TITLE = 200
@@ -36,6 +40,10 @@ class NotAllowed(Exception):
 
 
 class NotFailed(Exception):
+    pass
+
+
+class NotDeleted(Exception):
     pass
 
 
@@ -82,7 +90,8 @@ def upload(
     except UniqueViolation:
         raise Duplicate(_title_of(access, folder_id, sha256)) from None
     except BaseException:
-        get_storage().delete_folder(folder_key)
+        with contextlib.suppress(OSError):  # the first error is the one worth reporting
+            get_storage().delete_folder(folder_key)
         raise
     enqueue(access.company_id, document_id)
     return document_id
@@ -221,4 +230,9 @@ def delete(access: Access, document_id: UUID) -> None:
         conn.execute("DELETE FROM document WHERE id = %s", [document_id])
         record(conn, access, "document_deleted", "document", document_id)
         # Still holding the row's lock, so a running job cannot add a file after this.
-        get_storage().delete_folder(row["storage_key"].rsplit("/", 1)[0])
+        try:
+            get_storage().delete_folder(row["storage_key"].rsplit("/", 1)[0])
+        except OSError as error:
+            # Leaving the transaction this way keeps the document, so deleting can be tried again.
+            log.error("could not delete files of %s: %s", document_id, type(error).__name__)
+            raise NotDeleted from None

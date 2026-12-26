@@ -151,16 +151,47 @@ test.describe("signed in", () => {
     await expect(page.getByRole("link", { name: "Quality" })).toHaveCount(0);
   });
 
+  test("a past conversation that opens slowly doesn't replace a new question", async ({ page }) => {
+    let release = () => {};
+    const held = new Promise<void>((resolve) => (release = resolve));
+    const id = "00000000-0000-4000-8000-000000000009";
+    await page.route("**/api/conversations?*", (route) =>
+      route.fulfill({ json: [{ id, title: "An old question" }] }),
+    );
+    await page.route(`**/api/conversations/${id}`, async (route) => {
+      await held;
+      const old = { question: "Old one", answer: "Old answer", found: true, citations: [], notices: [] };
+      await route.fulfill({ json: { messages: [old] } });
+    });
+    await page.goto("/ask");
+    await page.getByRole("button", { name: "An old question" }).click();
+    await answerWith(page, { text: "New answer" });
+    await ask(page, "New question");
+    await expect(page.getByText("New answer")).toBeVisible();
+    const opened = page.waitForResponse(`**/api/conversations/${id}`);
+    release();
+    await (await opened).finished();
+    await page.waitForTimeout(200);
+    await expect(page.getByText("New answer")).toBeVisible();
+    await expect(page.getByText("Old answer")).toHaveCount(0);
+  });
+
   test("works on a phone", async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 700 });
     await page.goto("/ask");
     await ask(page, "What was the purity of batch 114?");
     await page.getByRole("button", { name: /^Source 1/ }).first().click();
-    const viewer = page.getByRole("region", { name: "Source page" });
+    const viewer = page.getByRole("dialog", { name: "Source page" });
     expect((await viewer.boundingBox())!.width).toBeCloseTo(375);
+    // It covers the screen, so the keyboard must not reach what is behind it.
+    for (let n = 0; n < 12; n++) {
+      await page.keyboard.press("Tab");
+      expect(await viewer.evaluate((v) => v.contains(document.activeElement))).toBe(true);
+    }
     const wide = () => page.evaluate(() => document.documentElement.scrollWidth);
     expect(await wide()).toBe(375);
     await viewer.getByRole("button", { name: "Close" }).click();
+    await expect(page.getByRole("button", { name: /^Source 1/ }).first()).toBeFocused();
     await expect(box(page)).toBeVisible();
     expect(await wide()).toBe(375);
   });

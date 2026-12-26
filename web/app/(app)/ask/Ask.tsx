@@ -42,6 +42,7 @@ export function Ask() {
   const [problem, setProblem] = useState("");
   const nextId = useRef(1);
   const running = useRef<AbortController | null>(null);
+  const opening = useRef(0);
   const latest = useRef<HTMLElement>(null);
 
   const busy = turns.some((turn) => turn.step);
@@ -61,6 +62,7 @@ export function Ask() {
     setTurns((all) => all.map((turn) => (turn.id === id ? { ...turn, ...changes } : turn)));
 
   async function run(text: string, filesOnly: boolean, replacing?: number) {
+    opening.current++; // a past conversation still on its way must not replace this
     const id = replacing ?? nextId.current++;
     const fresh: Turn = { id, question: text, filesOnly, step: "searching" };
     setTurns((all) => (replacing ? all.map((t) => (t.id === id ? fresh : t)) : [...all, fresh]));
@@ -107,8 +109,10 @@ export function Ask() {
   }
 
   async function openTalk(id: string) {
+    const mine = ++opening.current;
     try {
       const { messages } = await apiFetch<SavedTalk>(`/conversations/${id}`);
+      if (mine !== opening.current) return;
       setTalkId(id);
       setTurns(
         messages.map((m) => ({
@@ -121,11 +125,12 @@ export function Ask() {
         })),
       );
     } catch (error) {
-      setProblem(messageOf(error));
+      if (mine === opening.current) setProblem(messageOf(error));
     }
   }
 
   function startAgain() {
+    opening.current++;
     running.current?.abort();
     setTurns([]);
     setTalkId(null);

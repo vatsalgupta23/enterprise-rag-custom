@@ -9,6 +9,7 @@ from app.auth.rate_limit import limit
 from app.providers.gateway import gateway_for
 from app.search.query_plan import MAX_QUESTION, plan_query
 from app.search.service import Hit, search
+from app.text import STORABLE
 
 router = APIRouter(tags=["search"])
 
@@ -17,7 +18,7 @@ EXCERPT, EXCERPT_LINES = 300, 2
 
 
 class Search(BaseModel):
-    q: Annotated[str, StringConstraints(max_length=MAX_QUESTION)]
+    q: Annotated[str, StringConstraints(max_length=MAX_QUESTION, pattern=STORABLE)]
 
 
 @router.post("/search")

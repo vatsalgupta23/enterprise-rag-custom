@@ -1,4 +1,5 @@
 import asyncio
+import json
 
 import pytest
 
@@ -294,3 +295,31 @@ def test_uploads_are_limited(staff, folder, monkeypatch):
     monkeypatch.setattr(routes, "UPLOADS_PER_WINDOW", 1)
     assert upload(staff, folder, b"one", "1.txt").status_code == 202
     assert upload(staff, folder, b"two", "2.txt").status_code == 429
+
+
+def test_file_that_cannot_be_deleted_is_reported_and_kept(owner, folder, monkeypatch):
+    document = upload(owner, folder).json()["id"]
+
+    def refuse(*_, **__):
+        raise PermissionError
+
+    with monkeypatch.context() as broken:
+        broken.setattr("os.unlink", refuse)
+        reply = owner.delete(f"/api/documents/{document}")
+    assert reply.status_code == 503
+    assert reply.json()["detail"] == "This document couldn't be deleted. Please try again."
+    assert owner.get(f"/api/documents/{document}").status_code == 200
+    assert owner.delete(f"/api/documents/{document}").status_code == 204
+
+
+@pytest.mark.parametrize("bad", ["a\x00b", "a\ud800b"])
+def test_characters_that_cannot_be_stored_are_refused_everywhere(owner, bad):
+    for path, body in [
+        ("/api/folders", {"name": bad}),
+        ("/api/search", {"q": bad}),
+        ("/api/ask", {"question": bad}),
+        ("/api/auth/login", {"email": bad + "@example.test", "password": "x"}),
+    ]:
+        headers = {"Content-Type": "application/json"}
+        reply = owner.post(path, content=json.dumps(body), headers=headers)
+        assert (path, reply.status_code) == (path, 422)

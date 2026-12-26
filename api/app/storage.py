@@ -4,7 +4,7 @@ import re
 import shutil
 from functools import lru_cache
 from pathlib import Path
-from typing import Protocol
+from typing import Any, Protocol
 
 from app.settings import get_settings
 
@@ -38,8 +38,13 @@ class LocalStorage:
         return self._path(key).read_bytes()
 
     def delete_folder(self, key: str) -> None:
-        """Deletes everything under a key. Fine if it is already gone."""
-        shutil.rmtree(self._path(key), ignore_errors=True)
+        """Deletes everything under a key. Fine if it is already gone, an OSError if it stays."""
+
+        def unless_gone(_: Any, __: str, error: BaseException) -> None:
+            if not isinstance(error, FileNotFoundError):
+                raise error
+
+        shutil.rmtree(self._path(key), onexc=unless_gone)
 
 
 @lru_cache

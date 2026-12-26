@@ -11,6 +11,7 @@ PRODUCTION = {
     "redis_url": "redis://redis:6379/0",
     "ai_mode": "live",
     "web_origin": "https://rag.example.test",
+    "gemini_api_key": "a-key",
 }
 
 
@@ -58,3 +59,20 @@ def test_a_key_left_empty_in_the_env_file_counts_as_no_key(tmp_path, monkeypatch
     settings = Settings(_env_file=tmp_path / ".env")
     assert settings.gemini_api_key is None
     assert settings.voyage_api_key is None
+
+
+@pytest.mark.parametrize(
+    ("name", "value"),
+    [
+        ("session_secret", "local-only-session-secret-change-me-please"),
+        ("database_url", "postgresql://rag_app:local-only-app@db/rag"),
+    ],
+)
+def test_production_refuses_the_example_secrets(name: str, value: str) -> None:
+    with pytest.raises(ValidationError, match=f"{name.upper()} is the public example"):
+        Settings(_env_file=None, **{**PRODUCTION, name: value})
+
+
+def test_production_requires_a_gemini_key() -> None:
+    with pytest.raises(ValidationError, match="GEMINI_API_KEY"):
+        Settings(_env_file=None, **{**PRODUCTION, "gemini_api_key": None})

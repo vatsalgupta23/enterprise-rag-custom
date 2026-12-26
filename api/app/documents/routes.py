@@ -111,3 +111,6 @@ def delete(document_id: UUID, access: CurrentAccess) -> None:
     except service.NotAllowed:
         detail = "Only the owner or the person who uploaded this can delete it."
         raise HTTPException(403, detail) from None
+    except service.NotDeleted:
+        detail = "This document couldn't be deleted. Please try again."
+        raise HTTPException(503, detail) from None

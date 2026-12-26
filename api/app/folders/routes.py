@@ -6,12 +6,15 @@ from pydantic import BaseModel, Field, StringConstraints
 
 from app.access import CurrentAccess, OwnerAccess
 from app.folders import service
+from app.text import STORABLE
 
 router = APIRouter(tags=["folders"])
 
 
 class NewFolder(BaseModel):
-    name: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=80)]
+    name: Annotated[
+        str, StringConstraints(strip_whitespace=True, min_length=1, max_length=80, pattern=STORABLE)
+    ]
 
 
 class AccessList(BaseModel):

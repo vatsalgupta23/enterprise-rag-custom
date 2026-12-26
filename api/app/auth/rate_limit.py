@@ -39,8 +39,10 @@ def limit(key: str, count: int, seconds: int) -> None:
         )
 
 
+# One step, because a counter that ran out in between would come back without an end.
+_GIVE_BACK = "if redis.call('EXISTS', KEYS[1]) == 1 then redis.call('DECR', KEYS[1]) end"
+
+
 def give_back(key: str) -> None:
     """Undo one use, for attempts that turned out to be fine."""
-    name = _name(key)
-    if _redis().exists(name):
-        _redis().decr(name)
+    _redis().eval(_GIVE_BACK, 1, _name(key))
