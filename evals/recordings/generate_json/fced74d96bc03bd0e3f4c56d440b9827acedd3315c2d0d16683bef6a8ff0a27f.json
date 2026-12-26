@@ -1,0 +1,1 @@
+{"value": {"correct": true, "supported": true, "reason": "The assistant's answer completely and accurately provides the fire fighting procedures as stated in the cited text."}, "usage": {"model": "gemini-3.5-flash-lite", "input_tokens": 628, "output_tokens": 43}, "seconds": 0.5835}

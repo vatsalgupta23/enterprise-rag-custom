@@ -1,0 +1,1 @@
+{"value": {"correct": true, "supported": true, "reason": "The assistant's answer correctly states the quantity of 60, which is fully supported by the cited invoice text."}, "usage": {"model": "gemini-3.5-flash-lite", "input_tokens": 573, "output_tokens": 48}, "seconds": 0.8635}

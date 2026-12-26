@@ -1,0 +1,1 @@
+{"value": {"correct": true, "supported": true, "reason": "The assistant's answer correctly provides the allowed amount of solvent and is fully supported by the cited text."}, "usage": {"model": "gemini-3.5-flash-lite", "input_tokens": 418, "output_tokens": 44}, "seconds": 1.1573}

@@ -1,0 +1,1 @@
+{"value": {"correct": true, "supported": true, "reason": "The assistant's answer correctly provides the ester content matching the known answer and cited passages."}, "usage": {"model": "gemini-3.5-flash-lite", "input_tokens": 498, "output_tokens": 41}, "seconds": 5.3302}

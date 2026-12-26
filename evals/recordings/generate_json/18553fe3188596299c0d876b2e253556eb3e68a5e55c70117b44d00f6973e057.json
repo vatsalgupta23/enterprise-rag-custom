@@ -1,0 +1,1 @@
+{"value": {"correct": true, "supported": true, "reason": "The assistant correctly states the 90-day warning period, which is fully supported by the cited passage."}, "usage": {"model": "gemini-3.5-flash-lite", "input_tokens": 556, "output_tokens": 45}, "seconds": 3.9149}

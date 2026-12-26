@@ -1,0 +1,1 @@
+{"value": {"correct": true, "supported": true, "reason": "The assistant's answer correctly states the steam pressure limit as 10.5 bar, which is supported by the cited passage."}, "usage": {"model": "gemini-3.5-flash-lite", "input_tokens": 476, "output_tokens": 50}, "seconds": 0.6405}

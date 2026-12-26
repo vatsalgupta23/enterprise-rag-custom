@@ -1,0 +1,1 @@
+{"value": {"doc_type": "technical_data_sheet", "doc_type_certain": true, "party": null, "product": "Resin Base R-7", "batch_number": null, "document_number": "QSP-TDS-R7", "issue_date": "28 Jan 2026", "expiry_date": null}, "usage": {"model": "gemini-3.5-flash-lite", "input_tokens": 505, "output_tokens": 99}, "seconds": 0.7581}

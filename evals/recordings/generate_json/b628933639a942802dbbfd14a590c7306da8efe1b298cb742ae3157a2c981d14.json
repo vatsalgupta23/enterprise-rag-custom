@@ -1,0 +1,1 @@
+{"value": {"doc_type": "purchase_order", "doc_type_certain": true, "party": "Quorvex Sample Polymers", "product": null, "batch_number": null, "document_number": "NEM-118", "issue_date": "26 Mar 2026", "expiry_date": null}, "usage": {"model": "gemini-3.5-flash-lite", "input_tokens": 478, "output_tokens": 94}, "seconds": 0.7206}

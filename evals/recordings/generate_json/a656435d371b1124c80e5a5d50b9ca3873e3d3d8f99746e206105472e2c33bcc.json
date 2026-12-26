@@ -1,0 +1,1 @@
+{"value": {"doc_type": "safety_data_sheet", "doc_type_certain": true, "party": null, "product": "Alkali Flakes F-1", "batch_number": null, "document_number": "ZDC/SDS/F1/1", "issue_date": "18 Aug 2025", "expiry_date": null}, "usage": {"model": "gemini-3.5-flash-lite", "input_tokens": 864, "output_tokens": 102}, "seconds": 0.9018}

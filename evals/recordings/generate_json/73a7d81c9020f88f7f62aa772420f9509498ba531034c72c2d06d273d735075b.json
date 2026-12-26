@@ -1,0 +1,1 @@
+{"value": {"doc_type": "test_certificate", "doc_type_certain": true, "party": "Tarang Fictional Traders", "product": "Cleaner C-5", "batch_number": "131", "document_number": "ZDC/COA/0131", "issue_date": "11 Jun 2026", "expiry_date": "10 Jun 2027"}, "usage": {"model": "gemini-3.5-flash-lite", "input_tokens": 487, "output_tokens": 115}, "seconds": 0.9539}

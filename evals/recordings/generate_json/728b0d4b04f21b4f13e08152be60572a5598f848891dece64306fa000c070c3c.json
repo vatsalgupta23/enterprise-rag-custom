@@ -1,0 +1,1 @@
+{"value": {"correct": true, "supported": true, "reason": "The assistant's answer includes the correct pre-tax amount and total, both of which are supported by the citations."}, "usage": {"model": "gemini-3.5-flash-lite", "input_tokens": 843, "output_tokens": 48}, "seconds": 4.5218}

@@ -1,0 +1,1 @@
+{"value": {"correct": true, "supported": true, "reason": "The assistant correctly identifies laminate film gloves as the protection, which is supported by the cited text."}, "usage": {"model": "gemini-3.5-flash-lite", "input_tokens": 398, "output_tokens": 42}, "seconds": 2.0175}

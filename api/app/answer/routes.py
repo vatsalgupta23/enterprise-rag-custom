@@ -16,6 +16,7 @@ from app.auth.rate_limit import limit
 from app.folders.service import NotFound
 from app.providers.gateway import gateway_for
 from app.search.query_plan import MAX_QUESTION
+from app.text import STORABLE
 
 log = logging.getLogger("app.answer")
 
@@ -28,7 +29,10 @@ Limit = Annotated[int, Query(ge=1, le=200)]
 
 class Question(BaseModel):
     question: Annotated[
-        str, StringConstraints(strip_whitespace=True, min_length=1, max_length=MAX_QUESTION)
+        str,
+        StringConstraints(
+            strip_whitespace=True, min_length=1, max_length=MAX_QUESTION, pattern=STORABLE
+        ),
     ]
     conversation_id: UUID | None = None
 

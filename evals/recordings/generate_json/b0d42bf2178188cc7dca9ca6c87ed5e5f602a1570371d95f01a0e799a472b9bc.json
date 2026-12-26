@@ -1,0 +1,1 @@
+{"value": {"correct": true, "supported": true, "reason": "The assistant's answer correctly provides the purity of batch 114 as 99.2%, which is supported by the cited passage."}, "usage": {"model": "gemini-3.5-flash-lite", "input_tokens": 540, "output_tokens": 53}, "seconds": 0.6561}

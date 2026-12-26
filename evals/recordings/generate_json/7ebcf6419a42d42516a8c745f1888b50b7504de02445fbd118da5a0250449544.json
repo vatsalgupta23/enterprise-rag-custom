@@ -1,0 +1,1 @@
+{"value": {"correct": true, "supported": true, "reason": "The assistant correctly states the expiration date as 31 Mar 2029, which is supported by the cited passage."}, "usage": {"model": "gemini-3.5-flash-lite", "input_tokens": 506, "output_tokens": 49}, "seconds": 2.8175}

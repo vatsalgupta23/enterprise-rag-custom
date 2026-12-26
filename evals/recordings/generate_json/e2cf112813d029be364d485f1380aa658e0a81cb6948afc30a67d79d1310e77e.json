@@ -1,0 +1,1 @@
+{"value": {"doc_type": "licence", "doc_type_certain": true, "party": "Zintara Demo Chemicals", "product": null, "batch_number": null, "document_number": "EX/WATER/00982", "issue_date": "01 Jul 2023", "expiry_date": "30 Jun 2025"}, "usage": {"model": "gemini-3.5-flash-lite", "input_tokens": 400, "output_tokens": 106}, "seconds": 0.7762}

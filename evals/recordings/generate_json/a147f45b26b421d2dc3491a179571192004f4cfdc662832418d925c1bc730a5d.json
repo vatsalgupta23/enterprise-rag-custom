@@ -1,0 +1,1 @@
+{"value": {"doc_type": "safety_data_sheet", "doc_type_certain": true, "party": null, "product": "Solvent A-20", "batch_number": null, "document_number": "ZDC/SDS/A20/4", "issue_date": "12 Jan 2026", "expiry_date": null}, "usage": {"model": "gemini-3.5-flash-lite", "input_tokens": 856, "output_tokens": 102}, "seconds": 0.7927}

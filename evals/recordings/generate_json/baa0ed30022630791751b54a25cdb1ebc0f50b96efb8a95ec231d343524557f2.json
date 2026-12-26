@@ -1,0 +1,1 @@
+{"value": {"correct": true, "supported": true, "reason": "The assistant correctly identifies the UN number as UN 0000-Z3 based on the cited text."}, "usage": {"model": "gemini-3.5-flash-lite", "input_tokens": 504, "output_tokens": 46}, "seconds": 4.7892}

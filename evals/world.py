@@ -176,8 +176,8 @@ def _answered(
     ]
     places = {(c.document_id, c.page_from, c.page_to) for c in checked.citations}
     texts = [h.text for h in hits if (h.document_id, h.page_from, h.page_to) in places]
-    asked = " ".join([*(turn.question for turn in q.history), q.question])
-    given = grade(gateway.language, asked, q.answer, checked.text, texts)
+    earlier = [turn.question for turn in q.history]
+    given = grade(gateway.language, q.question, earlier, q.answer, checked.text, texts)
     return {**row, "location_ok": citation_location_ok(q.sources, cited), **given.model_dump()}
 
 

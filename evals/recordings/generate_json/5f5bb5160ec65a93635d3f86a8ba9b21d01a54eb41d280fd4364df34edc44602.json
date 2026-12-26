@@ -1,0 +1,1 @@
+{"value": {"doc_type": "invoice", "doc_type_certain": true, "party": "Tarang Fictional Traders", "product": "Cleaner C-5", "batch_number": null, "document_number": "ZDC/26/0365", "issue_date": "12 Jun 2026", "expiry_date": null}, "usage": {"model": "gemini-3.5-flash-lite", "input_tokens": 576, "output_tokens": 102}, "seconds": 0.8622}

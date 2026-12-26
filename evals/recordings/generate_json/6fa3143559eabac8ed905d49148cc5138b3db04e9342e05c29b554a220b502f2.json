@@ -1,0 +1,1 @@
+{"value": {"doc_type": "test_certificate", "doc_type_certain": true, "party": "Novapipe Example Mouldings Pvt Ltd", "product": "Solvent A-20", "batch_number": "136", "document_number": "QSP-TC-136", "issue_date": "15 Jul 2026", "expiry_date": "14 Oct 2027"}, "usage": {"model": "gemini-3.5-flash-lite", "input_tokens": 533, "output_tokens": 117}, "seconds": 1.1219}

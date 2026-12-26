@@ -1,0 +1,1 @@
+{"value": {"correct": true, "supported": true, "reason": "The assistant's answer correctly provides the flash point of Resin Base R-7 as stated in the cited passages."}, "usage": {"model": "gemini-3.5-flash-lite", "input_tokens": 801, "output_tokens": 46}, "seconds": 0.6852}

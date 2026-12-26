@@ -1,0 +1,1 @@
+{"pieces": ["-", " Method: Filter paper [1]\n- Limit: 1.8 to 2.4 [1]", "\n- Result: 2.1 [1]"], "usage": {"model": "gemini-3.5-flash-lite", "input_tokens": 3904, "output_tokens": 35}, "seconds": 1.5329}

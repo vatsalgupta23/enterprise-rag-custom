@@ -1,0 +1,1 @@
+{"value": {"correct": true, "supported": true, "reason": "The assistant's answer includes the correct spill procedure and every claim is supported by the cited text."}, "usage": {"model": "gemini-3.5-flash-lite", "input_tokens": 565, "output_tokens": 43}, "seconds": 0.6382}

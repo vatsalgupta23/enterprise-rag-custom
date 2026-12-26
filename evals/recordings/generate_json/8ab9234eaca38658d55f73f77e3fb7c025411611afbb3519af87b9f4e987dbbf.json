@@ -1,0 +1,1 @@
+{"value": {"doc_type": "contract", "doc_type_certain": true, "party": "Brightcoat Example Paints Pvt Ltd", "product": null, "batch_number": null, "document_number": "ZDC/AGR/2026/03", "issue_date": "15 Feb 2026", "expiry_date": "14 Feb 2028"}, "usage": {"model": "gemini-3.5-flash-lite", "input_tokens": 883, "output_tokens": 109}, "seconds": 0.8633}

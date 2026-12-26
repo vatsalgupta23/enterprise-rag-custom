@@ -1,0 +1,1 @@
+{"value": {"correct": true, "supported": true, "reason": "The assistant correctly states the pH is 12.1 and this is fully supported by the cited text."}, "usage": {"model": "gemini-3.5-flash-lite", "input_tokens": 527, "output_tokens": 45}, "seconds": 0.7221}

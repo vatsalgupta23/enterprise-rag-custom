@@ -1,0 +1,1 @@
+{"value": {"correct": true, "supported": true, "reason": "The assistant's answer correctly states the maximum late delivery charge based on the text."}, "usage": {"model": "gemini-3.5-flash-lite", "input_tokens": 771, "output_tokens": 40}, "seconds": 2.8203}

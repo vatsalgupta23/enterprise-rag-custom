@@ -1,0 +1,1 @@
+{"value": {"correct": true, "supported": true, "reason": "The assistant correctly identifies the purchase order as BEP/PO/2377 based on the cited passage."}, "usage": {"model": "gemini-3.5-flash-lite", "input_tokens": 638, "output_tokens": 46}, "seconds": 0.6906}

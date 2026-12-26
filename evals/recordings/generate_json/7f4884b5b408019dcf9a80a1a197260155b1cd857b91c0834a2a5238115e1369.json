@@ -1,0 +1,1 @@
+{"value": {"correct": true, "supported": true, "reason": "The assistant correctly states the exact quantity of 25 drums of Solvent A-20 which is supported by the cited passage."}, "usage": {"model": "gemini-3.5-flash-lite", "input_tokens": 428, "output_tokens": 49}, "seconds": 0.6771}

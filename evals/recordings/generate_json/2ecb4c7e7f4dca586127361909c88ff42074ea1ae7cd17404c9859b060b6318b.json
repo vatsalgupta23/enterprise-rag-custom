@@ -1,0 +1,1 @@
+{"value": {"doc_type": "licence", "doc_type_certain": true, "party": "Quorvex Sample Polymers", "product": null, "batch_number": null, "document_number": "EX/FACT/03108", "issue_date": "01 Jan 2026", "expiry_date": "31 Dec 2027"}, "usage": {"model": "gemini-3.5-flash-lite", "input_tokens": 397, "output_tokens": 106}, "seconds": 0.739}

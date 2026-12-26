@@ -1,0 +1,1 @@
+{"value": {"doc_type": "test_certificate", "doc_type_certain": true, "party": "Lumo Placeholder Adhesives LLP", "product": "Solvent A-20", "batch_number": "127", "document_number": "ZDC/COA/0127-R1", "issue_date": "19 May 2026", "expiry_date": "05 May 2028"}, "usage": {"model": "gemini-3.5-flash-lite", "input_tokens": 536, "output_tokens": 121}, "seconds": 0.7716}

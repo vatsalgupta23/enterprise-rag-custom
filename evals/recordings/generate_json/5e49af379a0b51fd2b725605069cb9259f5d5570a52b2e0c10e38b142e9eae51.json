@@ -1,0 +1,1 @@
+{"value": {"doc_type": "purchase_order", "doc_type_certain": true, "party": "Quorvex Sample Polymers", "product": "Resin Base R-7", "batch_number": null, "document_number": "NEM-163", "issue_date": "24 Aug 2026", "expiry_date": null}, "usage": {"model": "gemini-3.5-flash-lite", "input_tokens": 435, "output_tokens": 100}, "seconds": 0.7742}

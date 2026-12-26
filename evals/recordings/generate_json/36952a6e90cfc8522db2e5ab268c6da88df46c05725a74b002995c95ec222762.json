@@ -1,0 +1,1 @@
+{"value": {"doc_type": "purchase_order", "doc_type_certain": true, "party": "Quorvex Sample Polymers", "product": "Resin Base R-7", "batch_number": null, "document_number": "OFC/7730", "issue_date": "30 Apr 2026", "expiry_date": null}, "usage": {"model": "gemini-3.5-flash-lite", "input_tokens": 408, "output_tokens": 102}, "seconds": 0.8752}

@@ -1,12 +1,19 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { type KeyboardEvent as Pressed, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { apiFetch, messageOf } from "@/lib/api";
 import { flagClass } from "./Flag";
 import { PageText } from "./PageText";
 
 type Page = { number: number; text: string; read_by_ai: boolean; has_image: boolean };
 type Info = { title: string; page_count: number };
+
+const BESIDE = "(min-width: 64rem)";
+const watchWidth = (changed: () => void) => {
+  const width = window.matchMedia(BESIDE);
+  width.addEventListener("change", changed);
+  return () => width.removeEventListener("change", changed);
+};
 
 /**
  * Shows one page of a document, beside the screen on a computer and over it on a phone.
@@ -31,13 +38,23 @@ export function PageViewer({
   const [wantsText, setWantsText] = useState(false);
   const [problem, setProblem] = useState("");
   const close = useRef<HTMLButtonElement>(null);
+  // On a phone it covers the screen, so it has to act as a dialog.
+  const covers = !useSyncExternalStore(watchWidth, () => window.matchMedia(BESIDE).matches, () => true);
 
   useEffect(() => {
-    if (takeFocus) close.current?.focus();
+    const opener = document.activeElement;
+    if (takeFocus || covers) close.current?.focus();
+    return () => {
+      // Only if nothing else has been chosen since.
+      if (document.activeElement === document.body && opener instanceof HTMLElement) opener.focus();
+    };
+  }, [takeFocus, covers]);
+
+  useEffect(() => {
     const onKey = (event: KeyboardEvent) => event.key === "Escape" && onClose();
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [onClose, takeFocus]);
+  }, [onClose]);
 
   useEffect(() => {
     apiFetch<Info>(`/documents/${documentId}`).then(setInfo, (e) => setProblem(messageOf(e)));
@@ -54,12 +71,30 @@ export function PageViewer({
     };
   }, [documentId, number]);
 
+  function turnTo(next: number) {
+    setProblem("");
+    setNumber(next);
+  }
+
+  function keepInside(event: Pressed<HTMLElement>) {
+    if (!covers || event.key !== "Tab") return;
+    const all = event.currentTarget.querySelectorAll<HTMLElement>("a[href], button:not(:disabled)");
+    const [first, last] = [all[0], all[all.length - 1]];
+    const edge = event.shiftKey ? first : last;
+    if (document.activeElement !== edge) return;
+    event.preventDefault();
+    (event.shiftKey ? last : first).focus();
+  }
+
   const ready = page?.number === number ? page : null;
   const showText = wantsText || !ready?.has_image;
   const last = info?.page_count ?? number;
 
   return (
     <section
+      role={covers ? "dialog" : undefined}
+      aria-modal={covers || undefined}
+      onKeyDown={keepInside}
       aria-label="Source page"
       className={`${flag ? flagClass(flag) : ""} flag-edge slide-in fixed inset-0 z-10 flex flex-col bg-white lg:sticky lg:inset-auto lg:top-6 lg:h-[calc(100dvh-3rem)] lg:min-w-0`}
     >
@@ -75,10 +110,10 @@ export function PageViewer({
         </button>
       </div>
       <div className="flex flex-wrap items-center gap-x-4 px-4 py-2">
-        <button className="button-text min-h-11 disabled:opacity-40" disabled={number <= 1} onClick={() => setNumber(number - 1)}>
+        <button className="button-text min-h-11 disabled:opacity-40" disabled={number <= 1} onClick={() => turnTo(number - 1)}>
           Previous
         </button>
-        <button className="button-text min-h-11 disabled:opacity-40" disabled={number >= last} onClick={() => setNumber(number + 1)}>
+        <button className="button-text min-h-11 disabled:opacity-40" disabled={number >= last} onClick={() => turnTo(number + 1)}>
           Next
         </button>
         {ready?.has_image && (

@@ -1,0 +1,1 @@
+{"value": {"correct": true, "supported": true, "reason": "The assistant's answer correctly provides the density matching the known answer and is supported by the cited passage."}, "usage": {"model": "gemini-3.5-flash-lite", "input_tokens": 565, "output_tokens": 44}, "seconds": 1.059}

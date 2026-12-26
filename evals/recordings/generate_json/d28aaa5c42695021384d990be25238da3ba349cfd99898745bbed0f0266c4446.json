@@ -1,0 +1,1 @@
+{"value": {"correct": true, "supported": true, "reason": "The assistant correctly states the expiration date from the document."}, "usage": {"model": "gemini-3.5-flash-lite", "input_tokens": 505, "output_tokens": 34}, "seconds": 0.5954}

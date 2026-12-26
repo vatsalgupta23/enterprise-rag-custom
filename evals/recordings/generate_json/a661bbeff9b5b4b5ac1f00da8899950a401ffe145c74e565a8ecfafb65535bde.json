@@ -1,0 +1,1 @@
+{"value": {"correct": true, "supported": true, "reason": "The assistant's answer includes the correct late delivery charge and is fully supported by the cited text."}, "usage": {"model": "gemini-3.5-flash-lite", "input_tokens": 643, "output_tokens": 43}, "seconds": 2.1821}

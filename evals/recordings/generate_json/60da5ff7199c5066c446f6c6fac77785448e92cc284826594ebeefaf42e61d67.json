@@ -1,0 +1,1 @@
+{"value": {"doc_type": "test_certificate", "doc_type_certain": true, "party": "Lumo Placeholder Adhesives LLP", "product": "Thinner T-9", "batch_number": null, "document_number": "ZDC/COA/0138", "issue_date": "21 Jul 2026", "expiry_date": "20 Jan 2028"}, "usage": {"model": "gemini-3.5-flash-lite", "input_tokens": 456, "output_tokens": 114}, "seconds": 0.8001}

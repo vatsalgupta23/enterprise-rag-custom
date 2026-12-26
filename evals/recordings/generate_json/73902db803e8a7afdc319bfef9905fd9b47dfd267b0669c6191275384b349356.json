@@ -1,0 +1,1 @@
+{"value": {"doc_type": "other", "doc_type_certain": true, "party": null, "product": null, "batch_number": null, "document_number": "ZDC/STOCK/2026-10", "issue_date": "31 Oct 2026", "expiry_date": null}, "usage": {"model": "gemini-3.5-flash-lite", "input_tokens": 368, "output_tokens": 93}, "seconds": 0.6987}

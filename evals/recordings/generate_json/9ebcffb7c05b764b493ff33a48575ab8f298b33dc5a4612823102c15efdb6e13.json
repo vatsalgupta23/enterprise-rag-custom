@@ -1,0 +1,1 @@
+{"value": {"doc_type": "technical_data_sheet", "doc_type_certain": true, "party": null, "product": "Solvent A-20", "batch_number": null, "document_number": "QSP-TDS-A20", "issue_date": "09 Dec 2025", "expiry_date": null}, "usage": {"model": "gemini-3.5-flash-lite", "input_tokens": 483, "output_tokens": 100}, "seconds": 1.2599}

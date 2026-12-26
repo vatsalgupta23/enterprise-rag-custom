@@ -8,6 +8,7 @@ from app.providers.base import ProviderRateLimited, RecordingMissing
 from app.providers.fakes import FakeLanguageModel
 
 from evals import run
+from evals.grade import grade
 from evals.metrics import Place, citation_location_ok, gate, leaks, recall_at_k, says_any, summarise
 from evals.providers import PatientLanguageModel, Paused
 from evals.questions import KINDS, Source, allowed_files, load_manifest, load_questions
@@ -217,3 +218,16 @@ def test_a_replay_is_never_saved_as_a_live_measurement(tiny):
     run.main(["--record", "--mode", "hybrid", "--save-baseline"])
     assert run.main(["--replay", "--mode", "hybrid"]) == 0
     assert sorted(f.name.split("-")[0] for f in run.RESULTS.glob("*-*.json")) == ["live", "replay"]
+
+
+def test_grader_is_told_which_question_was_asked_and_which_came_before():
+    seen = {}
+
+    class Spy(FakeLanguageModel):
+        def generate_json(self, system, user, schema):
+            seen.update(json.loads(user))
+            return super().generate_json(system, user, schema)
+
+    grade(Spy(), "And its moisture?", ["Purity of batch 114?"], "0.04 %", "0.04 % [1]", [])
+    assert seen["question"] == "And its moisture?"
+    assert seen["earlier_questions"] == ["Purity of batch 114?"]

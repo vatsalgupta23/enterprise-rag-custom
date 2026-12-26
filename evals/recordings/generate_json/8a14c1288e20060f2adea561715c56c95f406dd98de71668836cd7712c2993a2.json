@@ -1,0 +1,1 @@
+{"value": {"correct": true, "supported": true, "reason": "The assistant's answer correctly provides the volatile loss from the certificate and it is supported by the text."}, "usage": {"model": "gemini-3.5-flash-lite", "input_tokens": 560, "output_tokens": 44}, "seconds": 4.7375}

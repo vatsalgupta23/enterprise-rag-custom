@@ -117,7 +117,7 @@ test("documents work on a phone", async ({ page }) => {
   await page.getByRole("link", { name: "COA-127-revised.pdf" }).click();
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
   await page.getByRole("button", { name: "View pages" }).click();
-  await expect(page.getByRole("region", { name: "Source page" })).toBeVisible();
+  await expect(page.getByRole("dialog", { name: "Source page" })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(375);
 });
 
@@ -146,4 +146,35 @@ test.describe("owner", () => {
     await page.getByRole("button", { name: "Save access" }).click();
     await expect(page.getByText("Access saved.")).toBeVisible();
   });
+});
+
+
+test("a long list is shown in parts", async ({ page }) => {
+  const document = {
+    folder_id: "x", kind: "pdf", size_bytes: 1000, status: "ready", status_reason: null, waiting_until: null,
+    doc_type: "invoice", fields: {}, created_at: "2026-10-01T05:00:00Z", ready_at: null, uploaded_by: "Someone",
+    page_count: 1, can_delete: true,
+  };
+  const many = Array.from({ length: 120 }, (_, n) => ({ ...document, id: `id-${n}`, title: `file-${n}.pdf` }));
+  await page.route(/\/api\/documents(\?.*)?$/, (route) => route.fulfill({ json: many }));
+  await page.goto("/documents");
+  const files = page.getByRole("link", { name: /^file-/ });
+  await expect(files).toHaveCount(50);
+  await expect(page.getByText("Showing 50 of 120")).toBeVisible();
+  await page.getByRole("button", { name: "Show more" }).click();
+  await expect(files).toHaveCount(100);
+  await page.getByRole("button", { name: "Show more" }).click();
+  await expect(files).toHaveCount(120);
+  await expect(page.getByRole("button", { name: "Show more" })).toHaveCount(0);
+});
+
+test("a page that fails to load doesn't leave its error on the next page", async ({ page }) => {
+  await page.route(/\/pages\/2$/, (route) => route.fulfill({ status: 500, json: { detail: "Page 2 broke." } }));
+  await page.goto("/documents");
+  await page.getByRole("link", { name: "SDS-Solvent-A20.pdf" }).click();
+  await page.getByRole("button", { name: "Next" }).click();
+  await expect(page.getByText("Page 2 broke.")).toBeVisible();
+  await page.getByRole("button", { name: "Previous" }).click();
+  await expect(page.getByRole("img", { name: /^Page 1/ })).toBeVisible();
+  await expect(page.getByText("Page 2 broke.")).toHaveCount(0);
 });

@@ -1,0 +1,1 @@
+{"value": {"correct": true, "supported": true, "reason": "The assistant's answer correctly and completely provides the known answer using only facts from the cited passage."}, "usage": {"model": "gemini-3.5-flash-lite", "input_tokens": 556, "output_tokens": 43}, "seconds": 0.9093}

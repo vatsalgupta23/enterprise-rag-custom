@@ -1,0 +1,1 @@
+{"value": {"correct": true, "supported": true, "reason": "The assistant's answer includes both viscosity values from the original and corrected certificates and is fully supported by the cited passages."}, "usage": {"model": "gemini-3.5-flash-lite", "input_tokens": 1007, "output_tokens": 48}, "seconds": 0.9514}

@@ -1,0 +1,1 @@
+{"value": {"doc_type": "invoice", "doc_type_certain": true, "party": "NOVA PIPE Exmple Mouldings", "product": "Resin Base R-7", "batch_number": null, "document_number": "QSP/INV/560", "issue_date": "11 Sep 2026", "expiry_date": null}, "usage": {"model": "gemini-3.5-flash-lite", "input_tokens": 510, "output_tokens": 103}, "seconds": 0.9268}

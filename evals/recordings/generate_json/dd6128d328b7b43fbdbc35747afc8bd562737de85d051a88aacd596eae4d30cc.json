@@ -1,0 +1,1 @@
+{"value": {"correct": true, "supported": true, "reason": "The assistant correctly states to use dry powder and never water, which is supported by the cited text."}, "usage": {"model": "gemini-3.5-flash-lite", "input_tokens": 916, "output_tokens": 43}, "seconds": 0.7466}

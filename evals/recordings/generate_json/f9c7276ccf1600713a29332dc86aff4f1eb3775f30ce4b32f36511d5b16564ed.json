@@ -1,0 +1,1 @@
+{"value": {"correct": true, "supported": true, "reason": "The assistant accurately provides the certificate issue date which is fully supported by the text."}, "usage": {"model": "gemini-3.5-flash-lite", "input_tokens": 584, "output_tokens": 39}, "seconds": 0.709}

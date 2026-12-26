@@ -1,0 +1,1 @@
+{"value": {"doc_type": "test_certificate", "doc_type_certain": true, "party": "Ketan Placeholder Packaging", "product": "Plasticiser P-11", "batch_number": null, "document_number": "QSP-TC-140", "issue_date": "04 Aug 2026", "expiry_date": "03 Feb 2029"}, "usage": {"model": "gemini-3.5-flash-lite", "input_tokens": 452, "output_tokens": 110}, "seconds": 0.7891}

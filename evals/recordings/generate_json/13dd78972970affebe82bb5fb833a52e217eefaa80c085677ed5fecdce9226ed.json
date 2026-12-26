@@ -1,0 +1,1 @@
+{"value": {"correct": true, "supported": true, "reason": "The assistant correctly states the active content as 32.9 %, which is supported by the cited text."}, "usage": {"model": "gemini-3.5-flash-lite", "input_tokens": 421, "output_tokens": 45}, "seconds": 0.7204}

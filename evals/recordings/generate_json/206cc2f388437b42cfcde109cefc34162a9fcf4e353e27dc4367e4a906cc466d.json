@@ -1,0 +1,1 @@
+{"value": {"correct": true, "supported": true, "reason": "The assistant's answer correctly states the rate as 2,400.00, which is supported by the cited text."}, "usage": {"model": "gemini-3.5-flash-lite", "input_tokens": 510, "output_tokens": 51}, "seconds": 1.6216}

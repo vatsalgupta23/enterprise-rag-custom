@@ -1,0 +1,1 @@
+{"value": {"doc_type": "contract", "doc_type_certain": true, "party": "Tarang Fictional Traders", "product": null, "batch_number": null, "document_number": "ZDC/AGR/2025/11", "issue_date": "01 Oct 2025", "expiry_date": "30 Sep 2027"}, "usage": {"model": "gemini-3.5-flash-lite", "input_tokens": 882, "output_tokens": 109}, "seconds": 1.0403}

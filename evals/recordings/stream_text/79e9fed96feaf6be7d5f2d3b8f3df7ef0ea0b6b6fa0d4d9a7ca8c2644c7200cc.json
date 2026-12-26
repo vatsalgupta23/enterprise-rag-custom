@@ -1,0 +1,1 @@
+{"pieces": ["- Certificate", " QSP-TC-127 (issued 12 May 2026", "): 2150 cP [1].\n- Certificate QSP-TC-127-C", " (issued 25 May 2026): 1920 cP [2].\nCertificate QSP-TC-1", "27-C is current and replaces certificate QSP-TC-127 dated 12 May 2026 [2]."], "usage": {"model": "gemini-3.5-flash-lite", "input_tokens": 4290, "output_tokens": 105}, "seconds": 0.7015}

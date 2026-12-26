@@ -1,0 +1,1 @@
+{"value": {"correct": true, "supported": true, "reason": "The assistant's answer correctly provides the UN number matching the known answer and is supported by the cited text."}, "usage": {"model": "gemini-3.5-flash-lite", "input_tokens": 441, "output_tokens": 45}, "seconds": 0.616}

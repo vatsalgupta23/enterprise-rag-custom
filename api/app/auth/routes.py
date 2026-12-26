@@ -12,6 +12,7 @@ from app.auth.rate_limit import give_back, limit
 from app.auth.sessions import LIFETIME, FoundUser, end_session, find_user, start_session
 from app.db import company_tx
 from app.settings import get_settings
+from app.text import STORABLE
 
 router = APIRouter(prefix="/auth", tags=["auth"])
 
@@ -20,7 +21,10 @@ WINDOW_SECONDS = 15 * 60
 
 class Login(BaseModel):
     email: Annotated[
-        str, StringConstraints(strip_whitespace=True, to_lower=True, min_length=3, max_length=254)
+        str,
+        StringConstraints(
+            strip_whitespace=True, to_lower=True, min_length=3, max_length=254, pattern=STORABLE
+        ),
     ]
     password: Annotated[str, StringConstraints(min_length=1, max_length=MAX_LENGTH)]
 

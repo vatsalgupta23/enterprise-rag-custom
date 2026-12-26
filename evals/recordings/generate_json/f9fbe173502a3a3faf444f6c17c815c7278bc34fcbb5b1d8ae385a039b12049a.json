@@ -1,0 +1,1 @@
+{"value": {"correct": true, "supported": true, "reason": "सहायक का उत्तर ज्ञात उत्तर से मेल खाता है और पूरी तरह से दिए गए परिच्छेद द्वारा समर्थित है।"}, "usage": {"model": "gemini-3.5-flash-lite", "input_tokens": 513, "output_tokens": 46}, "seconds": 0.7737}

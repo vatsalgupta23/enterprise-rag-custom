@@ -1,0 +1,1 @@
+{"value": {"correct": true, "supported": true, "reason": "The assistant correctly states the flash point matching the known answer and cited passages."}, "usage": {"model": "gemini-3.5-flash-lite", "input_tokens": 987, "output_tokens": 38}, "seconds": 7.4818}

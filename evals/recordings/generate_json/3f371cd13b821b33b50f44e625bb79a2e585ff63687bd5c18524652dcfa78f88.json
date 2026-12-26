@@ -1,0 +1,1 @@
+{"value": {"doc_type": "purchase_order", "doc_type_certain": true, "party": "Zintara Demo Chemicals", "product": null, "batch_number": null, "document_number": "TFT/26/077", "issue_date": "28 May 2026", "expiry_date": null}, "usage": {"model": "gemini-3.5-flash-lite", "input_tokens": 427, "output_tokens": 97}, "seconds": 0.7226}

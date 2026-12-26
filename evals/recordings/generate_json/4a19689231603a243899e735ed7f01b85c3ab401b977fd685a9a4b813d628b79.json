@@ -1,0 +1,1 @@
+{"value": {"correct": true, "supported": true, "reason": "The assistant's answer correctly provides the exposure limit of 0.005 ppm over 8 hours as requested, and it is fully supported by the cited text."}, "usage": {"model": "gemini-3.5-flash-lite", "input_tokens": 417, "output_tokens": 58}, "seconds": 2.0165}

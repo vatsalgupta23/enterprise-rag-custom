@@ -11,6 +11,7 @@ import { FolderAccess, NewFolder } from "./FolderTools";
 
 const REFRESH_MS = 3000;
 const MAX_BYTES = 25_000_000;
+const PART = 50;
 
 export function Documents() {
   const me = useMe();
@@ -21,6 +22,7 @@ export function Documents() {
   const [uploading, setUploading] = useState("");
   const [refused, setRefused] = useState<string[]>([]);
   const [problem, setProblem] = useState("");
+  const [most, setMost] = useState(PART);
 
   const load = useCallback(
     () =>
@@ -91,6 +93,7 @@ export function Documents() {
   const pick = (id: string | null) => {
     setFolderId(id);
     setTool(null);
+    setMost(PART);
   };
 
   return (
@@ -167,7 +170,7 @@ export function Documents() {
         <p className="mt-6">No documents here yet.</p>
       ) : (
         <ul className="mt-5 divide-y divide-steel-line rounded-md bg-white px-4">
-          {shown.map((d) => (
+          {shown.slice(0, most).map((d) => (
             <li key={d.id} className="grid gap-x-6 py-3 md:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1.4fr)]">
               <Link href={`/documents/${d.id}`} className="button-text break-words">{d.title}</Link>
               <span className="text-steel-text">
@@ -182,6 +185,12 @@ export function Documents() {
             </li>
           ))}
         </ul>
+      )}
+      {shown.length > most && (
+        <div className="mt-4 flex items-center gap-4">
+          <button className="button-quiet" onClick={() => setMost(most + PART)}>Show more</button>
+          <span role="status" className="text-steel-text">Showing {most} of {shown.length}</span>
+        </div>
       )}
     </>
   );

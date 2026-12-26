@@ -1,0 +1,1 @@
+{"value": {"doc_type": "procedure", "doc_type_certain": true, "party": null, "product": null, "batch_number": null, "document_number": "ZDC/SOP/07", "issue_date": "05 Feb 2026", "expiry_date": null}, "usage": {"model": "gemini-3.5-flash-lite", "input_tokens": 409, "output_tokens": 89}, "seconds": 0.9871}
