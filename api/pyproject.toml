@@ -1,0 +1,61 @@
+[project]
+name = "document-assistant-api"
+version = "0.1.0"
+description = "Search, answers and access control for the document assistant"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "argon2-cffi>=25.1",
+  "celery[redis]>=5.7",
+  "fastapi>=0.168",
+  "google-genai>=3.12.0",
+  "httpx2>=2.18.2",
+  "openpyxl>=3.1.5",
+  "pdfplumber>=0.11.11",
+  "pillow>=13",
+  "psycopg[binary,pool]>=3.3",
+  "pydantic-settings>=2.16",
+  "pypdfium2>=5.16.0",
+  "python-docx>=1.2.0",
+  "python-multipart>=0.0.37",
+  "uvicorn>=0.38",
+]
+
+[dependency-groups]
+dev = [
+    "mypy>=1.18",
+    "pip-audit>=2.9",
+    "pytest>=8.4",
+    "pytest-xdist>=3.9.0",
+    "pyyaml>=6.0.5",
+    "reportlab>=5.2.0",
+    "ruff>=0.14",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "../evals/tests"]
+pythonpath = [".", ".."]
+markers = ["live: calls real AI providers; needs keys and is never run in CI"]
+addopts = "-m 'not live' --strict-markers -n auto --maxprocesses 4"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "S", "SIM", "RUF"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101", "S105", "S106", "S107"]
+
+[tool.mypy]
+strict = true
+files = ["app", "../evals"]
+exclude = ["evals/tests/"]
+plugins = ["pydantic.mypy"]
+
+[[tool.mypy.overrides]]
+module = ["celery.*", "docx.*", "openpyxl.*", "pdfplumber.*", "pypdfium2.*", "yaml.*"]
+ignore_missing_imports = true

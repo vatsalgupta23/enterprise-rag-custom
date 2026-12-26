@@ -23,3 +23,8 @@ test-results/
 playwright-report/
 .claude/
 .superpowers/
+
+# Evals with stand-in models, and unfinished writes
+evals/results/fake-*.json
+evals/results/replay-*.json
+*.part
