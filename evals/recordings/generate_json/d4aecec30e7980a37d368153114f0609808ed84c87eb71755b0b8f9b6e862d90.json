@@ -1,0 +1,1 @@
+{"value": {"doc_type": "test_certificate", "doc_type_certain": true, "party": "Orbit Fictional Cables Ltd", "product": "Resin Base R-7", "batch_number": "127", "document_number": "QSP-TC-127-C", "issue_date": "25 May 2026", "expiry_date": "11 Feb 2027"}, "usage": {"model": "gemini-3.5-flash-lite", "input_tokens": 515, "output_tokens": 117}, "seconds": 0.8241}

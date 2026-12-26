@@ -1,0 +1,1 @@
+{"value": {"doc_type": "licence", "doc_type_certain": true, "party": "Zintara Demo Chemicals", "product": null, "batch_number": null, "document_number": "EX/STORE/00417", "issue_date": "01 Apr 2026", "expiry_date": "31 Mar 2029"}, "usage": {"model": "gemini-3.5-flash-lite", "input_tokens": 405, "output_tokens": 106}, "seconds": 0.8605}
