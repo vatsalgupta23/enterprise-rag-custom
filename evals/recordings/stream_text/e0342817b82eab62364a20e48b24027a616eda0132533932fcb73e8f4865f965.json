@@ -1,0 +1,1 @@
+{"pieces": ["- Order", " value before tax: Rs. 5,47,500.", "00 [1]\n- Total to pay (including GST at 18 %): Rs. 6,46,050", ".00 [3]"], "usage": {"model": "gemini-3.5-flash-lite", "input_tokens": 3160, "output_tokens": 54}, "seconds": 0.8383}

@@ -1,0 +1,1 @@
+{"value": {"correct": true, "supported": true, "reason": "The assistant accurately provides the correct exposure limit found in the cited passage."}, "usage": {"model": "gemini-3.5-flash-lite", "input_tokens": 353, "output_tokens": 37}, "seconds": 0.602}

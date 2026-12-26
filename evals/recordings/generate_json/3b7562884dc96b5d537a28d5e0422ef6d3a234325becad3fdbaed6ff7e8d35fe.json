@@ -1,0 +1,1 @@
+{"value": {"correct": true, "supported": true, "reason": "The assistant correctly answered for Ketan and it is supported by the cited passage, though the question also asked about Novapipe which was missing."}, "usage": {"model": "gemini-3.5-flash-lite", "input_tokens": 543, "output_tokens": 52}, "seconds": 0.7486}

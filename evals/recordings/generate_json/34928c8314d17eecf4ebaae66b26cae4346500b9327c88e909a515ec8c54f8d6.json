@@ -1,0 +1,1 @@
+{"value": {"correct": true, "supported": true, "reason": "The assistant correctly states that 2 wheel stoppers are required during loading, which matches the known answer and is supported by the cited passage."}, "usage": {"model": "gemini-3.5-flash-lite", "input_tokens": 451, "output_tokens": 51}, "seconds": 0.7179}

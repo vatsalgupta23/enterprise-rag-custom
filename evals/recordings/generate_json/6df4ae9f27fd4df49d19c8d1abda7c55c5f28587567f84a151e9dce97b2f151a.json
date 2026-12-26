@@ -1,0 +1,1 @@
+{"value": {"correct": true, "supported": true, "reason": "The assistant provides both the pre-tax order value and the total including tax, which matches the known answer and is supported by the text."}, "usage": {"model": "gemini-3.5-flash-lite", "input_tokens": 842, "output_tokens": 51}, "seconds": 0.7994}

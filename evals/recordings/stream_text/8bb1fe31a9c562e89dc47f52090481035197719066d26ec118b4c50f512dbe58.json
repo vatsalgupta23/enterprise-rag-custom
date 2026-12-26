@@ -1,0 +1,1 @@
+{"pieces": ["-", " For certificate ZDC/COA/0127 dated 06 May ", "2026, the moisture result was 0.05 % [1].\n- For certificate ZDC", "/COA/0127-R1 dated 19 May 2026 (Revision ", "1, which replaces certificate ZDC/COA/0127), the moisture result was 0.0", "8 % [2]."], "usage": {"model": "gemini-3.5-flash-lite", "input_tokens": 3193, "output_tokens": 96}, "seconds": 0.8142}

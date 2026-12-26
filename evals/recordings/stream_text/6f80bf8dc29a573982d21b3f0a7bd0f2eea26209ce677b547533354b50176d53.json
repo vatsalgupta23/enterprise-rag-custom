@@ -1,0 +1,1 @@
+{"pieces": ["Payment for invoice ", "519 is due by 1", "3 Jun 2026 [", "1]."], "usage": {"model": "gemini-3.5-flash-lite", "input_tokens": 2549, "output_tokens": 22}, "seconds": 3.5128}

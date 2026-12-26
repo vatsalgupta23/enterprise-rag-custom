@@ -1,0 +1,1 @@
+{"pieces": ["-", " Acid value: max 12 mg KOH/g (limit), 9 mg KOH/g", " (result) [1]"], "usage": {"model": "gemini-3.5-flash-lite", "input_tokens": 3491, "output_tokens": 27}, "seconds": 0.8187}

@@ -1,0 +1,1 @@
+{"value": {"doc_type": "safety_data_sheet", "doc_type_certain": true, "party": null, "product": "Hardener H-3", "batch_number": null, "document_number": "QSP-SDS-H3", "issue_date": "22 Sep 2025", "expiry_date": null}, "usage": {"model": "gemini-3.5-flash-lite", "input_tokens": 855, "output_tokens": 97}, "seconds": 0.8252}

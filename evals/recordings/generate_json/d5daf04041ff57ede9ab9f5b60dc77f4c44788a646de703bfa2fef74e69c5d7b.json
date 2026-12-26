@@ -1,0 +1,1 @@
+{"value": {"doc_type": "safety_data_sheet", "doc_type_certain": true, "party": null, "product": "Plasticiser P-11", "batch_number": null, "document_number": "QSP-SDS-P11", "issue_date": "03 Mar 2026", "expiry_date": null}, "usage": {"model": "gemini-3.5-flash-lite", "input_tokens": 859, "output_tokens": 99}, "seconds": 0.8337}

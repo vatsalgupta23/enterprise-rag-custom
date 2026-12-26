@@ -1,0 +1,1 @@
+{"pieces": ["The grand total (", "Total to pay) of invoice ZDC/26/0342 is Rs. ", "6,46,050.00 [1]."], "usage": {"model": "gemini-3.5-flash-lite", "input_tokens": 2317, "output_tokens": 38}, "seconds": 0.5739}

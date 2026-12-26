@@ -1,0 +1,1 @@
+{"value": {"correct": true, "supported": true, "reason": "The assistant correctly explains that the second certificate is a corrected copy replacing the first because the original carried results from another sample."}, "usage": {"model": "gemini-3.5-flash-lite", "input_tokens": 1000, "output_tokens": 48}, "seconds": 0.7046}

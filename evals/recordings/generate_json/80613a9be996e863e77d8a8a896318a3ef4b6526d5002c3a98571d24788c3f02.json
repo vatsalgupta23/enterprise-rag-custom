@@ -1,0 +1,1 @@
+{"value": {"correct": true, "supported": true, "reason": "The assistant's answer correctly identifies the purchase order as NEM-163, matching the known answer and supported by the cited text."}, "usage": {"model": "gemini-3.5-flash-lite", "input_tokens": 554, "output_tokens": 51}, "seconds": 0.6831}

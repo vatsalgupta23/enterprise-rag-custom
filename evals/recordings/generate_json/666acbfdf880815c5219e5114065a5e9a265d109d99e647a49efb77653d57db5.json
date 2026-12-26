@@ -1,0 +1,1 @@
+{"value": {"correct": false, "supported": true, "reason": "The assistant's answer fails to mention the flash point of Thinner T-9."}, "usage": {"model": "gemini-3.5-flash-lite", "input_tokens": 339, "output_tokens": 41}, "seconds": 0.58}

@@ -1,0 +1,1 @@
+{"pieces": ["- The total charge for late delivery will not go above 8", " % of the order value [5]."], "usage": {"model": "gemini-3.5-flash-lite", "input_tokens": 2183, "output_tokens": 21}, "seconds": 0.7603}

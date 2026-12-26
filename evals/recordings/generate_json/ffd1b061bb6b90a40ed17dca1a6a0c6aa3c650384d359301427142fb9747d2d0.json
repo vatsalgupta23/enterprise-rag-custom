@@ -1,0 +1,1 @@
+{"value": {"correct": true, "supported": true, "reason": "The assistant correctly states the quantity as 32, which matches the known answer and is supported by the cited passage."}, "usage": {"model": "gemini-3.5-flash-lite", "input_tokens": 498, "output_tokens": 48}, "seconds": 0.6926}

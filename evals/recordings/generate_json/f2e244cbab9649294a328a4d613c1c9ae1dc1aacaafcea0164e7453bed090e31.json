@@ -1,0 +1,1 @@
+{"value": {"doc_type": "purchase_order", "doc_type_certain": true, "party": "Quorvex Sample Polymers", "product": "Plasticiser P-11", "batch_number": null, "document_number": "KPP-26-41", "issue_date": "05 Jun 2026", "expiry_date": null}, "usage": {"model": "gemini-3.5-flash-lite", "input_tokens": 390, "output_tokens": 102}, "seconds": 0.6726}

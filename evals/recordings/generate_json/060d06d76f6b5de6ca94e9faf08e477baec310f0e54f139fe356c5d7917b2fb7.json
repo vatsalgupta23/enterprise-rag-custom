@@ -1,0 +1,1 @@
+{"value": {"doc_type": "contract", "doc_type_certain": true, "party": "Novapipe Example Mouldings Pvt Ltd", "product": null, "batch_number": null, "document_number": "QSP/CON/18", "issue_date": "01 Mar 2026", "expiry_date": "28 Feb 2029"}, "usage": {"model": "gemini-3.5-flash-lite", "input_tokens": 879, "output_tokens": 106}, "seconds": 0.742}

@@ -1,0 +1,1 @@
+{"value": {"doc_type": "procedure", "doc_type_certain": true, "party": null, "product": null, "batch_number": null, "document_number": "QSP-WI-09", "issue_date": "15 Apr 2026", "expiry_date": null}, "usage": {"model": "gemini-3.5-flash-lite", "input_tokens": 405, "output_tokens": 88}, "seconds": 0.8181}
