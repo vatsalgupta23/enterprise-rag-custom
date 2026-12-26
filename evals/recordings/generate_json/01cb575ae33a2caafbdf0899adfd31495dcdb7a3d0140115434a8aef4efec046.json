@@ -1,0 +1,1 @@
+{"value": {"doc_type": "technical_data_sheet", "doc_type_certain": true, "party": null, "product": "Cleaner C-5", "batch_number": null, "document_number": "ZDC/TDS/C5", "issue_date": "03 Nov 2025", "expiry_date": null}, "usage": {"model": "gemini-3.5-flash-lite", "input_tokens": 455, "output_tokens": 97}, "seconds": 0.9086}

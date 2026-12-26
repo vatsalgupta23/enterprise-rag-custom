@@ -1,0 +1,1 @@
+{"value": {"doc_type": "invoice", "doc_type_certain": true, "party": "Brightcoat Example Paints Pvt Ltd", "product": null, "batch_number": null, "document_number": "ZDC/26/0311", "issue_date": "16 Mar 2026", "expiry_date": null}, "usage": {"model": "gemini-3.5-flash-lite", "input_tokens": 554, "output_tokens": 97}, "seconds": 0.8448}

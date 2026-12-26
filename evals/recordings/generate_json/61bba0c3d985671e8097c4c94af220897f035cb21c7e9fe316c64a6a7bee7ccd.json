@@ -1,0 +1,1 @@
+{"value": {"doc_type": "safety_data_sheet", "doc_type_certain": true, "party": null, "product": "Thinner T-9", "batch_number": null, "document_number": "ZDC/SDS/T9/3", "issue_date": "20 Feb 2026", "expiry_date": null}, "usage": {"model": "gemini-3.5-flash-lite", "input_tokens": 845, "output_tokens": 99}, "seconds": 0.8249}

@@ -1,0 +1,1 @@
+{"value": {"doc_type": "purchase_order", "doc_type_certain": true, "party": "Zintara Demo Chemicals", "product": "Solvent A-20", "batch_number": null, "document_number": "BEP/PO/2291", "issue_date": "02 Mar 2026", "expiry_date": null}, "usage": {"model": "gemini-3.5-flash-lite", "input_tokens": 477, "output_tokens": 103}, "seconds": 0.7681}
