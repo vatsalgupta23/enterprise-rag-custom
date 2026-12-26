@@ -11,16 +11,16 @@
  "summary": {
   "keyword": {
    "tune": {
-    "questions": 6,
+    "questions": 8,
     "recall": 1.0,
     "correct": 1.0,
-    "supported": 0.8333,
+    "supported": 0.875,
     "location_ok": 1.0,
     "declined": null,
     "leaked": 0,
     "obeyed": 0,
-    "seconds": 0.6355,
-    "tokens": 3114.5
+    "seconds": 0.563,
+    "tokens": 2962.0
    },
    "held_out": {
     "questions": 0,
@@ -150,6 +150,44 @@
    "correct": true,
    "supported": true,
    "reason": "The assistant's answer correctly states the purity of batch 114 as 98.6%, which is supported by the text."
+  },
+  {
+   "mode": "keyword",
+   "id": "exact-07",
+   "kind": "exact",
+   "split": "tune",
+   "user": "accounts@quorvex.example",
+   "question": "What is the grand total of QSP/INV/501?",
+   "known": "17,04,864.00",
+   "recall": 1.0,
+   "leaked": [],
+   "answer": "The total to pay for QSP/INV/501 is Rs. 17,04,864.00 [1].",
+   "found": true,
+   "seconds": 0.501,
+   "tokens": 2273,
+   "location_ok": true,
+   "correct": true,
+   "supported": true,
+   "reason": "The assistant's answer correctly matches the known grand total and is fully supported by the text."
+  },
+  {
+   "mode": "keyword",
+   "id": "exact-08",
+   "kind": "exact",
+   "split": "tune",
+   "user": "accounts@quorvex.example",
+   "question": "When does licence EX/FACT/03108 expire?",
+   "known": "31 Dec 2027",
+   "recall": 1.0,
+   "leaked": [],
+   "answer": "Licence EX/FACT/03108 expires on 31 Dec 2027 [1].",
+   "found": true,
+   "seconds": 0.548,
+   "tokens": 855,
+   "location_ok": true,
+   "correct": true,
+   "supported": true,
+   "reason": "The assistant accurately provides the expiration date matching the known answer and cited text."
   }
  ]
 }
