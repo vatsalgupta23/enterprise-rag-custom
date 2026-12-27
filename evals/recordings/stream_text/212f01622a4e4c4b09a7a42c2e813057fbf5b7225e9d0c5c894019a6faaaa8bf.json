@@ -1,0 +1,1 @@
+{"pieces": ["- The charge for late delivery is 1 % of the order value for each week of delay", ", and the total charge will not go above 8 % of the order value [1]."], "usage": {"model": "gemini-3.5-flash-lite", "input_tokens": 2266, "output_tokens": 38}, "seconds": 0.8569}

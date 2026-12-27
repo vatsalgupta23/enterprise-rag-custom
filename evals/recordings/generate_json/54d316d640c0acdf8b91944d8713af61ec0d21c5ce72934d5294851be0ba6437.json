@@ -1,0 +1,1 @@
+{"value": {"correct": true, "supported": true, "reason": "The assistant correctly states the rate for Solvent A-20 and the claim is fully supported by the cited documents."}, "usage": {"model": "gemini-3.5-flash-lite", "input_tokens": 1018, "output_tokens": 46}, "seconds": 1.5513}
