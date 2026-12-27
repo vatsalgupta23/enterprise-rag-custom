@@ -1,0 +1,1 @@
+{"pieces": ["- Evaporation rate", " (Filter paper) result: 2.1 [1]\n- Limit: 1.", "8 to 2.4 [1][4]"], "usage": {"model": "gemini-3.5-flash-lite", "input_tokens": 3799, "output_tokens": 35}, "seconds": 0.9873}

@@ -1,0 +1,1 @@
+{"value": {"correct": true, "supported": true, "reason": "The assistant's answer correctly states the stock amount for batch 136 based on the provided document."}, "usage": {"model": "gemini-3.5-flash-lite", "input_tokens": 439, "output_tokens": 45}, "seconds": 0.6015}

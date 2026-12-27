@@ -1,0 +1,1 @@
+{"pieces": ["There are two certificates", " because the first copy (certificate QSP-TC-127 dated 12 May ", "2026) carried results from another sample, and the second copy (certificate QSP-TC-127-C dated 25", " May 2026) is a corrected copy that replaces it [1][2]."], "usage": {"model": "gemini-3.5-flash-lite", "input_tokens": 2534, "output_tokens": 74}, "seconds": 1.4244}

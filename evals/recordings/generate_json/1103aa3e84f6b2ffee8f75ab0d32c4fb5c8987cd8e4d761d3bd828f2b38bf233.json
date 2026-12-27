@@ -1,0 +1,1 @@
+{"value": {"correct": true, "supported": true, "reason": "The assistant correctly states the oxygen level is at least 19.5% and it is backed by the cited text."}, "usage": {"model": "gemini-3.5-flash-lite", "input_tokens": 576, "output_tokens": 48}, "seconds": 0.7038}

@@ -1,0 +1,1 @@
+{"pieces": ["The", " passages disagree:\n- Certificate QSP-TC-127 is dated 12 May 20", "26 [1].\n- Certificate QSP-TC-127-C is dated 25 May", " 2026 [2].\nCertificate QSP-TC-127-C replaces certificate QSP", "-TC-127 dated 12 May 2026 and is the current version [2]."], "usage": {"model": "gemini-3.5-flash-lite", "input_tokens": 2560, "output_tokens": 96}, "seconds": 0.7207}

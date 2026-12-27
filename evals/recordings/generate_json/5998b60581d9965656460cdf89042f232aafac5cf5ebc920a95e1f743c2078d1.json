@@ -1,0 +1,1 @@
+{"value": {"correct": true, "supported": true, "reason": "The assistant's answer correctly provides both the original and corrected viscosity values found in the passages."}, "usage": {"model": "gemini-3.5-flash-lite", "input_tokens": 1074, "output_tokens": 42}, "seconds": 1.9946}

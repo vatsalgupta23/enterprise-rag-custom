@@ -1,0 +1,1 @@
+{"value": {"correct": true, "supported": true, "reason": "The assistant accurately states the use of Solvent A-20 as given in the known answer and cited text."}, "usage": {"model": "gemini-3.5-flash-lite", "input_tokens": 620, "output_tokens": 45}, "seconds": 1.4243}

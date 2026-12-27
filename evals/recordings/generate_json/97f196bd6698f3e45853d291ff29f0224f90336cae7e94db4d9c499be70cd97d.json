@@ -1,0 +1,1 @@
+{"value": {"correct": true, "supported": true, "reason": "The assistant's answer correctly provides the flash point temperature of 27 °C which is supported by the cited passages."}, "usage": {"model": "gemini-3.5-flash-lite", "input_tokens": 1367, "output_tokens": 48}, "seconds": 0.666}

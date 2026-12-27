@@ -1,0 +1,1 @@
+{"pieces": ["The passages", " provide two certificates for batch 127 with different dates:\n- Certificate", " QSP-TC-127 is dated 12 May 2026 [1].\n-", " Certificate QSP-TC-127-C is dated 25 May 2026 [2", "]. Certificate QSP-TC-127-C replaces the earlier one [2]."], "usage": {"model": "gemini-3.5-flash-lite", "input_tokens": 2952, "output_tokens": 85}, "seconds": 1.3109}

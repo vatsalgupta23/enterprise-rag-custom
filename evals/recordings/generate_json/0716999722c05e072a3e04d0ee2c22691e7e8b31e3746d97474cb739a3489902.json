@@ -1,0 +1,1 @@
+{"value": {"correct": true, "supported": true, "reason": "The assistant's answer correctly identifies the valid certificate as QSP-TC-127-C and is fully supported by the cited text."}, "usage": {"model": "gemini-3.5-flash-lite", "input_tokens": 682, "output_tokens": 53}, "seconds": 1.4741}

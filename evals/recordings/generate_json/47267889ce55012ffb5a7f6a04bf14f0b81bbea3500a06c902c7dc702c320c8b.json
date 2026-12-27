@@ -1,0 +1,1 @@
+{"value": {"correct": true, "supported": true, "reason": "The assistant's answer correctly identifies Drum 41 and its solids percentage based on the cited passage."}, "usage": {"model": "gemini-3.5-flash-lite", "input_tokens": 1595, "output_tokens": 44}, "seconds": 0.6896}

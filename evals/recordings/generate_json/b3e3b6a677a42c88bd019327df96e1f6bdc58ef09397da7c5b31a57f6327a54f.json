@@ -1,0 +1,1 @@
+{"value": {"correct": true, "supported": true, "reason": "The assistant correctly states that laminate film gloves are needed, which is fully supported by the cited text."}, "usage": {"model": "gemini-3.5-flash-lite", "input_tokens": 410, "output_tokens": 43}, "seconds": 3.1532}

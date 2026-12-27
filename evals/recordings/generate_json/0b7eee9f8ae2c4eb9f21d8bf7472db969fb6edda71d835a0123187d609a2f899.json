@@ -1,0 +1,1 @@
+{"value": {"correct": true, "supported": true, "reason": "The assistant correctly provides both viscosity values from the original and corrected certificates based on the cited text."}, "usage": {"model": "gemini-3.5-flash-lite", "input_tokens": 1051, "output_tokens": 42}, "seconds": 0.6929}

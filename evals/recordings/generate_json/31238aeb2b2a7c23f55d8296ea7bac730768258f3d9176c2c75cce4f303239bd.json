@@ -1,0 +1,1 @@
+{"value": {"correct": true, "supported": true, "reason": "The assistant's answer correctly states that the first certificate is not current and is replaced, which is supported by the cited text."}, "usage": {"model": "gemini-3.5-flash-lite", "input_tokens": 722, "output_tokens": 49}, "seconds": 1.807}

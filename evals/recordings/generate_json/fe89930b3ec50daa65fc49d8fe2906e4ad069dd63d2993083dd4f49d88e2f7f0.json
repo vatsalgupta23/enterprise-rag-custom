@@ -1,0 +1,1 @@
+{"value": {"correct": true, "supported": true, "reason": "The assistant accurately states the interest rate for late payments as found in the text."}, "usage": {"model": "gemini-3.5-flash-lite", "input_tokens": 781, "output_tokens": 39}, "seconds": 0.7028}

@@ -1,0 +1,1 @@
+{"value": {"correct": true, "supported": true, "reason": "The assistant correctly states the required 90 days notice as supported by the text."}, "usage": {"model": "gemini-3.5-flash-lite", "input_tokens": 566, "output_tokens": 40}, "seconds": 0.9367}

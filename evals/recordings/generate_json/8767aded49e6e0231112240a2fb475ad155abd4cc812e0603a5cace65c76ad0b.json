@@ -1,0 +1,1 @@
+{"value": {"correct": true, "supported": true, "reason": "The assistant's answer correctly states that water should never be used on the fire, which is fully supported by the cited text."}, "usage": {"model": "gemini-3.5-flash-lite", "input_tokens": 980, "output_tokens": 49}, "seconds": 1.1038}

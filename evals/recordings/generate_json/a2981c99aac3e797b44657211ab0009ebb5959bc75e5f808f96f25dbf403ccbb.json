@@ -1,0 +1,1 @@
+{"value": {"correct": true, "supported": true, "reason": "The assistant's answer correctly states the limit is 10.5 bar, which matches the known answer and is supported by the cited passage."}, "usage": {"model": "gemini-3.5-flash-lite", "input_tokens": 476, "output_tokens": 53}, "seconds": 0.8095}

@@ -1,0 +1,1 @@
+{"pieces": ["- Limit", " 10.5 bar [1]"], "usage": {"model": "gemini-3.5-flash-lite", "input_tokens": 2221, "output_tokens": 11}, "seconds": 1.4629}

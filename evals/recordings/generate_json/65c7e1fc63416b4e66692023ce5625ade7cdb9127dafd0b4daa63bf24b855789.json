@@ -1,0 +1,1 @@
+{"value": {"correct": true, "supported": true, "reason": "The assistant's answer correctly states the minimum volume of 6 trips a month and is supported by the cited text."}, "usage": {"model": "gemini-3.5-flash-lite", "input_tokens": 777, "output_tokens": 48}, "seconds": 1.0094}

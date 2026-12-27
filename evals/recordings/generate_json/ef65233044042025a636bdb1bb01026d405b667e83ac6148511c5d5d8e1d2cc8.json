@@ -1,0 +1,1 @@
+{"value": {"correct": true, "supported": true, "reason": "The assistant's answer correctly states the payment term which is found in the cited text."}, "usage": {"model": "gemini-3.5-flash-lite", "input_tokens": 964, "output_tokens": 41}, "seconds": 1.7466}

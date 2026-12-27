@@ -1,0 +1,1 @@
+{"value": {"correct": true, "supported": true, "reason": "The assistant correctly provides the requested quantity and includes extra true details from the passage."}, "usage": {"model": "gemini-3.5-flash-lite", "input_tokens": 570, "output_tokens": 39}, "seconds": 1.0427}

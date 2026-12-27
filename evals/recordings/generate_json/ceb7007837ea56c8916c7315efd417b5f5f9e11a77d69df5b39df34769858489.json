@@ -1,0 +1,1 @@
+{"value": {"correct": true, "supported": true, "reason": "The assistant correctly states the reactor washing time as 20 minutes based on the cited passage."}, "usage": {"model": "gemini-3.5-flash-lite", "input_tokens": 554, "output_tokens": 34}, "seconds": 1.7916}

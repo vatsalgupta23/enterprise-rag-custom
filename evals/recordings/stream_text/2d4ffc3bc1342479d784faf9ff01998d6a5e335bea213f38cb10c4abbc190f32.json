@@ -1,0 +1,1 @@
+{"pieces": ["Invoice", " 398 (ZDC/26/0398) refers to purchase order BEP", "/PO/2377 from M/s Bright Coat Exmpl. Paints [1]."], "usage": {"model": "gemini-3.5-flash-lite", "input_tokens": 2930, "output_tokens": 43}, "seconds": 0.9685}

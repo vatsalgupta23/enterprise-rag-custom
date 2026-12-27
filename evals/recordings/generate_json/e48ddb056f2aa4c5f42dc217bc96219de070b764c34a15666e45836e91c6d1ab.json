@@ -1,0 +1,1 @@
+{"value": {"correct": true, "supported": true, "reason": "The assistant's answer includes both the correct and original solid percentages found in the cited documents."}, "usage": {"model": "gemini-3.5-flash-lite", "input_tokens": 1062, "output_tokens": 42}, "seconds": 2.4255}
