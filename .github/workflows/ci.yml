@@ -33,9 +33,9 @@ jobs:
         working-directory: .
         run: cp .env.example .env && docker compose up -d --build --wait db redis
       - run: uv run pytest
-      - name: Check search for leaks and lost recall
+      - name: Replay the live evaluation, for leaks and lost recall
         working-directory: .
-        run: uv run --project api python -m evals.run --retrieval-only
+        run: uv run --project api python -m evals.run --replay
       - name: Audit dependencies
         run: |
           uv export --locked --no-emit-project --format requirements-txt > /tmp/requirements.txt
