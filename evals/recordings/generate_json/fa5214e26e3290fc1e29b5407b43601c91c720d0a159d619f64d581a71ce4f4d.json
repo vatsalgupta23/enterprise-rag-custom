@@ -1,0 +1,1 @@
+{"value": {"correct": true, "supported": true, "reason": "The assistant's answer correctly provides the evaporation rate along with extra true details supported by the cited passages."}, "usage": {"model": "gemini-3.5-flash-lite", "input_tokens": 874, "output_tokens": 44}, "seconds": 1.0224}

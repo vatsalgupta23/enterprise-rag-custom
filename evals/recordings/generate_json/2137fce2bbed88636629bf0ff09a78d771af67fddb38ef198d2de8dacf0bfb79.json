@@ -1,0 +1,1 @@
+{"value": {"correct": true, "supported": true, "reason": "The assistant correctly states the overall viscosity and provides additional supported details from the document."}, "usage": {"model": "gemini-3.5-flash-lite", "input_tokens": 1969, "output_tokens": 39}, "seconds": 1.8628}

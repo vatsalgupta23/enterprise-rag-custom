@@ -1,0 +1,1 @@
+{"value": {"correct": true, "supported": true, "reason": "The assistant's answer correctly states the quantity of 9 containers for batch 136 and is fully supported by the cited passage."}, "usage": {"model": "gemini-3.5-flash-lite", "input_tokens": 434, "output_tokens": 51}, "seconds": 0.664}

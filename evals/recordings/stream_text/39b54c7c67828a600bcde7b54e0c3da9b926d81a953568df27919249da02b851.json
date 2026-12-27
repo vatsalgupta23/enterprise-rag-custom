@@ -1,0 +1,1 @@
+{"pieces": ["- We have 9 containers of Solvent A-20,", " batch no. 136, in stock on Rack A [1]."], "usage": {"model": "gemini-3.5-flash-lite", "input_tokens": 2751, "output_tokens": 29}, "seconds": 0.5902}

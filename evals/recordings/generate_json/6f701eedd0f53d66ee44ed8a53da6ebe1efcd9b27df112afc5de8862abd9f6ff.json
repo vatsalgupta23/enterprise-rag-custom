@@ -1,0 +1,1 @@
+{"value": {"correct": false, "supported": false, "reason": "The assistant's answer misstates the agreement number as ZDC/AGR/2025/1 instead of ZDC/AGR/2025/11."}, "usage": {"model": "gemini-3.5-flash-lite", "input_tokens": 973, "output_tokens": 62}, "seconds": 15.0073}

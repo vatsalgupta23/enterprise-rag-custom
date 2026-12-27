@@ -1,0 +1,1 @@
+{"value": {"correct": true, "supported": true, "reason": "The assistant correctly states the quantity of Resin Base R-7 on order NEM-118 matches the known answer and is backed by the text."}, "usage": {"model": "gemini-3.5-flash-lite", "input_tokens": 565, "output_tokens": 53}, "seconds": 0.7514}

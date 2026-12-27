@@ -1,0 +1,1 @@
+{"pieces": ["- No, the", " first certificate for batch 127 is not the current one [1].", "\n- Certificate no. ZDC/COA/0127-R1 (issued on 19 May 20", "26) replaces certificate ZDC/COA/0127 (issued on 06 May 2026) after", " the retained sample was tested again [1]."], "usage": {"model": "gemini-3.5-flash-lite", "input_tokens": 4126, "output_tokens": 86}, "seconds": 0.8775}

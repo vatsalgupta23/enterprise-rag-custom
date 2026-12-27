@@ -1,0 +1,1 @@
+{"value": {"correct": true, "supported": true, "reason": "The assistant accurately provides the correct quantity of 25 drums, which is fully supported by the cited documents."}, "usage": {"model": "gemini-3.5-flash-lite", "input_tokens": 863, "output_tokens": 45}, "seconds": 1.2063}

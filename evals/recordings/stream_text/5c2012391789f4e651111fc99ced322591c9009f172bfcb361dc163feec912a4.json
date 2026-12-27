@@ -1,0 +1,1 @@
+{"pieces": ["- Quantity", ": 32 [1][5]\n- Packing: 220 kg", " open-top drum [1][5]"], "usage": {"model": "gemini-3.5-flash-lite", "input_tokens": 2870, "output_tokens": 29}, "seconds": 1.6736}

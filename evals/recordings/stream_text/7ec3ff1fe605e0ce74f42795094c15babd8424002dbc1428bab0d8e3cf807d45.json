@@ -1,0 +1,1 @@
+{"pieces": ["- pH of 1 % solution: 12.1 [1]"], "usage": {"model": "gemini-3.5-flash-lite", "input_tokens": 3137, "output_tokens": 16}, "seconds": 2.3533}

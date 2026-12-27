@@ -1,0 +1,1 @@
+{"value": {"correct": true, "supported": true, "reason": "The assistant accurately answers that the reactor should be washed for 20 minutes based on the cited passage."}, "usage": {"model": "gemini-3.5-flash-lite", "input_tokens": 554, "output_tokens": 44}, "seconds": 0.8363}

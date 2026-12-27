@@ -1,0 +1,1 @@
+{"pieces": ["- Certificate", " ZDC/COA/0127 was issued on 06 May", " 2026 [1].\n- Certificate ZDC/COA/0127-R1", " (Revision 1) was issued on 19 May 2026 and replaces certificate ZDC/COA/", "0127 [2]."], "usage": {"model": "gemini-3.5-flash-lite", "input_tokens": 2702, "output_tokens": 76}, "seconds": 1.7635}

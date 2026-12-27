@@ -1,0 +1,1 @@
+{"value": {"correct": true, "supported": true, "reason": "The assistant's answer correctly provides the rate as stated in the cited invoice."}, "usage": {"model": "gemini-3.5-flash-lite", "input_tokens": 669, "output_tokens": 39}, "seconds": 0.5933}

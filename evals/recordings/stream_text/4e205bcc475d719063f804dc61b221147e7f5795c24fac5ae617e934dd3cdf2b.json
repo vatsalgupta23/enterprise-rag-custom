@@ -1,0 +1,1 @@
+{"pieces": ["There are two certificates", " for batch 127 because the corrected copy (certificate", " no", ". QSP-TC-127-C) replaces the first certificate (certificate no. QSP-", "TC-127) because the first copy carried results from another sample [1]."], "usage": {"model": "gemini-3.5-flash-lite", "input_tokens": 4206, "output_tokens": 58}, "seconds": 1.787}

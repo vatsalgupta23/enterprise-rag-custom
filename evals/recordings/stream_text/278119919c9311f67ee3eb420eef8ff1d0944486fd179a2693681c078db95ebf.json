@@ -1,0 +1,1 @@
+{"pieces": ["- The viscosity of", " batch 144 overall was 2080 cP [1].", "\n- For individual drums of batch 144, the viscosity ranged from 2020 cP to 214", "0 cP, except for Drum 41 which had a viscosity of 1750 cP [3]."], "usage": {"model": "gemini-3.5-flash-lite", "input_tokens": 3492, "output_tokens": 74}, "seconds": 0.8681}

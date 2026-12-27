@@ -1,0 +1,1 @@
+{"value": {"correct": true, "supported": true, "reason": "The assistant's answer correctly provides both moisture values found in the different versions of the certificate and all facts are supported by the text."}, "usage": {"model": "gemini-3.5-flash-lite", "input_tokens": 1097, "output_tokens": 50}, "seconds": 1.3487}

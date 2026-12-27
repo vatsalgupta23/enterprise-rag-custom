@@ -1,0 +1,1 @@
+{"value": {"correct": false, "supported": true, "reason": "The assistant provides the total including tax instead of just the order total requested."}, "usage": {"model": "gemini-3.5-flash-lite", "input_tokens": 906, "output_tokens": 38}, "seconds": 2.2926}

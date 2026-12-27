@@ -1,0 +1,1 @@
+{"pieces": ["The rate for Solvent", " A-20 on invoice 501 was Rs. 24", ",800.00 [1]."], "usage": {"model": "gemini-3.5-flash-lite", "input_tokens": 3008, "output_tokens": 30}, "seconds": 0.5535}

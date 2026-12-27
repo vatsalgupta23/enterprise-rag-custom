@@ -1,0 +1,1 @@
+{"value": {"correct": true, "supported": true, "reason": "The assistant accurately provides the maximum fine based on the cited contract."}, "usage": {"model": "gemini-3.5-flash-lite", "input_tokens": 966, "output_tokens": 36}, "seconds": 0.9028}
