@@ -69,3 +69,8 @@ def test_paging_goes_backwards_without_gaps(owner):
     assert ids == sorted(ids, reverse=True)
     assert [e["action"] for e in first + second] == ["folder_created"] * 4
     assert owner.get("/api/audit", params={"limit": 201}).status_code == 422
+
+
+@pytest.mark.parametrize("before", ["0", "-1", str(2**63), "9" * 30])
+def test_event_number_out_of_range_is_refused(owner, before):
+    assert owner.get("/api/audit", params={"before": before}).status_code == 422
