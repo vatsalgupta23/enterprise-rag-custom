@@ -1,5 +1,5 @@
 # Postgres 17 with pgvector (from the base image) and pg_textsearch.
-FROM python:3.12-slim@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76 AS unpack
+FROM python:3.15-slim@sha256:0f67aa500f18586fe4e9bb124c4431661e28e5254fddab76027fc8b8fc751b8a AS unpack
 ARG TARGETARCH
 WORKDIR /pkg
 ADD --checksum=sha256:d94b3efa913381ef62f6ac49ee7d89d672794275a94e817cf0d1bc8bb30c33e0 \
