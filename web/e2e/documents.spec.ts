@@ -101,6 +101,8 @@ test("uncertain details are marked", async ({ page }) => {
   const details = page.getByRole("definition");
   await expect(details.filter({ hasText: "Brightcoat" })).toContainText("Unconfirmed");
   await expect(details.filter({ hasText: "114" })).not.toContainText("Unconfirmed");
+  // The page asks twice. Ending while the second reply is being changed would be an error.
+  await page.unrouteAll({ behavior: "wait" });
 });
 
 test("staff screens use no technical words", async ({ page }) => {

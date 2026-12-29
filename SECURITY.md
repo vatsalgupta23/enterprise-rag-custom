@@ -17,7 +17,7 @@ Please report privately through **Security → Report a vulnerability** on this 
 | Requests forged by other websites | Writes need a known origin and a header that other sites can't add. | `api/app/http.py` |
 | Script injection | A content policy with a fresh nonce for each page. No raw HTML is ever shown. | `web/proxy.ts` |
 | Harmful or huge files | Type is checked by content, not by name. Limits: 25 MB and 100 pages. | `api/app/ingest/` |
-| Secrets in the repository | Every commit is scanned. Production refuses to start with a missing or short session secret, or with stand-in AI. | `.github/workflows/ci.yml`, `api/app/settings.py` |
+| Secrets in the repository | Every commit is scanned. Production refuses to start with a missing, short or example session secret, with the example database password, without a Gemini key, or with stand-in AI. | `.github/workflows/ci.yml`, `api/app/settings.py` |
 
 Every pull request runs a check that asks 120 questions as different people. It fails if anyone is given even one passage from a file they may not see.
 
@@ -35,6 +35,7 @@ Google's terms for free use say that content may be used to improve its products
 - Sign-in limits use the address the web app sees. Behind a proxy that replaces `X-Forwarded-For`, start the web app with `TRUST_PROXY_HEADERS=true`, or everyone shares one limit. Don't expose the API's own port, because it believes the web app's word.
 - Five wrong passwords for an email block that email for up to 15 minutes, so someone else can cause a short lockout.
 - There is no password reset, two-step login or account screen yet. Accounts are created by script.
+- Past answers stay in the history of the person who asked. After they lose access to a folder, or a document is deleted, they can still read the old answer, but the source no longer opens.
 - Files and the database are not encrypted by the app. Use an encrypted disk.
 - Uploaded files are not scanned for viruses.
 - Keyword scores depend slightly on how common a word is across all companies. The scores are never shown outside the service, except in an owner's own answer records, as a combined rank.

@@ -21,6 +21,8 @@ Action = Literal[
     "question_asked",
 ]
 
+LAST_EVENT = 2**63 - 1  # the largest number the database can hold
+
 router = APIRouter(tags=["audit"])
 
 
@@ -43,7 +45,7 @@ def record(
 @router.get("/audit")
 def list_events(
     access: OwnerAccess,
-    before: int | None = None,
+    before: Annotated[int | None, Query(ge=1, le=LAST_EVENT)] = None,
     limit: Annotated[int, Query(ge=1, le=200)] = 50,
 ) -> list[dict[str, Any]]:
     with company_tx(access.company_id) as conn:
